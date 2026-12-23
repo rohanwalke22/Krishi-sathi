@@ -1,0 +1,204 @@
+/* Krishi Sathi - saves everything on the phone (localStorage).
+   Day 1 is local only. A real backend (Supabase) comes later. */
+(function () {
+  "use strict";
+
+  var KS = (window.KS = window.KS || {});
+  var KEY = "krishiSathi.v1";
+  var memory = null; // fallback if localStorage is blocked
+
+  function blank() {
+    return { lang: null, session: null, users: {} };
+  }
+
+  function load() {
+    var raw = null;
+    try {
+      raw = window.localStorage.getItem(KEY);
+    } catch (e) {
+      return memory || (memory = blank());
+    }
+    if (!raw) return blank();
+    try {
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== "object" || typeof data.users !== "object" || data.users === null) {
+        return blank();
+      }
+      return data;
+    } catch (e2) {
+      return blank();
+    }
+  }
+
+  function save(data) {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(data));
+    } catch (e) {
+      memory = data;
+    }
+  }
+
+  // Simple salted hash so the PIN is not stored as plain text.
+  // This is NOT strong security. It only protects against casual looking.
+  function hashPin(pin, mobile) {
+    var s = "ks|" + mobile + "|" + pin;
+    var h1 = 5381;
+    var h2 = 52711;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      h1 = ((h1 << 5) + h1 + c) >>> 0;
+      h2 = ((h2 << 5) ^ (h2 >>> 2) ^ c) >>> 0;
+    }
+    return h1.toString(16) + "-" + h2.toString(16);
+  }
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+
+  function pad(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function isValidISODate(s) {
+    if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    var p = s.split("-");
+    var y = +p[0];
+    var m = +p[1];
+    var d = +p[2];
+    var dt = new Date(y, m - 1, d);
+    return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+  }
+
+  function newId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  var Store = {
+    todayISO: todayISO,
+    isValidISODate: isValidISODate,
+
+    getLang: function () {
+      return load().lang;
+    },
+    setLang: function (lang) {
+      var d = load();
+      d.lang = lang;
+      save(d);
+    },
+
+    currentUser: function () {
+      var d = load();
+      if (!d.session) return null;
+      return d.users[d.session] || null;
+    },
+
+    register: function (info) {
+      var d = load();
+      if (d.users[info.mobile]) return { ok: false, error: "exists" };
+      d.users[info.mobile] = {
+        name: info.name,
+        village: info.village || "",
+        mobile: info.mobile,
+        pinHash: hashPin(info.pin, info.mobile),
+        createdAt: new Date().toISOString(),
+        farm: null,
+        rain: []
+      };
+      d.session = info.mobile;
+      save(d);
+      return { ok: true, user: d.users[info.mobile] };
+    },
+
+    login: function (mobile, pin) {
+      var d = load();
+      var u = d.users[mobile];
+      if (!u || u.pinHash !== hashPin(pin, mobile)) return { ok: false, error: "login" };
+      d.session = mobile;
+      save(d);
+      return { ok: true, user: u };
+    },
+
+    logout: function () {
+      var d = load();
+      d.session = null;
+      save(d);
+    },
+
+    saveFarm: function (farm) {
+      var d = load();
+      if (!d.session || !d.users[d.session]) return false;
+      d.users[d.session].farm = farm;
+      save(d);
+      return true;
+    },
+
+    addRain: function (date, mm) {
+      var d = load();
+      if (!d.session || !d.users[d.session]) return null;
+      var entry = { id: newId(), date: date, mm: mm };
+      d.users[d.session].rain.push(entry);
+      save(d);
+      return entry;
+    },
+
+    deleteRain: function (id) {
+      var d = load();
+      if (!d.session || !d.users[d.session]) return false;
+      var u = d.users[d.session];
+      var before = u.rain.length;
+      u.rain = u.rain.filter(function (r) {
+        return r.id !== id;
+      });
+      save(d);
+      return u.rain.length < before;
+    },
+
+    // newest first
+    rainSorted: function () {
+      var u = Store.currentUser();
+      if (!u) return [];
+      return u.rain.slice().sort(function (a, b) {
+        if (a.date === b.date) return a.id < b.id ? 1 : -1;
+        return a.date < b.date ? 1 : -1;
+      });
+    },
+
+    rainYears: function () {
+      var seen = {};
+      var years = [];
+      Store.rainSorted().forEach(function (r) {
+        var y = r.date.slice(0, 4);
+        if (!seen[y]) {
+          seen[y] = true;
+          years.push(y);
+        }
+      });
+      return years; // newest first
+    },
+
+    // totals for one year: { total, days, months:[12 numbers] }
+    rainSummary: function (year) {
+      var months = [];
+      for (var i = 0; i < 12; i++) months.push(0);
+      var total = 0;
+      var daySet = {};
+      Store.rainSorted().forEach(function (r) {
+        if (r.date.slice(0, 4) !== String(year)) return;
+        var m = parseInt(r.date.slice(5, 7), 10) - 1;
+        months[m] += r.mm;
+        total += r.mm;
+        daySet[r.date] = true;
+      });
+      for (var j = 0; j < 12; j++) months[j] = Math.round(months[j] * 10) / 10;
+      return {
+        total: Math.round(total * 10) / 10,
+        days: Object.keys(daySet).length,
+        months: months
+      };
+    }
+  };
+
+  KS.Store = Store;
+})();

@@ -1,0 +1,12 @@
+{
+  "name": "krishi-sathi",
+  "version": "0.1.0",
+  "description": "Farm advisor for farmers in Marathi, Hindi and English",
+  "private": true,
+  "scripts": {
+    "test": "node tests/check.js && node tests/smoke.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.0"
+  }
+}
