@@ -201,7 +201,7 @@ async function run() {
   check(farm.acres === 2.5, "2,5 acres saved as 2.5");
   check(farm.source === "borewell" && farm.lasts === "feb" && farm.pump === 4, "water details saved");
   check(a.text().indexOf("<b>") !== -1 && !a.q("b"), "name with HTML is shown as text, not as code");
-  check(a.text().indexOf("पाऊस नोंदवा") !== -1, "next-step card asks for rain first");
+  check(a.q(".card.next").textContent.indexOf("मी काय लावू?") !== -1, "next-step card tells the farmer to pick what to grow");
   check(everySpeakerHasText(a), "every speaker button on dashboard has text");
 
   console.log("5. Rain log");
@@ -284,10 +284,71 @@ async function run() {
   dom.window.__spoken.length = 0;
   a.click(".speak");
   check(dom.window.__spoken[0] && dom.window.__spoken[0].lang === "hi-IN", "speaker now uses hi-IN");
+  a.act("goSuggest");
+  a.act("pickMonth", '[data-val="12"]');
+  check(a.text().indexOf("मैं क्या उगाऊँ?") !== -1, "suggestions screen in Hindi");
+  check(a.q('[data-action="pickMonth"][data-val="12"]').textContent === "दिसंबर" && a.q('[data-action="pickMonth"][data-val="12"]').className.indexOf("sel") !== -1, "December chip is selected and named in Hindi");
+  check(/सिफ़ारिश नहीं|अच्छा विकल्प|सावधानी से संभव/.test(a.text()), "verdict shown in Hindi");
+  a.act("back");
   a.act("changeLang");
   a.act("setLang", '[data-val="en"]');
   check(a.text().indexOf("Hello, <b>Ramesh</b> Patil!") !== -1, "English greeting");
   check(a.text().indexOf("Borewell, Until February") !== -1, "English water line");
+
+  console.log("8b. Suggestions (English)");
+  a.act("goSuggest");
+  a.act("pickMonth", '[data-val="12"]');
+  var cards = a.qa(".card.crop");
+  check(cards.length === 3, "crop farm sees 3 crop cards");
+  check(cards[0].textContent.indexOf("Cotton") !== -1, "best card first: cotton");
+  var onionCard = cards[2];
+  check(onionCard.textContent.indexOf("Onion") !== -1, "onion card last (needs more water than farm has)");
+  check(onionCard.textContent.indexOf("This is the right time to plant.") !== -1, "onion: December is the right time");
+  check(onionCard.textContent.indexOf("Your water may end about 1 month(s) too early") !== -1, "onion: warns that water ends early");
+  check(onionCard.textContent.indexOf("about 1.1 acre") !== -1, "onion: says how many acres the water can serve");
+  check(onionCard.textContent.indexOf("price changes a lot") !== -1, "onion: price risk shown");
+  check(cards[1].textContent.indexOf("Best time to plant: June (6 months from now).") !== -1, "soybean: wait until June");
+  check(cards[0].textContent.indexOf("MSP") !== -1, "cotton: mentions the support price");
+  check(a.text().indexOf("Your water gives about 2.8 mm a day over your 2.5 acre.") !== -1, "water card: 2.8 mm a day on 2.5 acres");
+  check(a.text().indexOf("2 litres per second") !== -1, "water card states the pump assumption");
+  check(a.text().indexOf("December 2026") !== -1, "price date shown");
+  check(a.text().indexOf("₹") !== -1, "profit shown in rupees");
+  check(everySpeakerHasText(a), "every line on the suggestions screen can be read aloud");
+  check(a.qa(".reason .speak").length >= 12, "reasons have speaker buttons");
+  a.act("pickMonth", '[data-val="6"]');
+  check(a.qa(".card.crop")[0].textContent.indexOf("This is the right time to plant.") !== -1, "planning in June: top card is right now");
+  a.act("pickMonth", '[data-val="12"]');
+
+  // choose plants: max 2
+  a.click('[data-action="toggleCrop"][data-val="onion"]');
+  check(a.store().users["9876543210"].farm.selected.length === 1, "onion chosen");
+  check(a.q('[data-action="toggleCrop"][data-val="onion"]').textContent.indexOf("Chosen") !== -1, "button shows Chosen");
+  a.click('[data-action="toggleCrop"][data-val="cotton"]');
+  check(a.store().users["9876543210"].farm.selected.length === 2, "cotton chosen too");
+  a.click('[data-action="toggleCrop"][data-val="soybean"]');
+  check(a.store().users["9876543210"].farm.selected.length === 2, "third choice is refused");
+  check(dom.window.document.getElementById("toast").textContent.indexOf("only 2") !== -1, "farmer is told why");
+  a.click('[data-action="toggleCrop"][data-val="onion"]');
+  var sel = a.store().users["9876543210"].farm.selected;
+  check(sel.length === 1 && sel[0].id === "cotton" && sel[0].sowMonth === 6, "onion removed, cotton stays with plant month June");
+  a.act("back");
+  check(a.q(".card.next").textContent.indexOf("What should I grow") === -1, "next-step card moves on once a plant is chosen");
+  check(a.text().indexOf("Cotton: plant in June") !== -1, "dashboard shows My choice");
+
+  // editing the farm keeps the choice when still crops
+  a.act("editFarm");
+  a.pick("type", "crop");
+  a.pick("soil", "black");
+  a.pick("ph", "neutral");
+  a.set("acres", "2.5");
+  a.submit("obAcres");
+  a.pick("source", "borewell");
+  a.pick("lasts", "feb");
+  a.set("pump", "4");
+  a.submit("obPump");
+  sel = a.store().users["9876543210"].farm.selected;
+  check(sel.length === 1 && sel[0].id === "cotton", "choice survives editing farm details");
+  check(a.text().indexOf("Cotton: plant in June") !== -1, "My choice still on dashboard");
 
   console.log("9. Edit farm, rain only");
   a.act("editFarm");
@@ -307,7 +368,15 @@ async function run() {
   check(a.text().indexOf("Pump") === -1, "pump not shown for rain-only");
   check(a.text().indexOf("Fruit trees") !== -1, "fruit trees shown");
   check(a.text().indexOf("Keep adding") === -1 || true, "dashboard renders");
-  check(a.text().indexOf("Add new rain whenever it falls") !== -1, "next-step card changes once rain is saved");
+  check(a.store().users["9876543210"].farm.selected.length === 0, "switching to fruit trees clears the crop choice");
+  check(a.q(".card.next").textContent.indexOf("What should I grow") !== -1, "next step asks to choose again");
+  a.act("goSuggest");
+  check(a.qa(".card.crop").length === 2, "fruit farm sees 2 fruit cards");
+  check(a.text().indexOf("You have only rain") !== -1, "rain-only farm is told what that means");
+  check(Array.prototype.every.call(a.qa(".card.crop"), function (c) { return c.className.indexOf("no") !== -1; }), "fruit trees on rain only: all not recommended");
+  check(a.text().indexOf("This plant needs irrigation. You have only rain.") !== -1, "reason: needs irrigation");
+  check(a.text().indexOf("Pump") === -1 && a.text().indexOf("litres per second") === -1, "no pump assumption for rain-only");
+  a.act("back");
 
   console.log("10. Logout and login");
   a.act("logout");

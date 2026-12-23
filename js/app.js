@@ -40,12 +40,18 @@
     render();
   }
 
-  function render() {
+  // keepPlace = true: stay where the farmer is on the page (used when choosing a plant at the bottom of a long list)
+  function render(keepPlace) {
     var app = document.getElementById("app");
     if (!app) return;
     Speech.stop();
+    var y = window.pageYOffset || 0;
     app.innerHTML = KS.screens[state.screen]();
     document.documentElement.lang = ui.lang();
+    if (keepPlace === true) {
+      window.scrollTo(0, y);
+      return;
+    }
     window.scrollTo(0, 0);
     if (interacted && state.screen !== "language") {
       var first = app.querySelector(".line.h1 .speak, .line.h2 .speak");
@@ -103,6 +109,11 @@
       render();
       return;
     }
+    // keep earlier choices, but only plants of the same kind (crops vs fruit trees)
+    var keep = (a.selected || []).filter(function (s) {
+      var c = KS.crops.get(s.id);
+      return c && c.type === a.type;
+    });
     Store.saveFarm({
       type: a.type,
       soil: a.soil,
@@ -111,6 +122,7 @@
       source: a.source,
       lasts: rainOnly ? null : a.lasts,
       pump: rainOnly ? null : a.pump,
+      selected: keep,
       updatedAt: new Date().toISOString()
     });
     go("dashboard");
@@ -130,6 +142,37 @@
     advance();
   }
 
+  /* ---------- choosing plants (maximum 2) ---------- */
+  function toggleCrop(id) {
+    var user = Store.currentUser();
+    if (!user || !user.farm) return;
+    var crop = KS.crops.get(id);
+    if (!crop) return;
+    var sel = (user.farm.selected || []).slice();
+    var at = -1;
+    sel.forEach(function (s, i) {
+      if (s.id === id) at = i;
+    });
+    if (at !== -1) {
+      sel.splice(at, 1);
+      Store.setSelected(sel);
+      render(true);
+      ui.toast(T("choice_removed"));
+      return;
+    }
+    if (sel.length >= 2) {
+      ui.toast(T("err_max2"));
+      Speech.say(T("err_max2"), ui.langCode());
+      return;
+    }
+    var plan = KS.engine.evaluate(crop, user.farm, state.planMonth || new Date().getMonth() + 1);
+    sel.push({ id: id, sowMonth: plan.sowMonth });
+    Store.setSelected(sel);
+    render(true);
+    ui.toast(T("choice_saved"));
+    Speech.say(T("choice_saved"), ui.langCode());
+  }
+
   /* ---------- back button ---------- */
   function goBack() {
     var s = state.screen;
@@ -145,7 +188,7 @@
       }
     } else if (s === "register" || s === "login") {
       go("welcome");
-    } else if (s === "rain" || s === "history") {
+    } else if (s === "rain" || s === "history" || s === "suggest") {
       go("dashboard");
     } else {
       render();
@@ -196,6 +239,17 @@
       case "goHistory":
         state.histYear = null;
         go("history");
+        break;
+      case "goSuggest":
+        state.planMonth = null;
+        go("suggest");
+        break;
+      case "pickMonth":
+        state.planMonth = parseInt(value, 10);
+        render(true);
+        break;
+      case "toggleCrop":
+        toggleCrop(value);
         break;
       case "editFarm":
         var u = Store.currentUser();

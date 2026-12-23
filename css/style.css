@@ -209,3 +209,31 @@ form { display: flex; flex-direction: column; gap: 14px; }
 @media (prefers-reduced-motion: reduce) {
   .stepfill { transition: none; }
 }
+
+/* ---------- Day 2: suggestions ---------- */
+.months { gap: 8px; }
+.months .chip { min-height: 44px; padding: 4px 14px; font-size: 16px; }
+
+.card.crop { border-left-width: 8px; }
+.card.crop.good { border-left-color: var(--green); }
+.card.crop.maybe { border-left-color: var(--sun); }
+.card.crop.no { border-left-color: var(--danger); }
+
+.badge {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 16px;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.badge.good { background: var(--green-soft); color: var(--green-dark); }
+.badge.maybe { background: #fff3cd; color: #7a5200; }
+.badge.no { background: var(--danger-soft); color: var(--danger); }
+
+.line.reason { align-items: flex-start; }
+.line.reason p { font-size: 16px; }
+.line.reason .ico { flex: 0 0 auto; width: 24px; text-align: center; margin-top: 2px; }
+.line.reason .speak { width: 40px; height: 40px; }
+.line.reason .speak svg { width: 22px; height: 22px; }
+
+.btn.chosen { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); }

@@ -193,8 +193,24 @@
     var html = '<section class="screen">';
     html += line(T("dash_hello", { name: user.name }), "h2");
 
-    var nextKey = user.rain.length === 0 ? "next_rain" : "next_keep";
+    var chosen = user.farm.selected || [];
+    var nextKey = chosen.length === 0 ? "next_choose" : user.rain.length === 0 ? "next_rain" : "next_keep";
     html += '<div class="card next"><div class="cardtitle">' + esc(T("dash_next_title")) + "</div>" + line(T(nextKey), "") + "</div>";
+
+    if (chosen.length > 0) {
+      html += '<div class="card"><div class="cardtitle">' + esc(T("dash_mychoice")) + "</div>";
+      var nowMonth = new Date().getMonth() + 1;
+      chosen.forEach(function (s) {
+        var c = KS.crops.get(s.id);
+        if (!c) return;
+        var text =
+          s.sowMonth === nowMonth
+            ? T("mychoice_now", { crop: T(c.nameKey) })
+            : T("mychoice_line", { crop: T(c.nameKey), month: KS.i18n.monthName(ui.lang(), s.sowMonth - 1) });
+        html += line(text, "");
+      });
+      html += "</div>";
+    }
 
     html += '<div class="card"><div class="cardtitle">' + esc(T("dash_farm")) + "</div>";
     farmLines(user.farm).forEach(function (r) {
@@ -202,7 +218,8 @@
     });
     html += "</div>";
 
-    html += '<div class="optrow"><button type="button" class="opt primary" data-action="goRain">🌧️ ' + esc(T("dash_rain")) + "</button>" + ui.speakBtn(T("dash_rain")) + "</div>";
+    html += '<div class="optrow"><button type="button" class="opt primary" data-action="goSuggest">🌱 ' + esc(T("dash_suggest")) + "</button>" + ui.speakBtn(T("dash_suggest")) + "</div>";
+    html += '<div class="optrow"><button type="button" class="opt" data-action="goRain">🌧️ ' + esc(T("dash_rain")) + "</button>" + ui.speakBtn(T("dash_rain")) + "</div>";
     html += '<div class="optrow"><button type="button" class="opt" data-action="goHistory">📅 ' + esc(T("dash_history")) + "</button>" + ui.speakBtn(T("dash_history")) + "</div>";
     html += '<div class="optrow"><button type="button" class="opt" data-action="editFarm">🌾 ' + esc(T("dash_edit_farm")) + "</button>" + ui.speakBtn(T("dash_edit_farm")) + "</div>";
     html += '<div class="row">' + ui.btn("🌐 " + T("dash_lang"), "changeLang", "ghost") + ui.btn(T("btn_logout"), "logout", "ghost") + "</div>";
@@ -278,7 +295,100 @@
     return html;
   }
 
+  /* ---------- crop and fruit suggestions ---------- */
+  function rupees(n) {
+    return Number(n).toLocaleString("en-IN");
+  }
+
+  // turns one reason from the engine into a sentence in the farmer's language
+  function reasonText(r) {
+    var p = {};
+    var src = r.params || {};
+    Object.keys(src).forEach(function (k) {
+      p[k] = src[k];
+    });
+    if (src.soilKey) {
+      var nm = T(soilKey(src.soilKey));
+      p.soil = ui.lang() === "en" ? nm.toLowerCase() : nm;
+    }
+    if (src.p !== undefined && /^r_profit/.test(r.key)) p.p = rupees(src.p);
+    if (src.price !== undefined) p.price = rupees(src.price);
+    return T(r.key, p);
+  }
+
+  var TONE_ICON = { good: "✅", warn: "⚠️", bad: "❌" };
+  var VERDICT_ICON = { good: "✅", maybe: "⚠️", no: "❌" };
+
+  function reasonLine(r) {
+    var text = reasonText(r);
+    return (
+      '<div class="line reason ' + r.tone + '"><span class="ico" aria-hidden="true">' + TONE_ICON[r.tone] + "</span><p>" + esc(text) + "</p>" + ui.speakBtn(text) + "</div>"
+    );
+  }
+
+  function suggest() {
+    var user = KS.Store.currentUser();
+    var farm = user.farm;
+    if (!ui.state.planMonth) ui.state.planMonth = new Date().getMonth() + 1;
+    var planMonth = ui.state.planMonth;
+    var results = KS.engine.recommend(farm, planMonth);
+    var chosen = farm.selected || [];
+
+    var html = '<section class="screen">' + backBtn();
+    html += line(T("sug_title"), "h2");
+
+    // when to plant
+    html += line(T("sug_month_q"), "small");
+    html += '<div class="years months">';
+    for (var m = 1; m <= 12; m++) {
+      html += '<button type="button" class="chip ' + (m === planMonth ? "sel" : "") + '" data-action="pickMonth" data-val="' + m + '">' + esc(KS.i18n.monthName(ui.lang(), m - 1)) + "</button>";
+    }
+    html += "</div>";
+
+    // the farmer's water
+    html += '<div class="card"><div class="cardtitle">' + esc(T("sug_water_title")) + "</div>";
+    if (farm.source === "rain") {
+      html += line(T("sug_water_none"), "small");
+    } else {
+      var mm = Math.round(KS.engine.supplyMmPerDay(farm) * 10) / 10;
+      html += line(T("sug_water_line", { mm: mm, acres: farm.acres }), "small");
+      html += line(T("sug_assume", { lps: KS.engine.FLOW_LPS[farm.source] }), "hint");
+    }
+    html += "</div>";
+
+    // one card per plant, best first
+    results.forEach(function (r) {
+      var isChosen = chosen.some(function (s) {
+        return s.id === r.id;
+      });
+      html += '<div class="card crop ' + r.verdict + '">';
+      html += line(T(r.nameKey), "h3");
+      var verdictText = T("verdict_" + r.verdict);
+      html +=
+        '<div class="line"><span class="badge ' + r.verdict + '">' + VERDICT_ICON[r.verdict] + " " + esc(verdictText) + "</span>" + ui.speakBtn(verdictText) + "</div>";
+      var when;
+      if (r.rightNow) when = T("card_now");
+      else if (r.monthsAway === 1) when = T("card_wait1", { month: KS.i18n.monthName(ui.lang(), r.sowMonth - 1) });
+      else when = T("card_wait", { month: KS.i18n.monthName(ui.lang(), r.sowMonth - 1), n: r.monthsAway });
+      html += line(when, "small");
+      r.reasons.forEach(function (x) {
+        html += reasonLine(x);
+      });
+      html +=
+        '<button type="button" class="btn ' + (isChosen ? "chosen" : "primary") + '" data-action="toggleCrop" data-val="' + esc(r.id) + '">' +
+        esc(isChosen ? T("btn_chosen") : T("btn_choose")) +
+        "</button>";
+      html += "</div>";
+    });
+
+    var dateText = KS.i18n.monthName(ui.lang(), KS.crops.dataMonth) + " " + KS.crops.dataYear;
+    html += line(T("sug_disclaimer", { date: dateText }), "hint");
+    html += "</section>";
+    return html;
+  }
+
   KS.screens = {
+    suggest: suggest,
     language: language,
     welcome: welcome,
     register: register,

@@ -12,6 +12,7 @@
     ob: { step: 0, a: {} },
     pendingDelete: null,
     histYear: null,
+    planMonth: null,
     flash: null
   };
 

@@ -134,6 +134,15 @@
       return true;
     },
 
+    // the 1 or 2 plants the farmer has chosen: [{ id, sowMonth }]
+    setSelected: function (list) {
+      var d = load();
+      if (!d.session || !d.users[d.session] || !d.users[d.session].farm) return false;
+      d.users[d.session].farm.selected = list;
+      save(d);
+      return true;
+    },
+
     addRain: function (date, mm) {
       var d = load();
       if (!d.session || !d.users[d.session]) return null;
