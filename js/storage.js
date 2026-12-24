@@ -120,6 +120,64 @@
       return { ok: true, user: u };
     },
 
+    /* ---- admin (this phone only) ---- */
+    adminHasPin: function () {
+      return !!load().adminPinHash;
+    },
+    adminSetPin: function (pin) {
+      var d = load();
+      d.adminPinHash = hashPin(pin, "admin");
+      save(d);
+    },
+    adminCheckPin: function (pin) {
+      var h = load().adminPinHash;
+      return !!h && h === hashPin(pin, "admin");
+    },
+    // one row per farmer registered on this phone
+    adminRows: function () {
+      var d = load();
+      var STR = (KS.i18n && KS.i18n.STR) || {};
+      return Object.keys(d.users || {})
+        .map(function (m) {
+          var u = d.users[m];
+          var f = u.farm || {};
+          var plants = (f.selected || []).map(function (s) {
+            var c = KS.crops && KS.crops.get(s.id);
+            return c && STR[c.nameKey] ? STR[c.nameKey].en : s.id;
+          });
+          return {
+            mobile: u.mobile || m,
+            name: u.name || "",
+            village: u.village || "",
+            registered: String(u.createdAt || "").slice(0, 10),
+            district: f.location && f.location.name ? f.location.name : "",
+            acres: f.acres == null ? "" : f.acres,
+            water: f.source || "",
+            plants: plants,
+            checkins: Array.isArray(u.checkins) ? u.checkins.length : 0,
+            photochecks: Array.isArray(u.photochecks) ? u.photochecks.length : 0,
+            rain: Array.isArray(u.rain) ? u.rain.length : 0
+          };
+        })
+        .sort(function (a, b) {
+          return a.registered < b.registered ? 1 : a.registered > b.registered ? -1 : 0;
+        });
+    },
+    adminCsv: function () {
+      // a cell that starts with = + - @ could run as a formula in Excel, so it gets a leading apostrophe
+      function cell(v) {
+        var t = String(v == null ? "" : v);
+        if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+        return '"' + t.replace(/"/g, '""') + '"';
+      }
+      var head = ["mobile", "name", "village", "registered", "district", "acres", "water_source", "plants", "weekly_checkins", "photo_checks", "rain_entries"];
+      var lines = [head.map(cell).join(",")];
+      Store.adminRows().forEach(function (r) {
+        lines.push([r.mobile, r.name, r.village, r.registered, r.district, r.acres, r.water, r.plants.join("; "), r.checkins, r.photochecks, r.rain].map(cell).join(","));
+      });
+      return lines.join("\r\n") + "\r\n";
+    },
+
     logout: function () {
       var d = load();
       d.session = null;

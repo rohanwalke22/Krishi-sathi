@@ -876,6 +876,78 @@ async function run() {
   a.act("back");
   check(a.q('[data-action="goCheckin"]') !== null, "back from a check-in returns to the dashboard");
 
+  console.log("11b. Admin: the farmers registered on this phone");
+  check(a.q('[data-action="goAdmin"]') === null, "no admin link inside a farmer's own app");
+  a.act("logout");
+  check(!!a.q('[data-action="goAdmin"]'), "welcome screen has the admin link");
+  a.act("goAdmin");
+  check(a.text().indexOf("Choose a 4-digit admin PIN") !== -1 && !!a.q('form[data-form="admSet"]'), "first time: asks to choose an admin PIN");
+  check(a.text().indexOf("only the farmers who registered on this phone") !== -1, "says the list is only for this phone");
+  check(a.text().indexOf("Ramesh") === -1 && a.text().indexOf("9876543210") === -1, "no farmer data before the PIN");
+  a.set("pin", "12"); a.set("pin2", "12");
+  a.submit("admSet");
+  check(a.err().indexOf("must be 4 digits") !== -1, "short admin PIN refused");
+  a.set("pin", "1234"); a.set("pin2", "4321");
+  a.submit("admSet");
+  check(a.err().indexOf("not the same") !== -1, "different PINs refused");
+  a.set("pin", "1234"); a.set("pin2", "1234");
+  a.submit("admSet");
+  check(a.text().indexOf("Farmers on this phone: 2") !== -1, "PIN saved: the list opens with 2 farmers");
+  check(a.text().indexOf("9876543210") !== -1 && a.text().indexOf("9123456780") !== -1, "both farmers are listed by mobile number");
+  var stored = a.store().users;
+  check(Object.keys(stored).every(function (m) {
+    var u = stored[m];
+    var want = "Check-ins: " + (u.checkins || []).length + ". Photo checks: " + (u.photochecks || []).length + ". Rain entries: " + (u.rain || []).length + ".";
+    return a.text().indexOf(want) !== -1;
+  }), "each farmer's counts (check-ins, photo checks, rain) match what is stored");
+  check((stored["9876543210"].checkins || []).length > 3 && (stored["9876543210"].photochecks || []).length >= 3, "the first farmer really has several records to count");
+  check(a.text().indexOf("Plants: Guava, Pomegranate") !== -1 && a.text().indexOf("Plants: Onion") !== -1, "the plants of each farmer are shown");
+  check(JSON.stringify(a.store()).indexOf('"1234"') === -1, "the admin PIN is not stored in plain text");
+  // download
+  var dl = { name: null, blob: null };
+  dom.window.URL.createObjectURL = function (b) { dl.blob = b; return "blob:fake"; };
+  dom.window.URL.revokeObjectURL = function () {};
+  dom.window.document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "A" && t.hasAttribute("download")) { dl.name = t.getAttribute("download"); e.preventDefault(); }
+  });
+  a.act("admCsv");
+  check(/^krishi-sathi-farmers-\d{4}-\d{2}-\d{2}\.csv$/.test(dl.name || ""), "the CSV file gets a dated name");
+  var csvBytes = await new Promise(function (resolve) {
+    var fr = new dom.window.FileReader();
+    fr.onload = function () { resolve(new Uint8Array(fr.result)); };
+    fr.readAsArrayBuffer(dl.blob);
+  });
+  var csvText = Buffer.from(csvBytes).toString("utf8");
+  var lines = csvText.replace(/^\ufeff/, "").trim().split(/\r\n/);
+  check(lines.length === 3 && lines[0].indexOf('"mobile","name"') === 0, "CSV has a header and 2 farmers");
+  check(csvBytes[0] === 0xef && csvBytes[1] === 0xbb && csvBytes[2] === 0xbf, "CSV starts with the mark that lets Excel read Marathi and Hindi");
+  check(csvText.indexOf('"9876543210"') !== -1 && csvText.indexOf("Guava; Pomegranate") !== -1, "CSV has the mobile number and plants");
+  // lock, then the PIN is needed
+  a.act("admLock");
+  check(!!a.q('form[data-form="admOpen"]') && a.text().indexOf("9876543210") === -1, "locking hides the list");
+  a.set("pin", "9999");
+  a.submit("admOpen");
+  check(a.err().indexOf("Wrong admin PIN") !== -1 && a.text().indexOf("9876543210") === -1, "wrong PIN: list stays hidden");
+  a.set("pin", "1234");
+  a.submit("admOpen");
+  check(a.text().indexOf("Farmers on this phone: 2") !== -1, "right PIN opens the list again");
+  a.act("back");
+  check(!!a.q('[data-action="goLogin"]'), "back returns to the welcome screen");
+  a.act("goAdmin");
+  check(!!a.q('form[data-form="admOpen"]'), "leaving the admin screen locks it again");
+  a.act("back");
+  a.act("changeLang");
+  a.act("setLang", '[data-val="hi"]');
+  a.act("goAdmin");
+  check(a.text().indexOf("एडमिन पिन") !== -1, "admin screen in Hindi");
+  a.act("back");
+  a.act("changeLang");
+  a.act("setLang", '[data-val="en"]');
+  a.act("goLogin");
+  a.set("mobile", "9123456780"); a.set("pin", "1111");
+  a.submit("login");
+
   console.log("12. Voice not available");
   dom.window.speechSynthesis = undefined;
   dom.window.__spoken.length = 0;

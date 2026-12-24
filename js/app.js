@@ -479,6 +479,9 @@
         ciToken++; // ignore a weather answer that is still on its way
         go("dashboard");
       }
+    } else if (s === "admin") {
+      state.adm = { unlocked: false };
+      go("welcome");
     } else if (s === "photo") {
       var ph = state.ph;
       if (ph.phase === "q" && ph.step > 0) {
@@ -535,6 +538,17 @@
         break;
       case "goRegister":
         go("register");
+        break;
+      case "goAdmin":
+        state.adm = { unlocked: false };
+        go("admin");
+        break;
+      case "admLock":
+        state.adm = { unlocked: false };
+        render();
+        break;
+      case "admCsv":
+        downloadCsv();
         break;
       case "goLogin":
         go("login");
@@ -666,12 +680,54 @@
 
     if (kind === "register") return submitRegister(form);
     if (kind === "login") return submitLogin(form);
+    if (kind === "admSet") return submitAdmSet(form);
+    if (kind === "admOpen") return submitAdmOpen(form);
     if (kind === "obPh") return submitPh(form);
     if (kind === "obAcres") return submitAcres(form);
     if (kind === "obPump") return submitPump(form);
     if (kind === "rain") return submitRain(form);
     if (kind === "ciPlanted") return submitPlanted(form);
     if (kind === "ciPlace") return submitPlace(form);
+  }
+
+  function submitAdmSet(form) {
+    var pin = normalize(val(form, "pin"));
+    var pin2 = normalize(val(form, "pin2"));
+    if (!/^\d{4}$/.test(pin)) return ui.showErr(T("adm_err_pin"));
+    if (pin !== pin2) return ui.showErr(T("adm_err_match"));
+    Store.adminSetPin(pin);
+    state.adm = { unlocked: true };
+    render();
+    ui.toast(T("adm_saved"));
+  }
+
+  function submitAdmOpen(form) {
+    var pin = normalize(val(form, "pin"));
+    if (!/^\d{4}$/.test(pin)) return ui.showErr(T("adm_err_pin"));
+    if (!Store.adminCheckPin(pin)) return ui.showErr(T("adm_err_wrong"));
+    state.adm = { unlocked: true };
+    render();
+  }
+
+  // gives the farmers' list to the person as a file (the phone saves it in Downloads)
+  function downloadCsv() {
+    if (!state.adm.unlocked) return;
+    var text = "\ufeff" + Store.adminCsv(); // the mark at the start lets Excel read Marathi and Hindi names
+    try {
+      var blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "krishi-sathi-farmers-" + Store.todayISO() + ".csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 2000);
+    } catch (e) {
+      ui.toast(T("adm_err_dl"));
+    }
   }
 
   function submitPlanted(form) {

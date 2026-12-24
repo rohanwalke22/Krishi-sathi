@@ -64,7 +64,42 @@
     html += line(T("welcome_help"), "");
     html += '<div class="optrow"><button type="button" class="opt primary" data-action="goRegister">' + esc(T("welcome_new")) + "</button>" + ui.speakBtn(T("welcome_new")) + "</div>";
     html += '<div class="optrow"><button type="button" class="opt" data-action="goLogin">' + esc(T("welcome_have")) + "</button>" + ui.speakBtn(T("welcome_have")) + "</div>";
-    html += '<div class="row">' + ui.btn("🌐 " + T("dash_lang"), "changeLang", "ghost") + "</div>";
+    html += '<div class="row">' + ui.btn("🌐 " + T("dash_lang"), "changeLang", "ghost") + ui.btn(T("adm_link"), "goAdmin", "ghost") + "</div>";
+    html += "</section>";
+    return html;
+  }
+
+  /* ---------- admin: the farmers registered on this phone ---------- */
+  function admin() {
+    var html = '<section class="screen">' + backBtn();
+    html += line(T("adm_title"), "h2");
+    if (!ui.state.adm.unlocked) {
+      var first = !KS.Store.adminHasPin();
+      html += line(T(first ? "adm_set_q" : "adm_enter"), "");
+      html += '<form data-form="' + (first ? "admSet" : "admOpen") + '" novalidate autocomplete="off">';
+      html += ui.field("f-apin", T("adm_pin"), '<input id="f-apin" name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">');
+      if (first) html += ui.field("f-apin2", T("adm_pin2"), '<input id="f-apin2" name="pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off">');
+      html += ui.errBox();
+      html += ui.submitBtn(T(first ? "adm_btn_set" : "adm_btn_open"));
+      html += "</form>";
+      html += line(T("adm_note"), "hint");
+    } else {
+      var rows = KS.Store.adminRows();
+      html += line(T("adm_note"), "hint");
+      html += line(T("adm_count", { n: rows.length }), "h3");
+      if (rows.length === 0) html += line(T("adm_none"), "");
+      rows.forEach(function (r) {
+        var plants = r.plants.length ? r.plants.join(", ") : T("adm_no_plants");
+        html += '<div class="card"><div class="cardtitle">' + esc(r.name) + " · " + esc(r.mobile) + "</div>";
+        html += line(
+          T("adm_row", { village: r.village || "-", acres: r.acres === "" ? "-" : r.acres, plants: plants, ci: r.checkins, ph: r.photochecks, rain: r.rain }),
+          "small"
+        );
+        html += "</div>";
+      });
+      html += ui.btn(T("adm_csv"), "admCsv", rows.length ? "primary" : "");
+      html += ui.btn(T("adm_lock"), "admLock", "");
+    }
     html += "</section>";
     return html;
   }
@@ -664,6 +699,7 @@
   }
 
   KS.screens = {
+    admin: admin,
     photo: photo,
     checkin: checkin,
     QUESTIONS: QUESTIONS,

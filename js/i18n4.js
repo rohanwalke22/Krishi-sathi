@@ -34,6 +34,40 @@
     },
     v_heard: { en: "I heard: {a}", mr: "मी ऐकले: {a}", hi: "मैंने सुना: {a}" },
 
+    /* ---- admin (the farmers registered on this phone) ---- */
+    adm_link: { en: "Admin (this phone)", mr: "अॅडमिन (हा फोन)", hi: "एडमिन (यह फ़ोन)" },
+    adm_title: { en: "Admin", mr: "अॅडमिन", hi: "एडमिन" },
+    adm_set_q: { en: "Choose a 4-digit admin PIN", mr: "4 अंकी अॅडमिन पिन निवडा", hi: "4 अंकों का एडमिन पिन चुनें" },
+    adm_enter: { en: "Enter the admin PIN", mr: "अॅडमिन पिन टाका", hi: "एडमिन पिन डालें" },
+    adm_pin: { en: "Admin PIN", mr: "अॅडमिन पिन", hi: "एडमिन पिन" },
+    adm_pin2: { en: "Type the PIN again", mr: "पिन पुन्हा टाका", hi: "पिन फिर से डालें" },
+    adm_btn_set: { en: "Save PIN", mr: "पिन जतन करा", hi: "पिन सेव करें" },
+    adm_btn_open: { en: "Open", mr: "उघडा", hi: "खोलें" },
+    adm_err_pin: { en: "The admin PIN must be 4 digits.", mr: "अॅडमिन पिन 4 अंकी असावा.", hi: "एडमिन पिन 4 अंकों का होना चाहिए।" },
+    adm_err_match: { en: "The two PINs are not the same.", mr: "दोन्ही पिन सारखे नाहीत.", hi: "दोनों पिन एक जैसे नहीं हैं।" },
+    adm_err_wrong: { en: "Wrong admin PIN.", mr: "अॅडमिन पिन चुकीचा आहे.", hi: "एडमिन पिन गलत है।" },
+    adm_err_dl: { en: "The file could not be made.", mr: "फाईल तयार करता आली नाही.", hi: "फ़ाइल नहीं बन सकी।" },
+    adm_saved: { en: "Admin PIN saved.", mr: "अॅडमिन पिन जतन केला.", hi: "एडमिन पिन सेव हो गया।" },
+    adm_note: {
+      en: "This list shows only the farmers who registered on this phone. Farmers on other phones are not here. The PIN only keeps casual users out.",
+      mr: "ही यादी फक्त या फोनवर नोंदणी केलेल्या शेतकऱ्यांची आहे. इतर फोनवरील शेतकरी यात नाहीत. पिन फक्त सहज उघडण्यापासून रोखतो.",
+      hi: "यह सूची सिर्फ़ इस फ़ोन पर रजिस्टर हुए किसानों की है। दूसरे फ़ोन के किसान इसमें नहीं हैं। पिन सिर्फ़ आम लोगों को रोकता है।"
+    },
+    adm_count: { en: "Farmers on this phone: {n}", mr: "या फोनवरील शेतकरी: {n}", hi: "इस फ़ोन के किसान: {n}" },
+    adm_none: {
+      en: "No farmers have registered on this phone yet.",
+      mr: "या फोनवर अजून कोणत्याही शेतकऱ्याने नोंदणी केलेली नाही.",
+      hi: "इस फ़ोन पर अभी किसी किसान ने रजिस्टर नहीं किया है।"
+    },
+    adm_no_plants: { en: "none yet", mr: "अजून नाही", hi: "अभी नहीं" },
+    adm_row: {
+      en: "{village}, {acres} acres. Plants: {plants}. Check-ins: {ci}. Photo checks: {ph}. Rain entries: {rain}.",
+      mr: "{village}, {acres} एकर. पिके: {plants}. साप्ताहिक तपासण्या: {ci}. फोटो तपासण्या: {ph}. पावसाच्या नोंदी: {rain}.",
+      hi: "{village}, {acres} एकड़। पौधे: {plants}। साप्ताहिक जाँच: {ci}। फोटो जाँच: {ph}। बारिश की प्रविष्टियाँ: {rain}।"
+    },
+    adm_csv: { en: "Download list (CSV)", mr: "यादी डाउनलोड करा (CSV)", hi: "सूची डाउनलोड करें (CSV)" },
+    adm_lock: { en: "Lock", mr: "बंद करा", hi: "बंद करें" },
+
     /* ---- photo check: screens ---- */
     dash_photo: { en: "Photo check", mr: "फोटो तपासणी", hi: "फोटो जाँच" },
     ph_title: { en: "Photo check", mr: "फोटो तपासणी", hi: "फोटो जाँच" },
