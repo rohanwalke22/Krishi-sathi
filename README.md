@@ -2,9 +2,28 @@
 
 A farm advisor for farmers, in **Marathi, Hindi and English**. It guides the farmer step by step, from choosing a crop or fruit tree to harvest. Every line on screen has a speaker button, so farmers who cannot read well can listen.
 
-> **Status: Day 4 of 5.** Foundation, water budget, suggestions, weekly check-in, voice answers and the photo check are done. Day 5 is real-farmer testing and deployment. See the roadmap below.
+> **Status: Day 5 of 5.** Everything that can be built and tested without farmers is done: farm setup, suggestions, weekly check-in, voice answers, photo check and an admin list. What is left is testing with real farmers (see [TESTING.md](TESTING.md)) and fixing what they find.
+
+## Screenshots
+
+English, Marathi and Hindi (demo farmer, not a real person). Left to right: home, a check-in question, the weekly advice, the photo check advice.
+
+![English](docs/screenshots/overview-en.png)
+![Marathi](docs/screenshots/overview-mr.png)
+![Hindi](docs/screenshots/overview-hi.png)
+
+More: welcome screen, suggestions, a photo-check question, the admin list.
+
+![More screens](docs/screenshots/overview-more.png)
 
 ## What works today
+
+### Day 5 - Admin list (this phone only) and a test guide
+- On the welcome screen, **Admin (this phone)** asks the person to choose a 4-digit admin PIN the first time. After that the PIN opens a list of every farmer who registered **on this phone**: name, mobile, village, plants, and how many check-ins, photo checks and rain entries.
+- **Download list (CSV)** saves the list as a file that Excel or Google Sheets can open (Marathi and Hindi names are kept). Cells that start with `=`, `+`, `-` or `@` get a leading apostrophe, so a farmer's name cannot run as a spreadsheet formula.
+- **This is not a central registry.** Each farmer's data lives only on their own phone, so the list shows only the farmers on the phone you are holding. It is useful when one phone is shared (for example at a Krishi Kendra stall) or for a demo. The PIN only keeps casual users out: it is checked inside the app on the phone, so it is not strong security.
+- A real "all farmers" admin dashboard needs a small online database. That is the first thing to add next (see "Next steps").
+- [TESTING.md](TESTING.md) is a one-page guide for testing the app with a farmer.
 
 ### Day 4 - "Speak, and show a photo"
 - **Voice answers:** on every check-in and photo question there is a 🎤 *Speak your answer* button. The farmer says "dry", "पिवळी", "हो" and the app picks the answer. If it did not understand it says **"I did not understand. Please say it again."** (on screen and aloud). After two misses it reminds the farmer that the answers can also be tapped.
@@ -57,7 +76,7 @@ A farm advisor for farmers, in **Marathi, Hindi and English**. It guides the far
 | 2 ✅ | Water budget engine + crop / fruit tree recommender (soybean, onion, cotton, pomegranate, guava) |
 | 3 ✅ | Weekly check-in and "do / don't do" advice, weather-based alerts |
 | 4 ✅ | Photo check for disease / pest / weed (photo + guided questions), voice answers ("didn't understand, say again") |
-| 5 | Real-farmer testing, bug fixes, deployment, screenshots |
+| 5 ✅/⏳ | Admin list, screenshots and test guide: done. Testing with real farmers and fixing what they find: you + me, next |
 
 ## Run it
 
@@ -83,12 +102,13 @@ npm install
 npm test
 ```
 
-This runs five things:
+This runs six things:
 1. **Static checks:** JavaScript syntax, HTML structure, script order, offline cache list, and that every text exists in all 3 languages.
 2. **Engine tests (`tests/engine.js`):** hand-checked cases for the water budget and recommender, plus a sweep of ~100,000 different farms and planting months to make sure the engine never gives a nonsense answer.
 3. **Advice tests (`tests/advice.js`):** growth stages, every watering rule, rain-only farms, weather warnings, pump hours, the weather module (parse, cache, offline), and a sweep of about 780,000 answer combinations that checks the safety rule (no pesticide names or doses, never "water" and "do not water" together).
 4. **Voice and photo tests (`tests/photo.js`):** about 200 spoken phrases in Marathi, Hindi and English (including phrases that must be refused), every photo-check combination (a safety rule must hold in all of them), and a scan of every text for chemical names and doses.
-5. **App walkthrough (`tests/smoke.js`):** opens the real app in a fake browser (with fake weather, fake GPS and a fake microphone) and acts like a farmer: register → farm setup → suggestions → choose plants → planting date → place → check-in → advice → rain log → yearly records, in all 3 languages.
+5. **Admin tests (`tests/admin.js`):** admin PIN, the farmer list, and the CSV (a name that starts with `=` cannot become a formula; quotes and commas stay in one cell; no PIN or hash leaves the app).
+6. **App walkthrough (`tests/smoke.js`):** opens the real app in a fake browser (with fake weather, fake GPS and a fake microphone) and acts like a farmer: register → farm setup → suggestions → choose plants → planting date → place → check-in → advice → rain log → yearly records, in all 3 languages.
 
 ## Project structure
 
@@ -112,7 +132,9 @@ js/ui.js            small HTML helpers
 js/screens.js       every screen
 js/app.js           taps, forms, navigation
 sw.js, manifest.json   offline mode + installable app
-tests/              automated checks (check.js, engine.js, advice.js, photo.js, smoke.js)
+tests/              automated checks (check.js, engine.js, advice.js, photo.js, admin.js, smoke.js)
+docs/screenshots/   pictures used in this README
+TESTING.md          how to test the app with a farmer
 ```
 
 ## How the suggestion works
@@ -155,6 +177,12 @@ Every number in `js/crops.js` is tagged `CONFIRMED` or `APPROX`.
 - Water-need and stage rules for each plant are general guidance (see the confidence list above), not a replacement for the local agriculture officer.
 - Marathi and Hindi texts were written by Claude. Please have a native speaker read `js/i18n.js`, `js/i18n2.js` and `js/i18n3.js`.
 - Only 5 plants for now, on purpose. Adding a plant means adding one entry in `js/crops.js`.
+
+## Next steps (after the 26th)
+- **Online database** (for example Firebase or Supabase, both have free plans) so an admin can see all farmers on all phones, and so a farmer keeps their data if they change phones. This needs a proper login and a privacy notice.
+- **More plants:** each new plant is a block of data in `js/crops.js` plus its stages. Get the numbers from the Krishi Vigyan Kendra or the agriculture university.
+- **Native-speaker review** of every Marathi and Hindi text and the voice word lists.
+- **A photo model** only if one exists for your plants and has been tested on real field photos.
 
 ## Notes
 
