@@ -123,6 +123,7 @@
       lasts: rainOnly ? null : a.lasts,
       pump: rainOnly ? null : a.pump,
       selected: keep,
+      location: a.location || null,
       updatedAt: new Date().toISOString()
     });
     go("dashboard");
@@ -173,6 +174,129 @@
     Speech.say(T("choice_saved"), ui.langCode());
   }
 
+  /* ---------- weekly check-in ---------- */
+  var ciToken = 0; // so a slow weather answer cannot land on a different screen
+
+  function resetCheckin() {
+    state.ci = { phase: "pick", cropId: null, q: 0, answers: {}, status: "idle", advice: null, locStatus: null, skipWeather: false };
+  }
+
+  function currentSel(id) {
+    var u = Store.currentUser();
+    var found = null;
+    ((u && u.farm && u.farm.selected) || []).forEach(function (s) {
+      if (s.id === id) found = s;
+    });
+    return found;
+  }
+
+  // decide which step comes next for the chosen plant
+  function ciNextPhase() {
+    var ci = state.ci;
+    var u = Store.currentUser();
+    var sel = currentSel(ci.cropId);
+    var crop = KS.crops.get(ci.cropId);
+    if (!sel || !crop) {
+      ci.phase = "pick";
+    } else if (!crop.perennial && !sel.plantedOn) {
+      ci.phase = "planted";
+    } else if (!u.farm.location && !ci.skipWeather) {
+      ci.phase = "place";
+    } else {
+      ci.phase = "q";
+      ci.q = 0;
+    }
+  }
+
+  function startCheckin() {
+    resetCheckin();
+    ciToken++;
+    var u = Store.currentUser();
+    var sel = (u && u.farm && u.farm.selected) || [];
+    if (sel.length === 0) return go("suggest");
+    if (sel.length === 1) {
+      state.ci.cropId = sel[0].id;
+      ciNextPhase();
+    }
+    go("checkin");
+  }
+
+  function finishQuestions() {
+    var ci = state.ci;
+    var u = Store.currentUser();
+    var crop = KS.crops.get(ci.cropId);
+    var sel = currentSel(ci.cropId);
+    var today = Store.todayISO();
+    ci.phase = "result";
+    ci.status = "loading";
+    ci.advice = null;
+    var token = ++ciToken;
+    render();
+
+    var loc = u.farm.location;
+    var wxPromise =
+      loc && !ci.skipWeather ? KS.weather.get(loc, { today: today }) : Promise.resolve(null);
+
+    wxPromise.then(function (wx) {
+      if (token !== ciToken || state.screen !== "checkin" || state.ci !== ci) return; // the farmer moved on
+      var adv = KS.advice.compute({
+        crop: crop,
+        farm: u.farm,
+        plantedOn: sel ? sel.plantedOn || null : null,
+        today: today,
+        answers: ci.answers,
+        forecast: wx,
+        rain7: Store.rainLastDays(7, today)
+      });
+      ci.advice = adv;
+      ci.status = "done";
+      Store.addCheckin({ date: today, cropId: ci.cropId, action: adv.irrigation.action, answers: ci.answers });
+      render();
+      ui.toast(T("res_saved"));
+    });
+  }
+
+  function useLocation(lat, lon, label) {
+    Store.setLocation({ lat: Math.round(lat * 100) / 100, lon: Math.round(lon * 100) / 100, label: label });
+    ui.toast(T("loc_saved", { place: label }));
+    ciNextPhase();
+    render();
+  }
+
+  function ciGps() {
+    var ci = state.ci;
+    if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== "function") {
+      ci.locStatus = "err";
+      render(true);
+      Speech.say(T("loc_err"), ui.langCode());
+      return;
+    }
+    ci.locStatus = "wait";
+    render(true);
+    var token = ciToken;
+    navigator.geolocation.getCurrentPosition(
+      function (pos) {
+        if (token !== ciToken || state.screen !== "checkin" || state.ci !== ci) return;
+        var lat = pos && pos.coords ? pos.coords.latitude : NaN;
+        var lon = pos && pos.coords ? pos.coords.longitude : NaN;
+        if (!isFinite(lat) || !isFinite(lon) || lat < 5 || lat > 40 || lon < 60 || lon > 100) {
+          ci.locStatus = "err";
+          render(true);
+          Speech.say(T("loc_err"), ui.langCode());
+          return;
+        }
+        useLocation(lat, lon, T("loc_mine"));
+      },
+      function () {
+        if (token !== ciToken || state.screen !== "checkin" || state.ci !== ci) return;
+        ci.locStatus = "err";
+        render(true);
+        Speech.say(T("loc_err"), ui.langCode());
+      },
+      { timeout: 10000, maximumAge: 600000 }
+    );
+  }
+
   /* ---------- back button ---------- */
   function goBack() {
     var s = state.screen;
@@ -188,6 +312,14 @@
       }
     } else if (s === "register" || s === "login") {
       go("welcome");
+    } else if (s === "checkin") {
+      if (state.ci.phase === "q" && state.ci.q > 0) {
+        state.ci.q--;
+        render();
+      } else {
+        ciToken++; // ignore a weather answer that is still on its way
+        go("dashboard");
+      }
     } else if (s === "rain" || s === "history" || s === "suggest") {
       go("dashboard");
     } else {
@@ -251,6 +383,46 @@
       case "toggleCrop":
         toggleCrop(value);
         break;
+      case "goCheckin":
+        startCheckin();
+        break;
+      case "ciPick":
+        state.ci.cropId = value;
+        ciNextPhase();
+        render();
+        break;
+      case "ciAnswer":
+        state.ci.answers[el.getAttribute("data-key")] = value;
+        if (state.ci.q < KS.screens.QUESTIONS.length - 1) {
+          state.ci.q++;
+          render();
+        } else {
+          finishQuestions();
+        }
+        break;
+      case "ciNotPlanted":
+        ciToken++;
+        ui.toast(T("planted_not_msg"));
+        Speech.say(T("planted_not_msg"), ui.langCode());
+        go("dashboard");
+        break;
+      case "ciGps":
+        ciGps();
+        break;
+      case "ciSkipPlace":
+        state.ci.skipWeather = true;
+        ciNextPhase();
+        render();
+        break;
+      case "ciOther":
+        ciToken++;
+        resetCheckin();
+        render();
+        break;
+      case "ciDone":
+        ciToken++;
+        go("dashboard");
+        break;
       case "editFarm":
         var u = Store.currentUser();
         startOnboarding(u && u.farm ? u.farm : null);
@@ -302,6 +474,25 @@
     if (kind === "obAcres") return submitAcres(form);
     if (kind === "obPump") return submitPump(form);
     if (kind === "rain") return submitRain(form);
+    if (kind === "ciPlanted") return submitPlanted(form);
+    if (kind === "ciPlace") return submitPlace(form);
+  }
+
+  function submitPlanted(form) {
+    var date = val(form, "planted");
+    var today = Store.todayISO();
+    if (!date || !Store.isValidISODate(date)) return ui.showErr(T("err_date"));
+    if (date > today) return ui.showErr(T("err_future"));
+    if (KS.advice.daysBetween(date, today) > 365) return ui.showErr(T("err_planted_old"));
+    Store.setPlanted(state.ci.cropId, date);
+    ciNextPhase();
+    render();
+  }
+
+  function submitPlace(form) {
+    var place = KS.places.get(val(form, "district"));
+    if (!place) return ui.showErr(T("err_loc_pick"));
+    useLocation(place.lat, place.lon, place.name.en);
   }
 
   function submitRegister(form) {

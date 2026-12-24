@@ -12,6 +12,17 @@
   var CROPS = [
     {
       id: "soybean",
+      waterIntervalDays: 12, // APPROX: days between waterings when irrigation is used (soybean is normally rain-fed)
+      irrigDepthMm: 40, // APPROX: protective irrigation
+      // Growth stages by days since sowing. APPROX (state agriculture university ranges), verify with MPKV / KVK.
+      // water: "normal" | "critical" (never let it go dry) | "stop" (stop irrigation, getting ready for harvest)
+      stages: [
+        { from: 0, to: 20, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 21, to: 45, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 46, to: 75, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_soy_protective"]] },
+        { from: 76, to: 100, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 101, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_soy_harvest"]] }
+      ],
       type: "crop",
       nameKey: "crop_soybean",
       sowMonths: [6, 7], // Jun-Jul, after the first good monsoon rain
@@ -33,6 +44,16 @@
     },
     {
       id: "cotton",
+      waterIntervalDays: 12, // APPROX
+      irrigDepthMm: 50, // APPROX
+      // Stages by days since sowing, APPROX. MPKV gives 145-210 days depending on variety.
+      stages: [
+        { from: 0, to: 30, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 31, to: 70, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 71, to: 120, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 121, to: 160, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["dont", "t_no_standing_water"]] },
+        { from: 161, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_cotton_pick"]] }
+      ],
       type: "crop",
       nameKey: "crop_cotton",
       sowMonths: [6, 7, 3, 4], // Jun-Jul rainfed or irrigated; Mar-Apr summer irrigated. CONFIRMED: MPKV Rahuri
@@ -54,6 +75,15 @@
     },
     {
       id: "onion",
+      waterIntervalDays: 7, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since transplanting, APPROX. Irrigation is normally stopped about 10-15 days before harvest.
+      stages: [
+        { from: 0, to: 20, nameKey: "st_establish", water: "normal", tips: [["do", "t_onion_light"], ["do", "t_weed_early"]] },
+        { from: 21, to: 60, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 61, to: 112, nameKey: "st_bulb", water: "critical", tips: [["do", "t_critical_water"], ["dont", "t_no_standing_water"]] },
+        { from: 113, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_onion_harvest"]] }
+      ],
       type: "crop",
       nameKey: "crop_onion",
       sowMonths: [11, 12, 1], // rabi transplanting. APPROX
@@ -75,6 +105,13 @@
     },
     {
       id: "pomegranate",
+      waterIntervalDays: 3, // APPROX: drip every 2-3 days
+      // Fruit trees go by the calendar month, not by days since planting. APPROX.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_even_water"], ["do", "t_mulch"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
       type: "fruit",
       nameKey: "crop_pomegranate",
       sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
@@ -97,6 +134,12 @@
     },
     {
       id: "guava",
+      waterIntervalDays: 4, // APPROX
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
       type: "fruit",
       nameKey: "crop_guava",
       sowMonths: [7, 8, 2, 3], // APPROX

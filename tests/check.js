@@ -16,7 +16,7 @@ function ok(msg) {
 
 /* 1. JS syntax */
 console.log("JS syntax");
-["js/i18n.js", "js/i18n2.js", "js/crops.js", "js/engine.js", "js/storage.js", "js/speech.js", "js/ui.js", "js/screens.js", "js/app.js", "sw.js"].forEach(function (f) {
+["js/i18n.js", "js/i18n2.js", "js/i18n3.js", "js/crops.js", "js/engine.js", "js/places.js", "js/weather.js", "js/advice.js", "js/storage.js", "js/speech.js", "js/ui.js", "js/screens.js", "js/app.js", "sw.js"].forEach(function (f) {
   try {
     new vm.Script(fs.readFileSync(path.join(root, f), "utf8"), { filename: f });
     ok(f);
@@ -61,11 +61,11 @@ while ((mt = re.exec(html))) {
 }
 if (balanced && stack.length) fail("unclosed tags: " + stack.join(", "));
 else if (balanced) ok("index.html tags balanced");
-["css/style.css", "js/i18n.js", "js/i18n2.js", "js/crops.js", "js/engine.js", "js/storage.js", "js/speech.js", "js/ui.js", "js/screens.js", "js/app.js", "manifest.json"].forEach(function (f) {
+["css/style.css", "js/i18n.js", "js/i18n2.js", "js/i18n3.js", "js/crops.js", "js/engine.js", "js/places.js", "js/weather.js", "js/advice.js", "js/storage.js", "js/speech.js", "js/ui.js", "js/screens.js", "js/app.js", "manifest.json"].forEach(function (f) {
   if (html.indexOf(f) === -1) fail("index.html does not reference " + f);
 });
 // script order matters: texts, data and engine must load before the screens
-var order = ["js/i18n.js", "js/i18n2.js", "js/crops.js", "js/engine.js", "js/storage.js", "js/ui.js", "js/screens.js", "js/app.js"].map(function (f) { return html.indexOf(f); });
+var order = ["js/i18n.js", "js/i18n2.js", "js/i18n3.js", "js/crops.js", "js/engine.js", "js/places.js", "js/weather.js", "js/advice.js", "js/storage.js", "js/ui.js", "js/screens.js", "js/app.js"].map(function (f) { return html.indexOf(f); });
 if (order.some(function (v, i) { return i > 0 && v < order[i - 1]; })) fail("scripts are loaded in the wrong order in index.html");
 else ok("script order in index.html");
 // the service worker must cache every script the page loads
@@ -80,6 +80,7 @@ var sandbox = { window: {} };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(path.join(root, "js/i18n.js"), "utf8"), sandbox);
 vm.runInContext(fs.readFileSync(path.join(root, "js/i18n2.js"), "utf8"), sandbox);
+vm.runInContext(fs.readFileSync(path.join(root, "js/i18n3.js"), "utf8"), sandbox);
 var I = sandbox.window.KS.i18n;
 var keys = Object.keys(I.STR);
 var langs = ["en", "mr", "hi"];
@@ -102,7 +103,7 @@ keys.forEach(function (k) {
   });
   // Marathi and Hindi must contain Devanagari (not copied English)
   ["mr", "hi"].forEach(function (l) {
-    var v = I.STR[k][l] || "";
+    var v = (I.STR[k][l] || "").replace(/\{\w+\}/g, "").replace(/Open-Meteo\.com/g, "");
     if (/[a-zA-Z]{4,}/.test(v) && !/[ऀ-ॿ]/.test(v)) fail(k + " in " + l + " looks untranslated");
   });
 });
@@ -121,14 +122,22 @@ while ((mt = r2.exec(code))) used[mt[1]] = 1;
 var r3 = /ui\.T\(\s*"([a-z_0-9]+)"\s*[,)]/g;
 while ((mt = r3.exec(code))) used[mt[1]] = 1;
 // keys written inside the engine and the crop data
-["js/engine.js", "js/crops.js"].forEach(function (f) {
+["js/engine.js", "js/crops.js", "js/advice.js"].forEach(function (f) {
   var txt = fs.readFileSync(path.join(root, f), "utf8");
-  var r4 = /"((?:r|crop)_[a-z_0-9]+)"/g;
+  var r4 = /"((?:r|crop|st|t|a)_[a-z_0-9]+)"/g;
   var mm;
   while ((mm = r4.exec(txt))) used[mm[1]] = 1;
 });
 // dynamic keys
 ["good", "maybe", "no"].forEach(function (s) { used["verdict_" + s] = 1; });
+["now", "soon", "wait_rain", "skip_wet", "stop", "ok", "rain_only_dry"].forEach(function (s) { used["act_" + s] = 1; });
+// every question, answer and stage tip is listed in the screens / crop data
+var qs = fs.readFileSync(path.join(root, "js/screens.js"), "utf8");
+var r5 = /\["[a-z]+", "((?:q|m|l|w|p|wt)_[a-z_]+)"\]/g;
+var mq;
+while ((mq = r5.exec(qs))) used[mq[1]] = 1;
+var r6 = /q: "(q_[a-z_]+)"/g;
+while ((mq = r6.exec(qs))) used[mq[1]] = 1;
 ["black", "red", "light"].forEach(function (s) { used["soil_" + s] = 1; });
 used["dont_know"] = 1;
 ["acid", "neutral", "alkaline"].forEach(function (s) { used["ph_" + s] = 1; used["phs_" + s] = 1; });

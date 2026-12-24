@@ -143,6 +143,105 @@
       return true;
     },
 
+    // the day the farmer planted one of the chosen plants
+    setPlanted: function (id, date) {
+      var d = load();
+      if (!d.session || !d.users[d.session] || !d.users[d.session].farm) return false;
+      var hit = false;
+      (d.users[d.session].farm.selected || []).forEach(function (s) {
+        if (s.id === id) {
+          s.plantedOn = date;
+          hit = true;
+        }
+      });
+      if (hit) save(d);
+      return hit;
+    },
+
+    // where the farm is, for the weather forecast: { lat, lon, label }
+    setLocation: function (loc) {
+      var d = load();
+      if (!d.session || !d.users[d.session] || !d.users[d.session].farm) return false;
+      d.users[d.session].farm.location = loc;
+      save(d);
+      return true;
+    },
+
+    addCheckin: function (entry) {
+      var d = load();
+      if (!d.session || !d.users[d.session]) return null;
+      var u = d.users[d.session];
+      if (!Array.isArray(u.checkins)) u.checkins = [];
+      var rec = {
+        id: newId(),
+        date: entry.date,
+        cropId: entry.cropId,
+        action: entry.action,
+        answers: entry.answers
+      };
+      u.checkins.push(rec);
+      save(d);
+      return rec;
+    },
+
+    // newest first
+    checkinsSorted: function () {
+      var u = Store.currentUser();
+      if (!u || !Array.isArray(u.checkins)) return [];
+      return u.checkins.slice().sort(function (a, b) {
+        if (a.date === b.date) return a.id < b.id ? 1 : -1;
+        return a.date < b.date ? 1 : -1;
+      });
+    },
+
+    // date of the latest check-in for one plant, or null
+    lastCheckinDate: function (cropId) {
+      var all = Store.checkinsSorted();
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].cropId === cropId) return all[i].date;
+      }
+      return null;
+    },
+
+    // rain the farmer recorded in the last n days, today included
+    rainLastDays: function (n, todayISO) {
+      var u = Store.currentUser();
+      if (!u) return 0;
+      var t = todayISO.split("-");
+      var from = new Date(Date.UTC(+t[0], +t[1] - 1, +t[2] - (n - 1))).toISOString().slice(0, 10);
+      var total = 0;
+      u.rain.forEach(function (r) {
+        if (r.date >= from && r.date <= todayISO) total += r.mm;
+      });
+      return Math.round(total * 10) / 10;
+    },
+
+    // every year that has a rain entry or a check-in, newest first
+    allYears: function () {
+      var seen = {};
+      var years = [];
+      Store.rainSorted()
+        .map(function (r) {
+          return r.date;
+        })
+        .concat(
+          Store.checkinsSorted().map(function (c) {
+            return c.date;
+          })
+        )
+        .forEach(function (date) {
+          var y = date.slice(0, 4);
+          if (!seen[y]) {
+            seen[y] = true;
+            years.push(y);
+          }
+        });
+      years.sort(function (a, b) {
+        return a < b ? 1 : -1;
+      });
+      return years;
+    },
+
     addRain: function (date, mm) {
       var d = load();
       if (!d.session || !d.users[d.session]) return null;

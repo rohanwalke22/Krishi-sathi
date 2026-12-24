@@ -13,6 +13,7 @@
     pendingDelete: null,
     histYear: null,
     planMonth: null,
+    ci: { phase: "pick", cropId: null, q: 0, answers: {}, status: "idle", advice: null, locStatus: null, skipWeather: false },
     flash: null
   };
 

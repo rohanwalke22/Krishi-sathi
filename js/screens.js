@@ -194,7 +194,19 @@
     html += line(T("dash_hello", { name: user.name }), "h2");
 
     var chosen = user.farm.selected || [];
-    var nextKey = chosen.length === 0 ? "next_choose" : user.rain.length === 0 ? "next_rain" : "next_keep";
+    var today = KS.Store.todayISO();
+    var anyUnplanted = false;
+    var anyDue = false;
+    chosen.forEach(function (s) {
+      if (!s.plantedOn) {
+        anyUnplanted = true;
+        return;
+      }
+      var last = KS.Store.lastCheckinDate(s.id);
+      if (!last || KS.advice.daysBetween(last, today) >= 7) anyDue = true;
+    });
+    var nextKey =
+      chosen.length === 0 ? "next_choose" : anyUnplanted ? "next_plant" : anyDue ? "next_checkin" : user.rain.length === 0 ? "next_rain" : "next_keep";
     html += '<div class="card next"><div class="cardtitle">' + esc(T("dash_next_title")) + "</div>" + line(T(nextKey), "") + "</div>";
 
     if (chosen.length > 0) {
@@ -208,6 +220,7 @@
             ? T("mychoice_now", { crop: T(c.nameKey) })
             : T("mychoice_line", { crop: T(c.nameKey), month: KS.i18n.monthName(ui.lang(), s.sowMonth - 1) });
         html += line(text, "");
+        html += line(s.plantedOn ? T("planted_on", { date: formatDate(s.plantedOn) }) : T("not_planted"), "small");
       });
       html += "</div>";
     }
@@ -218,7 +231,11 @@
     });
     html += "</div>";
 
-    html += '<div class="optrow"><button type="button" class="opt primary" data-action="goSuggest">🌱 ' + esc(T("dash_suggest")) + "</button>" + ui.speakBtn(T("dash_suggest")) + "</div>";
+    var suggestCls = chosen.length === 0 ? "opt primary" : "opt";
+    if (chosen.length > 0) {
+      html += '<div class="optrow"><button type="button" class="opt primary" data-action="goCheckin">📋 ' + esc(T("dash_checkin")) + "</button>" + ui.speakBtn(T("dash_checkin")) + "</div>";
+    }
+    html += '<div class="optrow"><button type="button" class="' + suggestCls + '" data-action="goSuggest">🌱 ' + esc(T("dash_suggest")) + "</button>" + ui.speakBtn(T("dash_suggest")) + "</div>";
     html += '<div class="optrow"><button type="button" class="opt" data-action="goRain">🌧️ ' + esc(T("dash_rain")) + "</button>" + ui.speakBtn(T("dash_rain")) + "</div>";
     html += '<div class="optrow"><button type="button" class="opt" data-action="goHistory">📅 ' + esc(T("dash_history")) + "</button>" + ui.speakBtn(T("dash_history")) + "</div>";
     html += '<div class="optrow"><button type="button" class="opt" data-action="editFarm">🌾 ' + esc(T("dash_edit_farm")) + "</button>" + ui.speakBtn(T("dash_edit_farm")) + "</div>";
@@ -263,7 +280,7 @@
 
   /* ---------- history by year ---------- */
   function history() {
-    var years = KS.Store.rainYears();
+    var years = KS.Store.allYears();
     var html = '<section class="screen">' + backBtn();
     html += line(T("hist_title"), "h2");
     if (years.length === 0) {
@@ -291,7 +308,22 @@
       var pct = max > 0 ? Math.max(4, Math.round((v / max) * 100)) : 0;
       html += '<div class="monthrow"><div class="line"><p>' + esc(text) + "</p>" + ui.speakBtn(text) + '</div><div class="bar"><div class="barfill" style="width:' + pct + '%"></div></div></div>';
     });
-    html += "</div></section>";
+    html += "</div>";
+
+    // weekly check-ins of that year
+    var cis = KS.Store.checkinsSorted().filter(function (c) {
+      return c.date.slice(0, 4) === ui.state.histYear;
+    });
+    if (cis.length > 0) {
+      html += '<div class="card"><div class="cardtitle">' + esc(T("hist_checkins", { year: ui.state.histYear })) + "</div>";
+      cis.forEach(function (c) {
+        var crop = KS.crops.get(c.cropId);
+        var text = T("hist_ci_line", { date: formatDate(c.date), crop: crop ? T(crop.nameKey) : c.cropId, action: T("act_" + c.action) });
+        html += line(text, "small");
+      });
+      html += "</div>";
+    }
+    html += "</section>";
     return html;
   }
 
@@ -387,7 +419,127 @@
     return html;
   }
 
+  /* ---------- weekly check-in ---------- */
+  var QUESTIONS = [
+    { id: "moisture", q: "q_moisture", opts: [["dry", "m_dry"], ["ok", "m_ok"], ["wet", "m_wet"]] },
+    { id: "leaves", q: "q_leaves", opts: [["green", "l_green"], ["yellow", "l_yellow"], ["droop", "l_droop"], ["spots", "l_spots"]] },
+    { id: "weeds", q: "q_weeds", opts: [["few", "w_few"], ["many", "w_many"]] },
+    { id: "pests", q: "q_pests", opts: [["no", "p_no"], ["yes", "p_yes"]] },
+    { id: "watered", q: "q_watered", opts: [["today", "wt_today"], ["few", "wt_few"], ["week", "wt_week"], ["more", "wt_more"]] }
+  ];
+
+  function adviceLine(item) {
+    var text = T(item.key, item.params || {});
+    var icon = item.kind === "do" ? "✅" : "⛔";
+    return (
+      '<div class="line reason ' + (item.kind === "do" ? "good" : "bad") + '"><span class="ico" aria-hidden="true">' + icon + "</span><p>" + esc(text) + "</p>" + ui.speakBtn(text) + "</div>"
+    );
+  }
+
+  function checkin() {
+    var ci = ui.state.ci;
+    var user = KS.Store.currentUser();
+    var crop = ci.cropId ? KS.crops.get(ci.cropId) : null;
+    var today = KS.Store.todayISO();
+    var html = '<section class="screen">' + backBtn();
+
+    if (ci.phase === "pick") {
+      html += line(T("ci_title"), "h2");
+      html += line(T("ci_pick_q"), "h3");
+      (user.farm.selected || []).forEach(function (s) {
+        var c = KS.crops.get(s.id);
+        if (c) html += ui.optRow(T(c.nameKey), { action: "ciPick", val: s.id }, false);
+      });
+    } else if (ci.phase === "planted") {
+      html += line(T("ci_title"), "h2");
+      html += '<form data-form="ciPlanted" novalidate>';
+      html += ui.field("f-planted", T("planted_q", { crop: T(crop.nameKey) }), '<input id="f-planted" name="planted" type="date" max="' + today + '" value="' + today + '">');
+      html += ui.errBox();
+      html += ui.submitBtn(T("btn_save"));
+      html += "</form>";
+      html += '<div class="optrow"><button type="button" class="opt" data-action="ciNotPlanted">' + esc(T("planted_not")) + "</button>" + ui.speakBtn(T("planted_not")) + "</div>";
+    } else if (ci.phase === "place") {
+      html += line(T("loc_title"), "h2");
+      html += line(T("loc_why"), "hint");
+      html += '<div class="optrow"><button type="button" class="opt primary" data-action="ciGps">' + esc(T("loc_gps")) + "</button>" + ui.speakBtn(T("loc_gps")) + "</div>";
+      if (ci.locStatus === "wait") html += line(T("loc_wait"), "hint");
+      if (ci.locStatus === "err") {
+        html += '<div class="err" role="alert"><p>' + esc(T("loc_err")) + "</p>" + ui.speakBtn(T("loc_err")) + "</div>";
+      }
+      var opts = '<option value="">' + esc(T("loc_choose")) + "</option>";
+      KS.places.list.forEach(function (p) {
+        opts += '<option value="' + esc(p.id) + '">' + esc(p.name[ui.lang()] || p.name.en) + "</option>";
+      });
+      html += '<form data-form="ciPlace" novalidate>';
+      html += ui.field("f-district", T("loc_pick"), '<select id="f-district" name="district">' + opts + "</select>");
+      html += ui.errBox();
+      html += ui.submitBtn(T("btn_save"));
+      html += "</form>";
+      html += '<div class="optrow"><button type="button" class="opt" data-action="ciSkipPlace">' + esc(T("loc_skip")) + "</button>" + ui.speakBtn(T("loc_skip")) + "</div>";
+    } else if (ci.phase === "q") {
+      var Q = QUESTIONS[ci.q];
+      html += '<div class="stepbar"><div class="stepfill" style="width:' + Math.round(((ci.q + 1) / QUESTIONS.length) * 100) + '%"></div></div>';
+      html += line(T("ob_step", { n: ci.q + 1, total: QUESTIONS.length }), "small");
+      html += line(T(Q.q), "h2");
+      Q.opts.forEach(function (o) {
+        html += ui.optRow(T(o[1]), { action: "ciAnswer", key: Q.id, val: o[0] }, ci.answers[Q.id] === o[0]);
+      });
+    } else {
+      // result
+      if (ci.status !== "done") {
+        html += line(T("res_loading"), "hint");
+      } else {
+        var adv = ci.advice;
+        html += line(T("res_title", { crop: T(crop.nameKey) }), "h2");
+        if (adv.stage) {
+          var sn = T(adv.stage.nameKey);
+          html += line(adv.stage.day !== null ? T("res_stage", { stage: sn, d: adv.stage.day }) : T("res_stage_only", { stage: sn }), "small");
+        }
+        html += '<div class="card">';
+        if (adv.weather.available) {
+          var wt =
+            adv.weather.tmax3 !== null
+              ? T("res_weather", { mm: adv.weather.rain3, t: Math.round(adv.weather.tmax3) })
+              : T("res_weather_notemp", { mm: adv.weather.rain3 });
+          html += line(wt, "small");
+        } else {
+          html += line(T("res_noweather"), "small");
+        }
+        html += line(T("res_rain7", { mm: adv.rain7 }), "small");
+        html += "</div>";
+
+        var dos = adv.items.filter(function (i) {
+          return i.kind === "do";
+        });
+        var donts = adv.items.filter(function (i) {
+          return i.kind === "dont";
+        });
+        html += '<div class="card advice do"><div class="cardtitle">' + esc(T("res_do")) + "</div>";
+        if (dos.length === 0) html += line(T("res_none_do"), "small");
+        dos.forEach(function (i) {
+          html += adviceLine(i);
+        });
+        html += "</div>";
+        html += '<div class="card advice dont"><div class="cardtitle">' + esc(T("res_dont")) + "</div>";
+        if (donts.length === 0) html += line(T("res_none_dont"), "small");
+        donts.forEach(function (i) {
+          html += adviceLine(i);
+        });
+        html += "</div>";
+
+        html += line(T("res_next"), "hint");
+        if (adv.weather.available) html += '<p class="credit">' + esc(T("res_credit")) + "</p>";
+        if ((user.farm.selected || []).length > 1) html += ui.btn(T("res_other"), "ciOther", "");
+        html += ui.btn(T("res_done"), "ciDone", "primary");
+      }
+    }
+    html += "</section>";
+    return html;
+  }
+
   KS.screens = {
+    checkin: checkin,
+    QUESTIONS: QUESTIONS,
     suggest: suggest,
     language: language,
     welcome: welcome,

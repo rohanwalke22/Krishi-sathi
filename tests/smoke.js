@@ -47,6 +47,34 @@ function open(savedStorage) {
         speak: function (u) { w.__spoken.push(u); }
       };
       w.SpeechSynthesisUtterance = function (t) { this.text = t; };
+      // fake weather: 4 days starting today, controlled by the test
+      w.__wx = { mode: "ok", rain: [0, 0, 0, 0], tmax: [31, 31, 31, 31], calls: [] };
+      w.fetch = function (url) {
+        w.__wx.calls.push(url);
+        if (w.__wx.mode === "fail") return Promise.reject(new Error("offline"));
+        var times = [];
+        for (var i = 0; i < 4; i++) {
+          var t = new Date();
+          times.push(iso(new Date(t.getFullYear(), t.getMonth(), t.getDate() + i)));
+        }
+        return Promise.resolve({
+          ok: true,
+          json: function () {
+            return Promise.resolve({ daily: { time: times, precipitation_sum: w.__wx.rain, temperature_2m_max: w.__wx.tmax } });
+          }
+        });
+      };
+      // fake GPS: "ok" gives a place near Alandi, anything else is a refusal
+      w.__geo = "ok";
+      Object.defineProperty(w.navigator, "geolocation", {
+        configurable: true,
+        value: {
+          getCurrentPosition: function (okFn, errFn) {
+            if (w.__geo === "ok") okFn({ coords: { latitude: 18.6712, longitude: 73.8998 } });
+            else errFn({ code: 1 });
+          }
+        }
+      });
       if (savedStorage) w.localStorage.setItem("krishiSathi.v1", savedStorage);
     }
   }).then(function (dom) {
@@ -100,6 +128,16 @@ function mk(dom) {
 function iso(dt) {
   var p = function (n) { return n < 10 ? "0" + n : "" + n; };
   return dt.getFullYear() + "-" + p(dt.getMonth() + 1) + "-" + p(dt.getDate());
+}
+
+function sleep(ms) {
+  return new Promise(function (r) { setTimeout(r, ms); });
+}
+
+function answerAll(a, v) {
+  ["moisture", "leaves", "weeds", "pests", "watered"].forEach(function (k) {
+    a.click('[data-action="ciAnswer"][data-key="' + k + '"][data-val="' + v[k] + '"]');
+  });
 }
 
 function everySpeakerHasText(a) {
@@ -350,6 +388,113 @@ async function run() {
   check(sel.length === 1 && sel[0].id === "cotton", "choice survives editing farm details");
   check(a.text().indexOf("Cotton: plant in June") !== -1, "My choice still on dashboard");
 
+  console.log("8c. Weekly check-in (cotton, English)");
+  check(a.q(".card.next").textContent.indexOf("Tell me the day you planted") !== -1, "next step: tell me when you planted");
+  check(a.text().indexOf("Not planted yet") !== -1, "dashboard says not planted yet");
+  check(!!a.q('[data-action="goCheckin"]'), "Weekly check-in button appears once a plant is chosen");
+  a.act("goCheckin");
+  check(!!a.q('form[data-form="ciPlanted"]'), "single plant: goes straight to the planting date");
+  var tmr = new Date(); tmr.setDate(tmr.getDate() + 1);
+  a.set("planted", iso(tmr));
+  a.submit("ciPlanted");
+  check(a.err().indexOf("future") !== -1, "future planting date refused");
+  a.set("planted", iso(new Date(Date.now() - 400 * 86400000)));
+  a.submit("ciPlanted");
+  check(a.err().indexOf("more than one year") !== -1, "planting date over a year old refused");
+  a.set("planted", iso(new Date(Date.now() - 60 * 86400000)));
+  a.submit("ciPlanted");
+  check(a.store().users["9876543210"].farm.selected[0].plantedOn === iso(new Date(Date.now() - 60 * 86400000)), "planting date saved on the chosen plant");
+  check(!!a.q('[data-action="ciGps"]') && !!a.q('select[name="district"]'), "asks for the place: GPS button and district list");
+  check(a.qa('select[name="district"] option').length === 36, "district list has 35 districts + a prompt");
+  a.submit("ciPlace");
+  check(a.err().indexOf("choose your district") !== -1, "must choose a district");
+  dom.window.__geo = "denied";
+  a.act("ciGps");
+  check(a.text().indexOf("I could not find your location") !== -1, "GPS refused: friendly message");
+  a.set("district", "pune");
+  a.submit("ciPlace");
+  check(a.store().users["9876543210"].farm.location.lat === 18.52, "district saved as the farm location");
+  check(a.text().indexOf("Step 1 of 5") !== -1, "questions start");
+  check(a.qa('[data-action="ciAnswer"]').length === 3, "question 1 has 3 answers");
+  a.act("back");
+  check(a.q('[data-action="goCheckin"]') !== null, "back from question 1 returns to the dashboard");
+  a.act("goCheckin");
+  answerAll(a, { moisture: "dry", leaves: "yellow", weeds: "many", pests: "yes", watered: "week" });
+  check(a.text().indexOf("Checking the weather forecast") !== -1, "shows that it is checking the weather");
+  await sleep(60);
+  check(a.text().indexOf("Advice for Cotton") !== -1, "advice screen for cotton");
+  check(a.text().indexOf("Growing leaves and stems (day 60)") !== -1, "stage and day shown: day 60");
+  check(a.text().indexOf("Next 3 days: about 0 mm of rain, hottest day 31°C.") !== -1, "weather line shown");
+  check(a.text().indexOf("Open-Meteo.com") !== -1, "weather source credited");
+  var doCard = a.q(".card.advice.do").textContent;
+  var dontCard = a.q(".card.advice.dont").textContent;
+  check(doCard.indexOf("Water now. The soil is dry.") !== -1, "do: water now");
+  check(doCard.indexOf("run your pump about 31 hours") !== -1, "do: pump hours per acre");
+  check(doCard.indexOf("Remove the weeds") !== -1, "do: remove weeds");
+  check(doCard.indexOf("Show a leaf at your Krishi Kendra") !== -1, "do: show a leaf at the Krishi Kendra");
+  check(doCard.indexOf("Yellow leaves can mean") !== -1, "do: yellow leaves explained");
+  check(dontCard.indexOf("Do not spray any chemical until you know the problem") !== -1, "don't: no blind spraying");
+  check(dontCard.indexOf("Do not add more water or fertiliser") !== -1, "don't: no extra water or fertiliser for yellow leaves");
+  check(!/pesticide|insecticide|ml per|dose/i.test(a.text()), "no pesticide names or doses anywhere");
+  check(everySpeakerHasText(a), "every advice line can be read aloud");
+  check(a.qa(".card.advice .speak").length >= 6 && a.qa(".card.advice .speak").length === a.qa(".card.advice .line").length, "every advice line has its own speaker button");
+  var ci = a.store().users["9876543210"].checkins;
+  check(ci.length === 1 && ci[0].action === "now" && ci[0].cropId === "cotton", "check-in saved with the watering decision");
+  var calls = dom.window.__wx.calls;
+  check(calls.length === 1 && calls[0].indexOf("latitude=18.52") !== -1 && calls[0].indexOf("precipitation_sum") !== -1, "asked the weather service for Pune once");
+  check(a.qa('[data-action="ciOther"]').length === 0, "no 'other plant' button with one plant");
+  a.act("ciDone");
+  check(a.text().indexOf("Planted on") !== -1, "dashboard shows the planting date");
+  check(a.q(".card.next").textContent.indexOf("Tell me the day you planted") === -1 && a.q(".card.next").textContent.indexOf("check-in") === -1, "next step moves on after a check-in");
+  check(a.q(".card.next").textContent.indexOf("Add new rain whenever it falls") !== -1, "next step: keep adding rain");
+
+  // second check-in: heavy rain coming. The first forecast is saved, so clear it to simulate a later day.
+  dom.window.localStorage.removeItem("krishiSathi.wx");
+  dom.window.__wx.rain = [25, 20, 10, 0];
+  a.act("goCheckin");
+  check(a.text().indexOf("Step 1 of 5") !== -1, "place is remembered, goes straight to questions");
+  answerAll(a, { moisture: "ok", leaves: "green", weeds: "few", pests: "no", watered: "today" });
+  await sleep(60);
+  dontCard = a.q(".card.advice.dont").textContent;
+  doCard = a.q(".card.advice.do").textContent;
+  check(dontCard.indexOf("Do not water now. About 45 mm of rain is expected in the next 2 days.") !== -1, "don't: wait for the 45 mm of rain");
+  check(dontCard.indexOf("Do not spray or put fertiliser now") !== -1, "don't: no spraying before heavy rain");
+  check(doCard.indexOf("Clear the drains") !== -1, "do: clear the drains");
+  check(a.text().indexOf("about 55 mm of rain") !== -1, "3-day rain total 55 mm");
+  check(doCard.indexOf("Remove the weeds") === -1 && dontCard.indexOf("spray any chemical") === -1, "nothing said about weeds or insects when the answers were good");
+
+  // the saved forecast is used when it is still fresh
+  var before = dom.window.__wx.calls.length;
+  a.act("ciDone");
+  a.act("goCheckin");
+  answerAll(a, { moisture: "ok", leaves: "green", weeds: "few", pests: "no", watered: "today" });
+  await sleep(60);
+  check(dom.window.__wx.calls.length === before, "fresh saved forecast: no second network call");
+
+  // offline with nothing saved: advice still works
+  a.act("ciDone");
+  dom.window.localStorage.removeItem("krishiSathi.wx");
+  dom.window.__wx.mode = "fail";
+  a.act("goCheckin");
+  answerAll(a, { moisture: "dry", leaves: "green", weeds: "few", pests: "no", watered: "week" });
+  await sleep(60);
+  check(a.text().indexOf("I could not get the weather forecast") !== -1, "offline: says the forecast is missing");
+  check(a.q(".card.advice.do").textContent.indexOf("Water now") !== -1, "offline: still advises from the answers");
+  check(a.text().indexOf("Open-Meteo.com") === -1, "no weather credit when there is no weather");
+  dom.window.__wx.mode = "ok";
+  dom.window.__wx.rain = [0, 0, 0, 0];
+
+  // check-ins show in the year records
+  a.act("ciDone");
+  a.act("goHistory");
+  var thisYear = String(new Date().getFullYear());
+  var chips = Array.prototype.map.call(a.qa(".chip"), function (c) { return c.textContent; });
+  check(chips.indexOf(thisYear) !== -1, "this year is listed");
+  a.click('[data-action="pickYear"][data-val="' + thisYear + '"]');
+  check(a.text().indexOf("Weekly check-ins in " + thisYear) !== -1, "check-ins listed in the year records");
+  check(a.text().indexOf("Cotton, Water now") !== -1 && a.text().indexOf("Cotton, Wait for rain") !== -1, "each check-in shows the decision");
+  a.act("back");
+
   console.log("9. Edit farm, rain only");
   a.act("editFarm");
   check(a.text().indexOf("Step 1 of 7") !== -1, "edit starts at step 1 (7 steps, farm uses a borewell)");
@@ -369,6 +514,7 @@ async function run() {
   check(a.text().indexOf("Fruit trees") !== -1, "fruit trees shown");
   check(a.text().indexOf("Keep adding") === -1 || true, "dashboard renders");
   check(a.store().users["9876543210"].farm.selected.length === 0, "switching to fruit trees clears the crop choice");
+  check(a.store().users["9876543210"].farm.location && a.store().users["9876543210"].farm.location.lat === 18.52, "farm location survives editing the farm");
   check(a.q(".card.next").textContent.indexOf("What should I grow") !== -1, "next step asks to choose again");
   a.act("goSuggest");
   check(a.qa(".card.crop").length === 2, "fruit farm sees 2 fruit cards");
@@ -377,6 +523,55 @@ async function run() {
   check(a.text().indexOf("This plant needs irrigation. You have only rain.") !== -1, "reason: needs irrigation");
   check(a.text().indexOf("Pump") === -1 && a.text().indexOf("litres per second") === -1, "no pump assumption for rain-only");
   a.act("back");
+
+  console.log("9b. Fruit trees: two plants, Hindi");
+  a.act("goSuggest");
+  a.click('[data-action="toggleCrop"][data-val="guava"]');
+  a.click('[data-action="toggleCrop"][data-val="pomegranate"]');
+  a.act("back");
+  check(a.store().users["9876543210"].farm.selected.length === 2, "both fruit trees chosen");
+  a.act("goCheckin");
+  check(a.qa('[data-action="ciPick"]').length === 2, "two plants: asks which one to check");
+  a.click('[data-action="ciPick"][data-val="guava"]');
+  check(a.text().indexOf("Step 1 of 5") !== -1 && !a.q('form[data-form="ciPlanted"]'), "fruit trees need no planting date");
+  answerAll(a, { moisture: "dry", leaves: "green", weeds: "few", pests: "no", watered: "week" });
+  await sleep(60);
+  check(a.text().indexOf("Advice for Guava") !== -1, "advice for guava");
+  check(a.text().indexOf("(day ") === -1, "fruit trees show no day count");
+  check(/Hot dry months|Rainy months|Cool months/.test(a.text()), "fruit trees show the season");
+  check(a.q(".card.advice.do").textContent.indexOf("you have no irrigation") !== -1, "rain-only farm: mulch and wait for rain, no pump advice");
+  check(a.text().indexOf("run your pump") === -1, "no pump advice on rain-only farm");
+  check(a.qa('[data-action="ciOther"]').length === 1, "'check my other plant' is offered");
+  a.act("ciOther");
+  check(a.qa('[data-action="ciPick"]').length === 2, "other plant: back to the pick list");
+  a.click('[data-action="ciPick"][data-val="pomegranate"]');
+  answerAll(a, { moisture: "wet", leaves: "spots", weeds: "few", pests: "no", watered: "few" });
+  await sleep(60);
+  check(a.text().indexOf("Advice for Pomegranate") !== -1, "advice for pomegranate");
+  check(a.q(".card.advice.dont").textContent.indexOf("The soil is already wet") !== -1, "wet soil: do not water");
+  check(a.q(".card.advice.do").textContent.indexOf("photo of the spots") !== -1, "spots: take a photo and show at Krishi Kendra");
+  a.act("ciDone");
+  a.act("changeLang");
+  a.act("setLang", '[data-val="hi"]');
+  a.act("goCheckin");
+  a.click('[data-action="ciPick"][data-val="guava"]');
+  check(a.text().indexOf("प्रश्न") === -1 && a.text().indexOf("चरण 1 / 5") !== -1, "questions in Hindi");
+  answerAll(a, { moisture: "dry", leaves: "yellow", weeds: "many", pests: "yes", watered: "more" });
+  await sleep(60);
+  check(a.text().indexOf("के लिए सलाह") !== -1, "advice title in Hindi");
+  check(a.text().indexOf("इस हफ़्ते क्या करें") !== -1 && a.text().indexOf("क्या न करें") !== -1, "do and don't headings in Hindi");
+  check(a.text().indexOf("कृषि केंद्र") !== -1, "Krishi Kendra advice in Hindi");
+  dom.window.__spoken.length = 0;
+  a.click(".card.advice .speak");
+  check(dom.window.__spoken[0] && dom.window.__spoken[0].lang === "hi-IN", "advice lines are spoken in Hindi");
+  a.act("ciDone");
+  a.act("changeLang");
+  a.act("setLang", '[data-val="mr"]');
+  a.act("goCheckin");
+  check(a.text().indexOf("कोणते पीक तपासायचे आहे?") !== -1, "pick screen in Marathi");
+  a.act("back");
+  a.act("changeLang");
+  a.act("setLang", '[data-val="en"]');
 
   console.log("10. Logout and login");
   a.act("logout");
@@ -430,6 +625,30 @@ async function run() {
   check(a.text().indexOf("rain entries") === -1, "no rain list on dashboard");
   a.act("goRain");
   check(a.text().indexOf("No rain entries yet") !== -1, "second farmer sees no rain from first farmer");
+  a.act("back");
+  a.act("goSuggest");
+  a.act("pickMonth", '[data-val="12"]');
+  a.click('[data-action="toggleCrop"][data-val="onion"]');
+  a.act("back");
+  a.act("goCheckin");
+  a.set("planted", iso(new Date(Date.now() - 30 * 86400000)));
+  a.submit("ciPlanted");
+  check(!!a.q('[data-action="ciGps"]'), "second farmer has no saved place yet");
+  dom.window.__geo = "ok";
+  dom.window.localStorage.removeItem("krishiSathi.wx");
+  dom.window.__wx.calls.length = 0;
+  a.act("ciGps");
+  var loc2 = a.store().users["9123456780"].farm.location;
+  check(loc2 && loc2.lat === 18.67 && loc2.lon === 73.9, "GPS position saved, rounded to 2 decimals");
+  check(a.store().users["9876543210"].farm.location.lat === 18.52, "first farmer's place is untouched");
+  answerAll(a, { moisture: "ok", leaves: "green", weeds: "few", pests: "no", watered: "today" });
+  await sleep(60);
+  check(dom.window.__wx.calls.length === 1 && dom.window.__wx.calls[0].indexOf("latitude=18.67") !== -1, "weather asked for the GPS place");
+  check(a.text().indexOf("Advice for Onion") !== -1 && a.text().indexOf("Growing leaves and stems (day 30)") !== -1, "onion day 30");
+  a.act("ciDone");
+  a.act("goCheckin");
+  a.act("back");
+  check(a.q('[data-action="goCheckin"]') !== null, "back from a check-in returns to the dashboard");
 
   console.log("12. Voice not available");
   dom.window.speechSynthesis = undefined;

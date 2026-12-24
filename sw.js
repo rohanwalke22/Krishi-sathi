@@ -1,6 +1,6 @@
 /* Krishi Sathi - lets the app open without internet after the first visit.
    Change CACHE name whenever you update files so phones fetch the new ones. */
-var CACHE = "krishi-sathi-v2";
+var CACHE = "krishi-sathi-v3";
 var FILES = [
   "./",
   "index.html",
@@ -8,8 +8,12 @@ var FILES = [
   "css/style.css",
   "js/i18n.js",
   "js/i18n2.js",
+  "js/i18n3.js",
   "js/crops.js",
   "js/engine.js",
+  "js/places.js",
+  "js/weather.js",
+  "js/advice.js",
   "js/storage.js",
   "js/speech.js",
   "js/ui.js",
@@ -47,6 +51,8 @@ self.addEventListener("activate", function (e) {
 
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
+  // weather and other websites are not ours: let the browser handle them
+  if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     caches.match(e.request).then(function (hit) {
       return (

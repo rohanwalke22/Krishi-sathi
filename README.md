@@ -2,9 +2,20 @@
 
 A farm advisor for farmers, in **Marathi, Hindi and English**. It guides the farmer step by step, from choosing a crop or fruit tree to harvest. Every line on screen has a speaker button, so farmers who cannot read well can listen.
 
-> **Status: Day 2 of 5.** Foundation + water budget + crop and fruit tree suggestions are done. See the roadmap below.
+> **Status: Day 3 of 5.** Foundation, water budget, crop and fruit tree suggestions, and the weekly check-in with do / don't advice are done. See the roadmap below.
 
 ## What works today
+
+### Day 3 - "What do I do this week?"
+- **Weekly check-in:** 5 tap questions (soil moisture, leaves, weeds, insects, last watering). No typing.
+- Farmer enters the **planting date** (crops) once; the app works out the growth stage (for example "Growing leaves and stems, day 60"). Fruit trees use the season of the year instead.
+- Farmer sets the **place** once: GPS button or a list of 35 Maharashtra districts (GPS position is rounded to about 1 km).
+- Reads the **4-day weather forecast** (Open-Meteo, free, no key) and the rain the farmer logged in the last 7 days.
+- Gives one clear **watering decision** (water now / water soon / wait for rain / soil is wet / stop before harvest / only rain on this farm) and, for pump farms, how many hours to run the pump per acre.
+- Shows a green **"What to do this week"** list and a red **"What NOT to do"** list. Every line has a speaker button in Marathi, Hindi or English.
+- **Safety rule:** the app never names a pesticide or a dose. For insects or leaf spots it says: take a photo, show a leaf at the Krishi Kendra, do not spray blindly, follow the label.
+- Works with no internet: if the forecast cannot be loaded, the advice comes from the farmer's answers and says so. A forecast is kept for 3 hours (and up to 2 days as a fallback).
+- Every check-in is saved and listed in the yearly records.
 
 ### Day 2 - "What should I grow?"
 - Ranks the plants for **your** farm: soybean, cotton, onion (crops) or pomegranate, guava (fruit trees)
@@ -36,7 +47,7 @@ A farm advisor for farmers, in **Marathi, Hindi and English**. It guides the far
 |---|---|
 | 1 ✅ | App shell, languages, voice output, login, farm setup, rain log, yearly records |
 | 2 ✅ | Water budget engine + crop / fruit tree recommender (soybean, onion, cotton, pomegranate, guava) |
-| 3 | Weekly check-in and "do / don't do" advice, weather-based alerts |
+| 3 ✅ | Weekly check-in and "do / don't do" advice, weather-based alerts |
 | 4 | Photo check for disease / pest / weed, voice answers ("didn't understand, say again") |
 | 5 | Real-farmer testing, bug fixes, deployment, screenshots |
 
@@ -64,10 +75,11 @@ npm install
 npm test
 ```
 
-This runs three things:
+This runs four things:
 1. **Static checks:** JavaScript syntax, HTML structure, script order, offline cache list, and that every text exists in all 3 languages.
 2. **Engine tests (`tests/engine.js`):** hand-checked cases for the water budget and recommender, plus a sweep of ~100,000 different farms and planting months to make sure the engine never gives a nonsense answer.
-3. **App walkthrough (`tests/smoke.js`):** opens the real app in a fake browser and acts like a farmer: register → farm setup → suggestions → choose plants → rain log → yearly records, in all 3 languages.
+3. **Advice tests (`tests/advice.js`):** growth stages, every watering rule, rain-only farms, weather warnings, pump hours, the weather module (parse, cache, offline), and a sweep of about 780,000 answer combinations that checks the safety rule (no pesticide names or doses, never "water" and "do not water" together).
+4. **App walkthrough (`tests/smoke.js`):** opens the real app in a fake browser (with fake weather and fake GPS) and acts like a farmer: register → farm setup → suggestions → choose plants → planting date → place → check-in → advice → rain log → yearly records, in all 3 languages.
 
 ## Project structure
 
@@ -78,13 +90,17 @@ js/i18n.js          all text in Marathi, Hindi, English
 js/crops.js         facts about the 5 plants (prices, water need, sowing months)
 js/engine.js        water budget + recommender (plain rules, explainable)
 js/i18n2.js         texts for the suggestion screens
+js/i18n3.js         texts for the check-in and advice screens
+js/places.js        35 Maharashtra districts with coordinates
+js/weather.js       forecast from Open-Meteo, with saved copy for offline
+js/advice.js        growth stage + weekly do / don't rules (plain rules, explainable)
 js/storage.js       saves users, farm details, rain entries and chosen plants
 js/speech.js        speaker button (browser text-to-speech)
 js/ui.js            small HTML helpers
 js/screens.js       every screen
 js/app.js           taps, forms, navigation
 sw.js, manifest.json   offline mode + installable app
-tests/              automated checks (check.js, engine.js, smoke.js)
+tests/              automated checks (check.js, engine.js, advice.js, smoke.js)
 ```
 
 ## How the suggestion works
@@ -119,8 +135,10 @@ Every number in `js/crops.js` is tagged `CONFIRMED` or `APPROX`.
 ## Known limits (honest list)
 
 - Pump flow is assumed, not measured. The app says so on screen. Later it will ask for pump HP or measured flow.
-- Rain you log is not yet used in the suggestion. It will drive irrigation advice in Day 3.
-- Marathi and Hindi texts were written by Claude. Please have a native speaker read `js/i18n.js` and `js/i18n2.js`.
+- The Day 2 suggestion does not use the rain you log. The Day 3 weekly advice does (rain of the last 7 days).
+- Weather comes from [Open-Meteo.com](https://open-meteo.com/). The free service's browser access (CORS) and attribution terms were **not verified**: the app credits Open-Meteo on screen and works without it, but test it once on the real site and read their terms before sharing widely. The live call could not be tested in the build sandbox (tests use a fake forecast).
+- Water-need and stage rules for each plant are general guidance (see the confidence list above), not a replacement for the local agriculture officer.
+- Marathi and Hindi texts were written by Claude. Please have a native speaker read `js/i18n.js`, `js/i18n2.js` and `js/i18n3.js`.
 - Only 5 plants for now, on purpose. Adding a plant means adding one entry in `js/crops.js`.
 
 ## Notes

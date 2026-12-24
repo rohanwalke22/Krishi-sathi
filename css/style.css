@@ -237,3 +237,21 @@ form { display: flex; flex-direction: column; gap: 14px; }
 .line.reason .speak svg { width: 22px; height: 22px; }
 
 .btn.chosen { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); }
+
+/* ---------- Day 3: weekly check-in ---------- */
+select {
+  width: 100%;
+  font: inherit;
+  font-size: 20px;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+select:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+.card.advice.do { border-left: 8px solid var(--green); }
+.card.advice.dont { border-left: 8px solid var(--danger); }
+.card.advice.dont .cardtitle { color: var(--danger); }
+.credit { margin: 0; font-size: 14px; color: var(--muted); text-align: center; }
