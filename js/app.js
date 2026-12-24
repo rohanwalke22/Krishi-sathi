@@ -35,6 +35,7 @@
   }
 
   function go(screen) {
+    resetVoice();
     state.screen = screen;
     state.pendingDelete = null;
     render();
@@ -297,8 +298,166 @@
     );
   }
 
+  /* ---------- speaking an answer ---------- */
+  var voiceToken = 0; // so a late answer from the microphone cannot land on another question
+
+  function resetVoice() {
+    voiceToken++;
+    if (KS.voice) KS.voice.stop();
+    state.voice = { status: "idle", fails: 0 };
+  }
+
+  // which answer table belongs to the question on screen (null if no question is on screen)
+  function currentTable() {
+    if (state.screen === "checkin" && state.ci.phase === "q") return KS.screens.QUESTIONS[state.ci.q].id;
+    if (state.screen === "photo" && state.ph.phase === "q") {
+      var P = KS.photo.stepFor(state.ph.step, state.ph.answers);
+      return P ? P.table : null;
+    }
+    return null;
+  }
+
+  function labelFor(opts, val) {
+    var out = val;
+    opts.forEach(function (o) {
+      if (o[0] === val) out = T(o[1]);
+    });
+    return out;
+  }
+
+  function voiceFail() {
+    state.voice.fails++;
+    state.voice.status = "retry";
+    render(true);
+    Speech.say(T("v_again"), ui.langCode()); // "I did not understand. Please say it again."
+  }
+
+  function voiceAsk(tableId) {
+    if (!KS.voice || !KS.voice.supported() || tableId !== currentTable()) return;
+    Speech.stop();
+    var fails = state.voice.fails;
+    var token = ++voiceToken;
+    state.voice = { status: "listening", fails: fails };
+    render(true);
+    KS.voice.listen({
+      lang: ui.langCode(),
+      onResult: function (texts) {
+        if (token !== voiceToken || tableId !== currentTable()) return;
+        var v = KS.voice.match(tableId, texts);
+        if (!v) return voiceFail();
+        if (state.screen === "checkin") {
+          var Q = KS.screens.QUESTIONS[state.ci.q];
+          ui.toast(T("v_heard", { a: labelFor(Q.opts, v) }));
+          ciAnswer(Q.id, v);
+        } else {
+          var P = KS.photo.stepFor(state.ph.step, state.ph.answers);
+          ui.toast(T("v_heard", { a: labelFor(P.opts, v) }));
+          phAnswer(P.id, v);
+        }
+      },
+      onError: function (kind) {
+        if (token !== voiceToken || tableId !== currentTable()) return;
+        if (kind === "nospeech") return voiceFail();
+        state.voice.status = kind === "denied" ? "denied" : "err";
+        render(true);
+        Speech.say(T(kind === "denied" ? "v_denied" : "v_error"), ui.langCode());
+      }
+    });
+  }
+
+  function ciAnswer(key, val) {
+    resetVoice();
+    state.ci.answers[key] = val;
+    if (state.ci.q < KS.screens.QUESTIONS.length - 1) {
+      state.ci.q++;
+      render();
+    } else {
+      finishQuestions();
+    }
+  }
+
+  /* ---------- photo check ---------- */
+  function revokePhoto() {
+    var u = state.ph.photoUrl;
+    if (u && /^blob:/.test(u) && window.URL && URL.revokeObjectURL) {
+      try {
+        URL.revokeObjectURL(u);
+      } catch (e) {
+        /* nothing to free */
+      }
+    }
+    state.ph.photoUrl = null;
+  }
+
+  // a fresh photo check; with two plants the farmer picks one first
+  function initPhoto() {
+    revokePhoto();
+    var u = Store.currentUser();
+    var sel = (u && u.farm && u.farm.selected) || [];
+    state.ph = { phase: "photo", cropId: null, photoUrl: null, step: 0, answers: {}, result: null, multi: sel.length > 1 };
+    if (sel.length === 1) state.ph.cropId = sel[0].id;
+    if (sel.length > 1) state.ph.phase = "pick";
+  }
+
+  function startPhoto() {
+    initPhoto();
+    go("photo");
+  }
+
+  function phAnswer(key, val) {
+    resetVoice();
+    var ph = state.ph;
+    ph.answers[key] = val;
+    if (key === "what") delete ph.answers.detail;
+    if (ph.step < KS.photo.STEP_COUNT - 1) {
+      ph.step++;
+      render();
+      return;
+    }
+    var res = KS.photo.diagnose(ph.answers);
+    if (!res) {
+      ph.step = 0;
+      render();
+      return;
+    }
+    ph.result = res;
+    ph.phase = "result";
+    Store.addPhotoCheck({
+      date: Store.todayISO(),
+      cropId: ph.cropId,
+      what: ph.answers.what,
+      detail: ph.answers.detail,
+      spread: ph.answers.spread,
+      urgency: res.urgency
+    });
+    render();
+    ui.toast(T("ph_saved"));
+  }
+
+  function onPhotoChosen(input) {
+    var f = input.files && input.files[0];
+    if (!f) return;
+    if (!/^image\//.test(f.type || "")) return ui.toast(T("ph_err_notimage"));
+    if (f.size > 20 * 1024 * 1024) return ui.toast(T("ph_err_big"));
+    revokePhoto();
+    if (window.URL && URL.createObjectURL) {
+      state.ph.photoUrl = URL.createObjectURL(f);
+      render(true);
+    } else {
+      var ph = state.ph;
+      var fr = new FileReader();
+      fr.onload = function () {
+        if (state.screen !== "photo" || state.ph !== ph) return;
+        ph.photoUrl = fr.result;
+        render(true);
+      };
+      fr.readAsDataURL(f);
+    }
+  }
+
   /* ---------- back button ---------- */
   function goBack() {
+    resetVoice();
     var s = state.screen;
     if (s === "onboarding") {
       if (state.ob.step > 0) {
@@ -318,6 +477,21 @@
         render();
       } else {
         ciToken++; // ignore a weather answer that is still on its way
+        go("dashboard");
+      }
+    } else if (s === "photo") {
+      var ph = state.ph;
+      if (ph.phase === "q" && ph.step > 0) {
+        ph.step--;
+        render();
+      } else if (ph.phase === "q") {
+        ph.phase = "photo";
+        render();
+      } else if (ph.phase === "photo" && ph.multi) {
+        ph.phase = "pick";
+        render();
+      } else {
+        revokePhoto();
         go("dashboard");
       }
     } else if (s === "rain" || s === "history" || s === "suggest") {
@@ -392,13 +566,35 @@
         render();
         break;
       case "ciAnswer":
-        state.ci.answers[el.getAttribute("data-key")] = value;
-        if (state.ci.q < KS.screens.QUESTIONS.length - 1) {
-          state.ci.q++;
-          render();
-        } else {
-          finishQuestions();
-        }
+        ciAnswer(el.getAttribute("data-key"), value);
+        break;
+      case "voiceAsk":
+        voiceAsk(el.getAttribute("data-table"));
+        break;
+      case "goPhoto":
+        startPhoto();
+        break;
+      case "phPick":
+        state.ph.cropId = value;
+        state.ph.phase = "photo";
+        render();
+        break;
+      case "phContinue":
+        state.ph.phase = "q";
+        state.ph.step = 0;
+        state.ph.answers = {};
+        render();
+        break;
+      case "phAnswer":
+        phAnswer(el.getAttribute("data-key"), value);
+        break;
+      case "phAgain":
+        initPhoto();
+        render();
+        break;
+      case "phDone":
+        revokePhoto();
+        go("dashboard");
         break;
       case "ciNotPlanted":
         ciToken++;
@@ -574,6 +770,9 @@
     if (!app) return;
     app.addEventListener("click", onClick);
     app.addEventListener("submit", onSubmit);
+    app.addEventListener("change", function (e) {
+      if (e.target && e.target.id === "f-photo") onPhotoChosen(e.target);
+    });
     if (!state.lang || !KS.i18n.LANGS[state.lang]) {
       state.lang = null;
       state.screen = "language";

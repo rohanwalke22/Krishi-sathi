@@ -14,6 +14,8 @@
     histYear: null,
     planMonth: null,
     ci: { phase: "pick", cropId: null, q: 0, answers: {}, status: "idle", advice: null, locStatus: null, skipWeather: false },
+    ph: { phase: "photo", cropId: null, photoUrl: null, step: 0, answers: {}, result: null },
+    voice: { status: "idle", fails: 0 },
     flash: null
   };
 

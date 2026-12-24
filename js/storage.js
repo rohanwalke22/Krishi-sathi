@@ -184,6 +184,36 @@
       return rec;
     },
 
+    // a photo check: only the farmer's answers are saved, never the photo itself
+    addPhotoCheck: function (entry) {
+      var d = load();
+      if (!d.session || !d.users[d.session]) return null;
+      var u = d.users[d.session];
+      if (!Array.isArray(u.photochecks)) u.photochecks = [];
+      var rec = {
+        id: newId(),
+        date: entry.date,
+        cropId: entry.cropId || null,
+        what: entry.what,
+        detail: entry.detail,
+        spread: entry.spread,
+        urgency: entry.urgency
+      };
+      u.photochecks.push(rec);
+      save(d);
+      return rec;
+    },
+
+    // newest first
+    photoChecksSorted: function () {
+      var u = Store.currentUser();
+      if (!u || !Array.isArray(u.photochecks)) return [];
+      return u.photochecks.slice().sort(function (a, b) {
+        if (a.date === b.date) return a.id < b.id ? 1 : -1;
+        return a.date < b.date ? 1 : -1;
+      });
+    },
+
     // newest first
     checkinsSorted: function () {
       var u = Store.currentUser();
@@ -226,6 +256,11 @@
         })
         .concat(
           Store.checkinsSorted().map(function (c) {
+            return c.date;
+          })
+        )
+        .concat(
+          Store.photoChecksSorted().map(function (c) {
             return c.date;
           })
         )

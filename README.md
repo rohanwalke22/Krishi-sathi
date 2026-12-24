@@ -2,9 +2,17 @@
 
 A farm advisor for farmers, in **Marathi, Hindi and English**. It guides the farmer step by step, from choosing a crop or fruit tree to harvest. Every line on screen has a speaker button, so farmers who cannot read well can listen.
 
-> **Status: Day 3 of 5.** Foundation, water budget, crop and fruit tree suggestions, and the weekly check-in with do / don't advice are done. See the roadmap below.
+> **Status: Day 4 of 5.** Foundation, water budget, suggestions, weekly check-in, voice answers and the photo check are done. Day 5 is real-farmer testing and deployment. See the roadmap below.
 
 ## What works today
+
+### Day 4 - "Speak, and show a photo"
+- **Voice answers:** on every check-in and photo question there is a 🎤 *Speak your answer* button. The farmer says "dry", "पिवळी", "हो" and the app picks the answer. If it did not understand it says **"I did not understand. Please say it again."** (on screen and aloud). After two misses it reminds the farmer that the answers can also be tapped.
+- The app never guesses: "not wet", "yes and no" or silence all lead to *say it again*. Marathi, Hindi and English words are understood on any screen.
+- If the phone cannot listen (or the microphone is blocked) the button is hidden or a friendly message appears, and the answers can still be tapped.
+- **Photo check:** the farmer takes or chooses a photo of the problem (leaf, insects or eaten parts, a weed, fruit/flower/pod), then answers 3 tap-or-voice questions (what is wrong, how many plants). The app gives how urgent it is, a **do** list and a **do not** list, each line readable aloud.
+- **The app does not read the photo.** It says so on screen. The photo stays on the phone: it is shown for the farmer and never saved or sent anywhere. Only the farmer's answers are saved, and shown in the records by year.
+- **Safety rule:** only general causes ("can come from a fungus or bacteria"). No chemical names, no doses. A sure diagnosis always goes to the Krishi Kendra with photos and a sample.
 
 ### Day 3 - "What do I do this week?"
 - **Weekly check-in:** 5 tap questions (soil moisture, leaves, weeds, insects, last watering). No typing.
@@ -48,7 +56,7 @@ A farm advisor for farmers, in **Marathi, Hindi and English**. It guides the far
 | 1 ✅ | App shell, languages, voice output, login, farm setup, rain log, yearly records |
 | 2 ✅ | Water budget engine + crop / fruit tree recommender (soybean, onion, cotton, pomegranate, guava) |
 | 3 ✅ | Weekly check-in and "do / don't do" advice, weather-based alerts |
-| 4 | Photo check for disease / pest / weed, voice answers ("didn't understand, say again") |
+| 4 ✅ | Photo check for disease / pest / weed (photo + guided questions), voice answers ("didn't understand, say again") |
 | 5 | Real-farmer testing, bug fixes, deployment, screenshots |
 
 ## Run it
@@ -75,11 +83,12 @@ npm install
 npm test
 ```
 
-This runs four things:
+This runs five things:
 1. **Static checks:** JavaScript syntax, HTML structure, script order, offline cache list, and that every text exists in all 3 languages.
 2. **Engine tests (`tests/engine.js`):** hand-checked cases for the water budget and recommender, plus a sweep of ~100,000 different farms and planting months to make sure the engine never gives a nonsense answer.
 3. **Advice tests (`tests/advice.js`):** growth stages, every watering rule, rain-only farms, weather warnings, pump hours, the weather module (parse, cache, offline), and a sweep of about 780,000 answer combinations that checks the safety rule (no pesticide names or doses, never "water" and "do not water" together).
-4. **App walkthrough (`tests/smoke.js`):** opens the real app in a fake browser (with fake weather and fake GPS) and acts like a farmer: register → farm setup → suggestions → choose plants → planting date → place → check-in → advice → rain log → yearly records, in all 3 languages.
+4. **Voice and photo tests (`tests/photo.js`):** about 200 spoken phrases in Marathi, Hindi and English (including phrases that must be refused), every photo-check combination (a safety rule must hold in all of them), and a scan of every text for chemical names and doses.
+5. **App walkthrough (`tests/smoke.js`):** opens the real app in a fake browser (with fake weather, fake GPS and a fake microphone) and acts like a farmer: register → farm setup → suggestions → choose plants → planting date → place → check-in → advice → rain log → yearly records, in all 3 languages.
 
 ## Project structure
 
@@ -94,13 +103,16 @@ js/i18n3.js         texts for the check-in and advice screens
 js/places.js        35 Maharashtra districts with coordinates
 js/weather.js       forecast from Open-Meteo, with saved copy for offline
 js/advice.js        growth stage + weekly do / don't rules (plain rules, explainable)
+js/i18n4.js         texts for voice answers and the photo check
+js/voice.js         the microphone + what words mean which answer (Marathi / Hindi / English)
+js/photo.js         photo-check questions and do / don't rules
 js/storage.js       saves users, farm details, rain entries and chosen plants
 js/speech.js        speaker button (browser text-to-speech)
 js/ui.js            small HTML helpers
 js/screens.js       every screen
 js/app.js           taps, forms, navigation
 sw.js, manifest.json   offline mode + installable app
-tests/              automated checks (check.js, engine.js, advice.js, smoke.js)
+tests/              automated checks (check.js, engine.js, advice.js, photo.js, smoke.js)
 ```
 
 ## How the suggestion works
@@ -134,6 +146,9 @@ Every number in `js/crops.js` is tagged `CONFIRMED` or `APPROX`.
 
 ## Known limits (honest list)
 
+- **No AI reads the photo.** There is no trained model for cotton, onion, pomegranate or guava diseases that I could verify, and the app has no server. A wrong guess on a real crop is worse than none, so the farmer describes what they see. If you later get a model that covers your plants and has been tested on real field photos, it can be added to `js/photo.js`.
+- **Voice input uses the phone's browser.** It works in Chrome on Android. In Chrome the audio is processed by Google's servers, so it needs internet and the farmer's voice leaves the phone for that moment. Say this to farmers (and add it to the consent text before real use). Other browsers just show no microphone button.
+- Voice recognition accuracy for Marathi has not been tested on real farmers' voices. The word lists in `js/voice.js` were written by Claude: please add the words farmers really say.
 - Pump flow is assumed, not measured. The app says so on screen. Later it will ask for pump HP or measured flow.
 - The Day 2 suggestion does not use the rain you log. The Day 3 weekly advice does (rain of the last 7 days).
 - Weather comes from [Open-Meteo.com](https://open-meteo.com/). The free service's browser access (CORS) and attribution terms were **not verified**: the app credits Open-Meteo on screen and works without it, but test it once on the real site and read their terms before sharing widely. The live call could not be tested in the build sandbox (tests use a fake forecast).

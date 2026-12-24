@@ -235,6 +235,7 @@
     if (chosen.length > 0) {
       html += '<div class="optrow"><button type="button" class="opt primary" data-action="goCheckin">📋 ' + esc(T("dash_checkin")) + "</button>" + ui.speakBtn(T("dash_checkin")) + "</div>";
     }
+    html += '<div class="optrow"><button type="button" class="opt" data-action="goPhoto">📷 ' + esc(T("dash_photo")) + "</button>" + ui.speakBtn(T("dash_photo")) + "</div>";
     html += '<div class="optrow"><button type="button" class="' + suggestCls + '" data-action="goSuggest">🌱 ' + esc(T("dash_suggest")) + "</button>" + ui.speakBtn(T("dash_suggest")) + "</div>";
     html += '<div class="optrow"><button type="button" class="opt" data-action="goRain">🌧️ ' + esc(T("dash_rain")) + "</button>" + ui.speakBtn(T("dash_rain")) + "</div>";
     html += '<div class="optrow"><button type="button" class="opt" data-action="goHistory">📅 ' + esc(T("dash_history")) + "</button>" + ui.speakBtn(T("dash_history")) + "</div>";
@@ -319,6 +320,29 @@
       cis.forEach(function (c) {
         var crop = KS.crops.get(c.cropId);
         var text = T("hist_ci_line", { date: formatDate(c.date), crop: crop ? T(crop.nameKey) : c.cropId, action: T("act_" + c.action) });
+        html += line(text, "small");
+      });
+      html += "</div>";
+    }
+    var pcs = KS.Store.photoChecksSorted().filter(function (c) {
+      return c.date.slice(0, 4) === ui.state.histYear;
+    });
+    if (pcs.length > 0) {
+      html += '<div class="card"><div class="cardtitle">' + esc(T("hist_photo", { year: ui.state.histYear })) + "</div>";
+      pcs.forEach(function (c) {
+        var pc = c.cropId ? KS.crops.get(c.cropId) : null;
+        var dq = KS.photo.DETAIL[c.what];
+        var dk = "";
+        if (dq)
+          dq.opts.forEach(function (o) {
+            if (o[0] === c.detail) dk = o[1];
+          });
+        var text = T("hist_ph_line", {
+          date: formatDate(c.date),
+          crop: pc ? T(pc.nameKey) : T("ph_any_plant"),
+          what: dk ? T(dk) : "",
+          urg: T("ph_urg_" + c.urgency)
+        });
         html += line(text, "small");
       });
       html += "</div>";
@@ -436,6 +460,32 @@
     );
   }
 
+  /* ---------- speak-your-answer button (only where the phone can do it) ---------- */
+  function voiceBox(tableId) {
+    if (!KS.voice || !KS.voice.supported()) return "";
+    var v = ui.state.voice;
+    var h = '<div class="voice">';
+    h +=
+      '<div class="optrow"><button type="button" class="opt mic' +
+      (v.status === "listening" ? " on" : "") +
+      '" data-action="voiceAsk" data-table="' +
+      esc(tableId) +
+      '">🎤 ' +
+      esc(T("v_speak")) +
+      "</button>" +
+      ui.speakBtn(T("v_speak")) +
+      "</div>";
+    if (v.status === "listening") h += '<p class="voice-status" role="status">' + esc(T("v_listening")) + "</p>";
+    if (v.status === "retry") {
+      h += line(T("v_again"), "voice-status");
+      if (v.fails >= 2) h += line(T("v_tap_hint"), "hint");
+    }
+    if (v.status === "denied") h += line(T("v_denied"), "voice-status");
+    if (v.status === "err") h += line(T("v_error"), "voice-status");
+    h += "</div>";
+    return h;
+  }
+
   function checkin() {
     var ci = ui.state.ci;
     var user = KS.Store.currentUser();
@@ -481,6 +531,7 @@
       html += '<div class="stepbar"><div class="stepfill" style="width:' + Math.round(((ci.q + 1) / QUESTIONS.length) * 100) + '%"></div></div>';
       html += line(T("ob_step", { n: ci.q + 1, total: QUESTIONS.length }), "small");
       html += line(T(Q.q), "h2");
+      html += voiceBox(Q.id);
       Q.opts.forEach(function (o) {
         html += ui.optRow(T(o[1]), { action: "ciAnswer", key: Q.id, val: o[0] }, ci.answers[Q.id] === o[0]);
       });
@@ -537,7 +588,83 @@
     return html;
   }
 
+  /* ---------- photo check ---------- */
+  function photo() {
+    var ph = ui.state.ph;
+    var user = KS.Store.currentUser();
+    var crop = ph.cropId ? KS.crops.get(ph.cropId) : null;
+    var html = '<section class="screen">' + backBtn();
+
+    if (ph.phase === "pick") {
+      html += line(T("ph_title"), "h2");
+      html += line(T("ph_pick_q"), "h3");
+      (user.farm.selected || []).forEach(function (s) {
+        var c = KS.crops.get(s.id);
+        if (c) html += ui.optRow(T(c.nameKey), { action: "phPick", val: s.id }, false);
+      });
+    } else if (ph.phase === "photo") {
+      html += line(T("ph_title"), "h2");
+      html += line(T("ph_photo_q"), "h3");
+      html += line(T("ph_photo_tips"), "hint");
+      if (ph.photoUrl) html += '<img class="preview" src="' + esc(ph.photoUrl) + '" alt="' + esc(T("ph_alt")) + '">';
+      var takeText = T(ph.photoUrl ? "ph_retake" : "ph_take");
+      html +=
+        '<div class="optrow"><label class="opt primary camera" for="f-photo">📷 ' +
+        esc(takeText) +
+        "</label>" +
+        ui.speakBtn(takeText) +
+        "</div>";
+      html += '<input id="f-photo" class="visually-hidden" type="file" accept="image/*">';
+      html += line(T("ph_private"), "hint");
+      html += line(T("ph_honest"), "small");
+      html += ui.btn(T(ph.photoUrl ? "ph_next" : "ph_skip_photo"), "phContinue", ph.photoUrl ? "primary" : "");
+    } else if (ph.phase === "q") {
+      var Q = KS.photo.stepFor(ph.step, ph.answers);
+      html += '<div class="stepbar"><div class="stepfill" style="width:' + Math.round(((ph.step + 1) / KS.photo.STEP_COUNT) * 100) + '%"></div></div>';
+      html += line(T("ob_step", { n: ph.step + 1, total: KS.photo.STEP_COUNT }), "small");
+      html += line(T(Q.q), "h2");
+      html += voiceBox(Q.table);
+      Q.opts.forEach(function (o) {
+        html += ui.optRow(T(o[1]), { action: "phAnswer", key: Q.id, val: o[0] }, ph.answers[Q.id] === o[0]);
+      });
+    } else {
+      var res = ph.result;
+      html += line(T("ph_res_title", { crop: crop ? T(crop.nameKey) : T("ph_any_plant") }), "h2");
+      var DQ = KS.photo.DETAIL[ph.answers.what];
+      var detailKey = "";
+      DQ.opts.forEach(function (o) {
+        if (o[0] === ph.answers.detail) detailKey = o[1];
+      });
+      html += line(T(detailKey), "small");
+      html += '<div class="card urg urg-' + res.urgency + '">' + line(T("ph_urg_" + res.urgency), "") + "</div>";
+      var dos = res.items.filter(function (i) {
+        return i.kind === "do";
+      });
+      var donts = res.items.filter(function (i) {
+        return i.kind === "dont";
+      });
+      html += '<div class="card advice do"><div class="cardtitle">' + esc(T("res_do")) + "</div>";
+      dos.forEach(function (i) {
+        html += adviceLine(i);
+      });
+      html += "</div>";
+      if (donts.length) {
+        html += '<div class="card advice dont"><div class="cardtitle">' + esc(T("res_dont")) + "</div>";
+        donts.forEach(function (i) {
+          html += adviceLine(i);
+        });
+        html += "</div>";
+      }
+      html += line(T("ph_honest"), "hint");
+      html += ui.btn(T("ph_again"), "phAgain", "");
+      html += ui.btn(T("res_done"), "phDone", "primary");
+    }
+    html += "</section>";
+    return html;
+  }
+
   KS.screens = {
+    photo: photo,
     checkin: checkin,
     QUESTIONS: QUESTIONS,
     suggest: suggest,

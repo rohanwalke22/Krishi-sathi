@@ -64,6 +64,27 @@ function open(savedStorage) {
           }
         });
       };
+      // fake microphone: the test decides what the farmer "says" (mode: say / silence / denied / broken / hang)
+      w.__mic = { mode: "say", texts: ["dry"], calls: 0, langs: [], last: null };
+      w.SpeechRecognition = function () {
+        var self = this;
+        this.start = function () {
+          w.__mic.calls++;
+          w.__mic.langs.push(self.lang);
+          w.__mic.last = self;
+          var m = w.__mic.mode;
+          if (m === "hang") return;
+          setTimeout(function () {
+            if (m === "say") {
+              self.onresult({ resultIndex: 0, results: [w.__mic.texts.map(function (t) { return { transcript: t }; })] });
+            } else if (m === "silence") self.onerror({ error: "no-speech" });
+            else if (m === "denied") self.onerror({ error: "not-allowed" });
+            else if (m === "broken") self.onerror({ error: "network" });
+            if (self.onend) self.onend();
+          }, 5);
+        };
+        this.abort = function () {};
+      };
       // fake GPS: "ok" gives a place near Alandi, anything else is a refusal
       w.__geo = "ok";
       Object.defineProperty(w.navigator, "geolocation", {
@@ -132,6 +153,23 @@ function iso(dt) {
 
 function sleep(ms) {
   return new Promise(function (r) { setTimeout(r, ms); });
+}
+
+// the farmer taps the microphone and says something
+async function say(a, text, mode) {
+  a.w.__mic.mode = mode || "say";
+  a.w.__mic.texts = Array.isArray(text) ? text : [text];
+  a.click('[data-action="voiceAsk"]');
+  await sleep(40);
+}
+
+function toastText(a) {
+  var t = a.w.document.getElementById("toast");
+  return t ? t.textContent : "";
+}
+
+function spokenHas(a, text) {
+  return a.w.__spoken.some(function (u) { return u.text === text; });
 }
 
 function answerAll(a, v) {
@@ -495,6 +533,167 @@ async function run() {
   check(a.text().indexOf("Cotton, Water now") !== -1 && a.text().indexOf("Cotton, Wait for rain") !== -1, "each check-in shows the decision");
   a.act("back");
 
+  console.log("8d. Speaking the answers (English)");
+  dom.window.localStorage.removeItem("krishiSathi.wx");
+  a.act("goCheckin");
+  check(a.text().indexOf("Step 1 of 5") !== -1, "check-in questions start");
+  check(!!a.q('[data-action="voiceAsk"][data-table="moisture"]'), "a speak button is shown under the question");
+  check(a.q(".voice .speak") !== null, "the speak button has its own speaker");
+  dom.window.__mic.langs.length = 0;
+  await say(a, ["it is dry", "it is dust"]);
+  check(dom.window.__mic.langs[0] === "en-IN", "the microphone listens in English for the English screen");
+  check(a.text().indexOf("Step 2 of 5") !== -1, "spoken 'it is dry' moves on to question 2");
+  check(toastText(a).indexOf("I heard: Dry, it crumbles like dust") !== -1, "tells the farmer what it heard");
+  check(a.w.__mic.calls === 1, "one tap, one listening");
+  // unclear speech: asks again, in words and aloud
+  dom.window.__spoken.length = 0;
+  await say(a, "banana");
+  check(a.text().indexOf("Step 2 of 5") !== -1, "unclear speech stays on the same question");
+  check(a.text().indexOf("I did not understand. Please say it again.") !== -1, "says 'I did not understand, say it again' on screen");
+  check(spokenHas(a, "I did not understand. Please say it again."), "and says it aloud");
+  check(a.text().indexOf("You can also tap an answer.") === -1, "no tap hint after the first miss");
+  await say(a, "not green");
+  check(a.text().indexOf("Step 2 of 5") !== -1 && a.text().indexOf("You can also tap an answer.") !== -1, "after two misses it also reminds that the answers can be tapped");
+  await say(a, "", "silence");
+  check(a.text().indexOf("I did not understand. Please say it again.") !== -1, "silence (said nothing) also asks again");
+  await say(a, "they are turning yellow");
+  check(a.text().indexOf("Step 3 of 5") !== -1, "'turning yellow' moves on to question 3");
+  check(a.text().indexOf("I did not understand") === -1, "the message is gone on the next question");
+  // Marathi words work on the English screen too
+  await say(a, "खूप तण आहे");
+  check(a.text().indexOf("Step 4 of 5") !== -1, "Marathi words are understood on the English screen");
+  // two answers at once: do not guess
+  await say(a, "yes and no");
+  check(a.text().indexOf("Step 4 of 5") !== -1 && a.text().indexOf("I did not understand") !== -1, "'yes and no' is not guessed");
+  // microphone blocked
+  await say(a, "", "denied");
+  check(a.text().indexOf("The microphone is blocked") !== -1, "blocked microphone: friendly message");
+  check(a.qa('[data-action="ciAnswer"]').length === 2, "blocked microphone: the answers can still be tapped");
+  await say(a, "", "broken");
+  check(a.text().indexOf("Voice did not work. Please tap an answer.") !== -1, "broken voice service: friendly message");
+  // a late answer from an earlier listening must not change anything
+  dom.window.__mic.mode = "hang";
+  a.act("voiceAsk");
+  check(a.text().indexOf("Listening...") !== -1 && !!a.q(".opt.mic.on"), "shows that it is listening");
+  var late = dom.window.__mic.last;
+  a.click('[data-action="ciAnswer"][data-key="pests"][data-val="no"]');
+  check(a.text().indexOf("Step 5 of 5") !== -1 && a.text().indexOf("Listening...") === -1, "tapping an answer stops the listening");
+  late.onresult({ resultIndex: 0, results: [[{ transcript: "no" }]] });
+  await sleep(10);
+  check(a.text().indexOf("Step 5 of 5") !== -1 && a.text().indexOf("Checking") === -1 && a.text().indexOf("I did not understand") === -1 && a.qa(".opt.sel").length === 0, "a late answer from the microphone is ignored (no change, no message)");
+  a.act("back");
+  a.act("back");
+  check(a.text().indexOf("Step 3 of 5") !== -1, "back goes to the earlier question");
+  check(a.text().indexOf("Listening...") === -1 && a.text().indexOf("I did not understand") === -1, "back clears the voice message");
+  a.act("back");
+  a.act("back");
+  a.act("back");
+  check(!!a.q('[data-action="goCheckin"]'), "back from the first question returns to the dashboard");
+  // the last question by voice finishes the check-in
+  a.act("goCheckin");
+  answerAll(a, { moisture: "dry", leaves: "green", weeds: "few", pests: "no", watered: "week" }); // quick run to the end by tapping
+  await sleep(60);
+  a.act("ciDone");
+  var nCi = a.store().users["9876543210"].checkins.length;
+  a.act("goCheckin");
+  ["moisture", "leaves", "weeds", "pests"].forEach(function (k) {
+    a.click('[data-action="ciAnswer"][data-key="' + k + '"][data-val="' + { moisture: "ok", leaves: "green", weeds: "few", pests: "no" }[k] + '"]');
+  });
+  await say(a, "two to three days ago");
+  await sleep(60);
+  check(a.text().indexOf("Advice for Cotton") !== -1, "the last question answered by voice gives the advice");
+  check(a.store().users["9876543210"].checkins.length === nCi + 1, "and saves the check-in once");
+  check(a.store().users["9876543210"].checkins[nCi].answers.watered === "few", "the spoken answer was saved: 2 to 3 days");
+  a.act("ciDone");
+  // a phone without speech recognition: no mic button, tapping still works
+  var SR = dom.window.SpeechRecognition;
+  delete dom.window.SpeechRecognition;
+  a.act("goCheckin");
+  check(!a.q('[data-action="voiceAsk"]'), "no speak button when the phone cannot listen");
+  check(a.qa('[data-action="ciAnswer"]').length === 3, "the answers can still be tapped");
+  check(!/undefined|null/.test(a.text()), "no broken text without a microphone");
+  dom.window.SpeechRecognition = SR;
+  a.act("back");
+
+  console.log("8e. Photo check (cotton, English)");
+  check(!!a.q('[data-action="goPhoto"]'), "dashboard has a Photo check button");
+  a.act("goPhoto");
+  check(a.text().indexOf("Take a photo of the problem") !== -1, "single plant: goes straight to the photo step");
+  check(a.text().indexOf("I cannot read the photo myself") !== -1, "says honestly that it cannot read the photo");
+  check(a.text().indexOf("The photo stays on your phone. It is not saved or sent anywhere.") !== -1, "says the photo stays on the phone");
+  check(!!a.q("#f-photo") && a.q("#f-photo").getAttribute("accept") === "image/*", "has a photo input for images");
+  check(a.q('label[for="f-photo"]').textContent.indexOf("Take or choose a photo") !== -1, "big 'take a photo' button");
+  check(a.q("img.preview") === null, "no preview before a photo is chosen");
+  check(a.text().indexOf("Continue without a photo") !== -1, "can continue without a photo");
+  // a file that is not a photo
+  var input = a.q("#f-photo");
+  Object.defineProperty(input, "files", { configurable: true, value: [new dom.window.File(["hello"], "notes.txt", { type: "text/plain" })] });
+  input.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+  await sleep(30);
+  check(toastText(a).indexOf("That file is not a photo") !== -1 && a.q("img.preview") === null, "a text file is refused");
+  // a real photo
+  input = a.q("#f-photo");
+  Object.defineProperty(input, "files", { configurable: true, value: [new dom.window.File(["\xff\xd8\xff"], "leaf.jpg", { type: "image/jpeg" })] });
+  input.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+  await sleep(60);
+  check(a.q("img.preview") !== null && a.q("img.preview").getAttribute("src").indexOf("data:image/jpeg") === 0, "the chosen photo is shown");
+  check(a.q("img.preview").getAttribute("alt") === "Your photo", "the photo has a text description");
+  check(a.q('label[for="f-photo"]').textContent.indexOf("Take a different photo") !== -1, "can take a different photo");
+  a.act("phContinue");
+  check(a.text().indexOf("What does the photo show?") !== -1 && a.text().indexOf("Step 1 of 3") !== -1, "question 1: what does the photo show");
+  check(a.qa('[data-action="phAnswer"]').length === 4, "four things to choose from");
+  check(!!a.q('[data-action="voiceAsk"][data-table="photo_what"]'), "can be answered by voice");
+  await say(a, "the leaf");
+  check(a.text().indexOf("What is wrong with the leaf?") !== -1 && a.text().indexOf("Step 2 of 3") !== -1, "'leaf' by voice leads to the leaf question");
+  check(a.qa('[data-action="phAnswer"]').length === 6, "six leaf problems to choose from");
+  a.act("back");
+  check(a.text().indexOf("What does the photo show?") !== -1, "back returns to the first question");
+  a.click('[data-action="phAnswer"][data-key="what"][data-val="leaf"]');
+  a.click('[data-action="phAnswer"][data-key="detail"][data-val="powder"]');
+  check(a.text().indexOf("How many plants have this?") !== -1 && a.text().indexOf("Step 3 of 3") !== -1, "question 3: how many plants");
+  await say(a, "most of the field");
+  check(a.text().indexOf("Photo check: Cotton") !== -1, "result is for the chosen plant");
+  check(a.text().indexOf("White powder on it") !== -1, "result repeats what the farmer chose");
+  check(!!a.q(".card.urg.urg-urgent") && a.q(".card.urg").textContent.indexOf("Act in the next 1 to 2 days.") !== -1, "most of the field: urgent");
+  var pdo = a.q(".card.advice.do").textContent;
+  var pdont = a.q(".card.advice.dont").textContent;
+  check(pdo.indexOf("White powder is usually a fungus") !== -1, "do: explains white powder in general terms");
+  check(pdo.indexOf("Take 2 or 3 clear photos") !== -1 && pdo.indexOf("Krishi Kendra") !== -1, "do: take the photos to the Krishi Kendra");
+  check(pdo.indexOf("Most of the field has it") !== -1, "do: says what to do when most of the field is hit");
+  check(pdont.indexOf("Do not spray any chemical until you know the problem") !== -1, "don't: no blind spraying");
+  check(!/pesticide|insecticide|fungicide|\bml\b|dose/i.test(a.text()), "no chemical names or doses on the screen");
+  check(everySpeakerHasText(a), "every line can be read aloud");
+  check(a.qa(".card.advice .speak").length === a.qa(".card.advice .line").length, "every advice line has a speaker");
+  check(toastText(a).indexOf("Photo check saved.") !== -1, "tells the farmer it was saved");
+  var u1 = a.store().users["9876543210"];
+  check(u1.photochecks.length === 1 && u1.photochecks[0].what === "leaf" && u1.photochecks[0].detail === "powder" && u1.photochecks[0].spread === "most" && u1.photochecks[0].urgency === "urgent" && u1.photochecks[0].cropId === "cotton", "the answers are saved");
+  check(JSON.stringify(a.store()).indexOf("data:image") === -1 && JSON.stringify(a.store()).indexOf("blob:") === -1, "the photo itself is never saved");
+  // a weed, without a photo
+  a.act("phAgain");
+  check(a.text().indexOf("Take a photo of the problem") !== -1 && a.q("img.preview") === null, "'check something else' starts again, with no old photo");
+  a.act("phContinue");
+  a.click('[data-action="phAnswer"][data-key="what"][data-val="weed"]');
+  check(a.text().indexOf("What does the weed look like?") !== -1 && a.qa('[data-action="phAnswer"]').length === 4, "weed question");
+  a.click('[data-action="phAnswer"][data-key="detail"][data-val="climb"]');
+  check(a.text().indexOf("How much of the field has this weed?") !== -1, "weeds get their own 'how much' question");
+  a.click('[data-action="phAnswer"][data-key="spread"][data-val="few"]');
+  check(!!a.q(".card.urg.urg-watch") && a.text().indexOf("Not urgent. Look again in 3 days.") !== -1, "a few places: not urgent");
+  check(a.q(".card.advice.do").textContent.indexOf("Pull climbing weeds out by the root") !== -1, "do: pull climbing weeds");
+  check(a.q(".card.advice.dont").textContent.indexOf("Do not use a weedkiller before asking at the Krishi Kendra") !== -1, "don't: no weedkiller without asking");
+  check(a.q(".card.advice.do").textContent.indexOf("Take 2 or 3 clear photos") === -1, "a weed needs no sample bag for the Krishi Kendra");
+  check(a.store().users["9876543210"].photochecks.length === 2, "second photo check saved");
+  // back moves
+  a.act("phAgain");
+  a.act("back");
+  check(!!a.q('[data-action="goPhoto"]'), "back from the photo step returns to the dashboard (one plant)");
+  // records by year
+  a.act("goHistory");
+  var yr = String(new Date().getFullYear());
+  a.click('[data-action="pickYear"][data-val="' + yr + '"]');
+  check(a.text().indexOf("Photo checks in " + yr) !== -1, "photo checks listed in the year records");
+  check(a.text().indexOf("Cotton, White powder on it. Act in the next 1 to 2 days.") !== -1 && a.text().indexOf("Cotton, A creeper that climbs. Not urgent. Look again in 3 days.") !== -1, "each photo check shows what and how urgent");
+  a.act("back");
+
   console.log("9. Edit farm, rain only");
   a.act("editFarm");
   check(a.text().indexOf("Step 1 of 7") !== -1, "edit starts at step 1 (7 steps, farm uses a borewell)");
@@ -565,8 +764,35 @@ async function run() {
   a.click(".card.advice .speak");
   check(dom.window.__spoken[0] && dom.window.__spoken[0].lang === "hi-IN", "advice lines are spoken in Hindi");
   a.act("ciDone");
+  // photo check with two plants, in Hindi
+  a.act("goPhoto");
+  check(a.qa('[data-action="phPick"]').length === 2, "two plants: asks which plant the photo is of");
+  a.click('[data-action="phPick"][data-val="guava"]');
+  check(a.text().indexOf("फोटो") !== -1 && a.text().indexOf("समस्या की फोटो लें") !== -1, "photo step in Hindi");
+  a.act("back");
+  check(a.qa('[data-action="phPick"]').length === 2, "back from the photo step returns to the plant list");
+  a.click('[data-action="phPick"][data-val="guava"]');
+  a.act("phContinue");
+  check(a.text().indexOf("फोटो में क्या दिखता है?") !== -1, "question in Hindi");
+  dom.window.__mic.langs.length = 0;
+  await say(a, "पत्ता");
+  check(dom.window.__mic.langs[0] === "hi-IN", "the microphone listens in Hindi for the Hindi screen");
+  check(a.text().indexOf("पत्ते में क्या खराबी है?") !== -1, "Hindi 'पत्ता' is understood");
+  a.click('[data-action="phAnswer"][data-key="detail"][data-val="holes"]');
+  await say(a, "थोड़े");
+  check(a.text().indexOf("कृषि केंद्र") !== -1 && !!a.q(".card.urg-watch"), "Hindi result with the Krishi Kendra advice");
+  dom.window.__spoken.length = 0;
+  a.click(".card.advice .speak");
+  check(dom.window.__spoken[0] && dom.window.__spoken[0].lang === "hi-IN", "photo advice is read aloud in Hindi");
+  check(a.store().users["9876543210"].photochecks.filter(function (p) { return p.cropId === "guava"; }).length === 1, "saved for guava");
+  a.act("phDone");
   a.act("changeLang");
   a.act("setLang", '[data-val="mr"]');
+  a.act("goPhoto");
+  a.click('[data-action="phPick"][data-val="guava"]');
+  check(a.text().indexOf("समस्येचा फोटो काढा") !== -1, "photo step in Marathi");
+  a.act("back");
+  a.act("back");
   a.act("goCheckin");
   check(a.text().indexOf("कोणते पीक तपासायचे आहे?") !== -1, "pick screen in Marathi");
   a.act("back");

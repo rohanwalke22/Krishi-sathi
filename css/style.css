@@ -254,4 +254,15 @@ select:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 .card.advice.do { border-left: 8px solid var(--green); }
 .card.advice.dont { border-left: 8px solid var(--danger); }
 .card.advice.dont .cardtitle { color: var(--danger); }
+.card.urg { border-left: 8px solid var(--line); }
+.card.urg-watch { border-left-color: var(--green); }
+.card.urg-soon { border-left-color: #e6a100; }
+.card.urg-urgent { border-left-color: var(--danger); }
+.opt.mic { text-align: center; font-size: 20px; }
+.opt.mic.on { background: var(--danger); border-color: var(--danger); color: #fff; }
+.voice { display: flex; flex-direction: column; gap: 8px; }
+.voice-status { margin: 0; font-weight: 600; }
+label.camera { display: flex; align-items: center; justify-content: center; text-align: center; font-size: 20px; }
+.preview { display: block; width: 100%; max-height: 320px; object-fit: contain; background: #000; border-radius: var(--radius); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
 .credit { margin: 0; font-size: 14px; color: var(--muted); text-align: center; }
