@@ -96,7 +96,7 @@
   function finishOnboarding() {
     var a = state.ob.a;
     var rainOnly = a.source === "rain";
-    var ok = a.type && a.soil && a.ph && a.acres && a.source && (rainOnly || (a.lasts && a.pump));
+    var ok = a.soil && a.ph && a.acres && a.source && (rainOnly || (a.lasts && a.pump));
     if (!ok) {
       // something was skipped, send the person back to the first empty step
       var steps = KS.screens.obSteps(a);
@@ -110,13 +110,13 @@
       render();
       return;
     }
-    // keep earlier choices, but only plants of the same kind (crops vs fruit trees)
+    // editing the farm never removes the plants the farmer chose
     var keep = (a.selected || []).filter(function (s) {
-      var c = KS.crops.get(s.id);
-      return c && c.type === a.type;
+      return !!KS.crops.get(s.id);
     });
     Store.saveFarm({
-      type: a.type,
+      type: a.type || "crop",
+      memory: a.memory || {},
       soil: a.soil,
       ph: a.ph,
       acres: a.acres,
@@ -162,7 +162,11 @@
       ui.toast(T("choice_removed"));
       return;
     }
-    if (sel.length >= 2) {
+    var sameKind = sel.filter(function (s) {
+      var c = KS.crops.get(s.id);
+      return c && c.type === crop.type;
+    });
+    if (sameKind.length >= 2) {
       ui.toast(T("err_max2"));
       Speech.say(T("err_max2"), ui.langCode());
       return;
@@ -612,7 +616,12 @@
         break;
       case "goSuggest":
         state.planMonth = null;
+        state.sugKind = null;
         go("suggest");
+        break;
+      case "pickKind":
+        state.sugKind = value === "fruit" ? "fruit" : "crop";
+        render(true);
         break;
       case "pickMonth":
         state.planMonth = parseInt(value, 10);

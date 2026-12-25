@@ -140,7 +140,7 @@
 
   /* ---------- onboarding ---------- */
   function obSteps(a) {
-    var steps = ["type", "soil", "ph", "acres", "source"];
+    var steps = ["soil", "ph", "acres", "source"];
     if (a.source && a.source !== "rain") steps.push("lasts", "pump");
     return steps;
   }
@@ -156,11 +156,7 @@
     html += '<div class="stepbar"><div class="stepfill" style="width:' + Math.round(((ob.step + 1) / (steps.length + 0)) * 100) + '%"></div></div>';
     html += line(T("ob_step", { n: ob.step + 1, total: steps.length }), "small");
 
-    if (name === "type") {
-      html += line(T("ob_type_q"), "h2");
-      html += ui.optRow(T("ob_type_crop"), { action: "obPick", key: "type", val: "crop" }, a.type === "crop");
-      html += ui.optRow(T("ob_type_fruit"), { action: "obPick", key: "type", val: "fruit" }, a.type === "fruit");
-    } else if (name === "soil") {
+    if (name === "soil") {
       html += line(T("ob_soil_q"), "h2");
       SOILS.forEach(function (s) {
         html += ui.optRow(T(soilKey(s)), { action: "obPick", key: "soil", val: s }, a.soil === s);
@@ -209,7 +205,6 @@
   /* ---------- dashboard ---------- */
   function farmLines(farm) {
     var rows = [];
-    rows.push(T("lbl_type") + ": " + T("val_type_" + farm.type));
     rows.push(T("lbl_soil") + ": " + T(soilKey(farm.soil)));
     var phText = farm.ph.value !== null ? String(farm.ph.value) : T(phShortKey(farm.ph.kind));
     rows.push(T("lbl_ph") + ": " + phText);
@@ -424,11 +419,24 @@
     var farm = user.farm;
     if (!ui.state.planMonth) ui.state.planMonth = new Date().getMonth() + 1;
     var planMonth = ui.state.planMonth;
-    var results = KS.engine.recommend(farm, planMonth);
+    // crops and fruit trees are two tabs on the same farm: nothing is asked again
+    var kind = ui.state.sugKind === "fruit" ? "fruit" : "crop";
+    var farmView = {};
+    Object.keys(farm).forEach(function (k) {
+      farmView[k] = farm[k];
+    });
+    farmView.type = kind;
+    var results = KS.engine.recommend(farmView, planMonth);
     var chosen = farm.selected || [];
 
     var html = '<section class="screen">' + backBtn();
     html += line(T("sug_title"), "h2");
+
+    html += '<div class="years kinds">';
+    ["crop", "fruit"].forEach(function (k) {
+      html += '<button type="button" class="chip ' + (k === kind ? "sel" : "") + '" data-action="pickKind" data-val="' + k + '">' + esc(T("val_type_" + k)) + "</button>";
+    });
+    html += "</div>";
 
     // when to plant
     html += line(T("sug_month_q"), "small");

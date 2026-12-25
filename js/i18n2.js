@@ -82,9 +82,9 @@
       hi: "चुना गया ✓ (हटाने के लिए दबाएँ)"
     },
     err_max2: {
-      en: "You can choose only 2. Remove one first.",
-      mr: "फक्त 2 निवडता येतात. आधी एक काढा.",
-      hi: "सिर्फ़ 2 चुन सकते हैं। पहले एक हटाएँ।"
+      en: "You can choose only 2 crops and 2 fruit trees. Remove one first.",
+      mr: "फक्त 2 पिके आणि 2 फळझाडे निवडता येतात. आधी एक काढा.",
+      hi: "सिर्फ़ 2 फसलें और 2 फलों के पेड़ चुन सकते हैं। पहले एक हटाएँ।"
     },
     choice_saved: { en: "Choice saved.", mr: "निवड जतन केली.", hi: "पसंद सहेज ली गई।" },
     choice_removed: { en: "Choice removed.", mr: "निवड काढली.", hi: "पसंद हटा दी गई।" },

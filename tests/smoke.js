@@ -253,16 +253,15 @@ async function run() {
   check(!!s.users["9876543210"], "Devanagari digits converted: user saved under 9876543210");
   check(s.users["9876543210"].pinHash !== "1234" && s.users["9876543210"].pinHash.indexOf("1234") === -1, "PIN not saved as plain text");
   check(s.users["9876543210"].name === "<b>Ramesh</b> Patil", "name saved exactly as typed");
-  check(a.text().indexOf("टप्पा 1 / 5") !== -1, "setup starts at step 1 of 5");
+  check(a.text().indexOf("टप्पा 1 / 4") !== -1, "setup starts at step 1 of 4 (no crops-or-fruit question)");
 
   console.log("4. Farm setup");
   check(a.qa('[data-action="back"]').length === 1, "back button on setup");
-  a.pick("type", "crop");
-  check(a.text().indexOf("टप्पा 2 / 5") !== -1, "moved to step 2");
+  a.pick("soil", "black");
+  check(a.text().indexOf("टप्पा 2 / 4") !== -1, "moved to step 2");
   a.act("back");
-  check(a.text().indexOf("टप्पा 1 / 5") !== -1, "back goes to step 1");
-  check(a.q('[data-key="type"][data-val="crop"]').className.indexOf("sel") !== -1, "earlier answer stays highlighted");
-  a.pick("type", "crop");
+  check(a.text().indexOf("टप्पा 1 / 4") !== -1, "back goes to step 1");
+  check(a.q('[data-key="soil"][data-val="black"]').className.indexOf("sel") !== -1, "earlier answer stays highlighted");
   a.pick("soil", "black");
   check(a.text().indexOf("पीएच") !== -1, "pH question shown");
   a.set("ph", "abc");
@@ -284,7 +283,7 @@ async function run() {
   a.submit("obAcres");
   check(a.text().indexOf("पाणी कुठून") !== -1, "water source question");
   a.pick("source", "borewell");
-  check(a.text().indexOf("टप्पा 6 / 7") !== -1, "steps grow to 7 for a borewell");
+  check(a.text().indexOf("टप्पा 5 / 6") !== -1, "steps grow to 6 for a borewell");
   a.pick("lasts", "feb");
   a.set("pump", "30");
   a.submit("obPump");
@@ -434,7 +433,6 @@ async function run() {
 
   // editing the farm keeps the choice when still crops
   a.act("editFarm");
-  a.pick("type", "crop");
   a.pick("soil", "black");
   a.pick("ph", "neutral");
   a.set("acres", "2.5");
@@ -853,9 +851,8 @@ async function run() {
 
   console.log("9. Edit farm, rain only");
   a.act("editFarm");
-  check(a.text().indexOf("Step 1 of 7") !== -1, "edit starts at step 1 (7 steps, farm uses a borewell)");
-  check(a.q('[data-key="type"][data-val="crop"]').className.indexOf("sel") !== -1, "edit shows current answers");
-  a.pick("type", "fruit");
+  check(a.text().indexOf("Step 1 of 6") !== -1, "edit starts at step 1 (6 steps, farm uses a borewell)");
+  check(a.q('[data-key="soil"][data-val="black"]').className.indexOf("sel") !== -1, "edit shows current answers");
   a.pick("soil", "red");
   a.pick("ph", "unknown");
   check(a.text().indexOf("How many acres") !== -1, "pH 'I don't know' accepted");
@@ -864,26 +861,71 @@ async function run() {
   a.pick("source", "rain");
   check(a.text().indexOf("Hello") !== -1, "rain-only skips water questions and finishes");
   farm = a.store().users["9876543210"].farm;
-  check(farm.type === "fruit" && farm.soil === "red" && farm.ph.kind === "unknown" && farm.ph.value === null, "unknown pH saved");
+  check(farm.soil === "red" && farm.ph.kind === "unknown" && farm.ph.value === null, "unknown pH saved");
   check(farm.source === "rain" && farm.lasts === null && farm.pump === null, "rain-only has no pump or lasts");
   check(a.text().indexOf("Pump") === -1, "pump not shown for rain-only");
-  check(a.text().indexOf("Fruit trees") !== -1, "fruit trees shown");
   check(a.text().indexOf("Keep adding") === -1 || true, "dashboard renders");
-  check(a.store().users["9876543210"].farm.selected.length === 0, "switching to fruit trees clears the crop choice");
+  check(a.store().users["9876543210"].farm.selected.length === 1 && a.store().users["9876543210"].farm.selected[0].id === "cotton", "editing the farm keeps the crop choice");
+  check(a.store().users["9876543210"].farm.selected[0].plantedOn === iso(new Date(Date.now() - 60 * 86400000)), "and its planting date");
   check(a.store().users["9876543210"].farm.location && a.store().users["9876543210"].farm.location.lat === 18.52, "farm location survives editing the farm");
-  check(a.q(".card.next").textContent.indexOf("What should I grow") !== -1, "next step asks to choose again");
   a.act("goSuggest");
-  check(a.qa(".card.crop").length === 2, "fruit farm sees 2 fruit cards");
+  a.act("pickKind", '[data-val="fruit"]');
+  check(a.qa(".card.crop").length === 2, "fruit tab shows 2 fruit cards");
   check(a.text().indexOf("You have only rain") !== -1, "rain-only farm is told what that means");
   check(Array.prototype.every.call(a.qa(".card.crop"), function (c) { return c.className.indexOf("no") !== -1; }), "fruit trees on rain only: all not recommended");
   check(a.text().indexOf("This plant needs irrigation. You have only rain.") !== -1, "reason: needs irrigation");
   check(a.text().indexOf("Pump") === -1 && a.text().indexOf("litres per second") === -1, "no pump assumption for rain-only");
   a.act("back");
 
-  console.log("9b. Fruit trees: two plants, Hindi");
+  console.log("9a. Crops and fruit trees together, nothing asked twice");
+  var F = function () { return a.store().users["9876543210"].farm; };
   a.act("goSuggest");
+  check(a.q('[data-action="pickKind"][data-val="crop"]').className.indexOf("sel") !== -1 && a.qa(".card.crop").length === 3, "opens on the crops tab");
+  a.act("pickKind", '[data-val="fruit"]');
   a.click('[data-action="toggleCrop"][data-val="guava"]');
   a.click('[data-action="toggleCrop"][data-val="pomegranate"]');
+  check(F().selected.length === 3, "cotton + guava + pomegranate are all chosen");
+  a.act("pickKind", '[data-val="crop"]');
+  check(a.q('[data-action="toggleCrop"][data-val="cotton"]').textContent.indexOf("Chosen") !== -1, "switching tabs: cotton still shows Chosen");
+  a.click('[data-action="toggleCrop"][data-val="onion"]');
+  check(F().selected.length === 4, "2 crops + 2 fruit trees at the same time");
+  a.click('[data-action="toggleCrop"][data-val="soybean"]');
+  check(F().selected.length === 4 && dom.window.document.getElementById("toast").textContent.indexOf("only 2 crops and 2 fruit trees") !== -1, "a third crop is refused and the farmer is told why");
+  a.act("back");
+  check(a.text().indexOf("Cotton") !== -1 && a.text().indexOf("Onion") !== -1 && a.text().indexOf("Guava") !== -1 && a.text().indexOf("Pomegranate") !== -1, "dashboard shows all four");
+  a.act("goCheckin");
+  check(a.qa('[data-action="ciPick"]').length === 4, "check-in offers all four plants");
+  a.act("back");
+  a.act("goPhoto");
+  check(a.qa('[data-action="phPick"]').length === 4, "photo check offers all four plants");
+  a.act("back");
+  // remove cotton and choose it again: the planting date is not asked again
+  a.act("goSuggest");
+  a.click('[data-action="toggleCrop"][data-val="cotton"]');
+  check(F().selected.length === 3 && !F().selected.some(function (x) { return x.id === "cotton"; }), "cotton removed");
+  a.click('[data-action="toggleCrop"][data-val="cotton"]');
+  var cot = F().selected.filter(function (x) { return x.id === "cotton"; })[0];
+  check(cot && cot.plantedOn === iso(new Date(Date.now() - 60 * 86400000)), "cotton chosen again: its planting date comes back");
+  check(!F().memory || F().memory.cotton === undefined, "the remembered date is used up, not kept twice");
+  // editing the farm keeps all four
+  a.act("back");
+  a.act("editFarm");
+  a.pick("soil", "red");
+  a.pick("ph", "unknown");
+  a.set("acres", "1");
+  a.submit("obAcres");
+  a.pick("source", "rain");
+  check(F().selected.length === 4, "editing the farm keeps all four plants");
+  // tidy up for the next sections: only the two fruit trees stay
+  a.act("goSuggest");
+  a.click('[data-action="toggleCrop"][data-val="cotton"]');
+  a.click('[data-action="toggleCrop"][data-val="onion"]');
+  a.act("back");
+
+  console.log("9b. Fruit trees: two plants, Hindi");
+  a.act("goSuggest");
+  a.act("pickKind", '[data-val="fruit"]');
+  check(a.q('[data-action="toggleCrop"][data-val="guava"]').textContent.indexOf("Chosen") !== -1, "both fruit trees are still chosen");
   a.act("back");
   check(a.store().users["9876543210"].farm.selected.length === 2, "both fruit trees chosen");
   a.act("goCheckin");
@@ -985,17 +1027,16 @@ async function run() {
   a.set("pin", "1111");
   a.set("consent", true);
   a.submit("register");
-  check(a.text().indexOf("Step 1 of 5") !== -1, "new farmer starts setup");
+  check(a.text().indexOf("Step 1 of 4") !== -1, "new farmer starts setup");
   // leave setup unfinished, close and reopen: should go back to setup
   var saved2 = dom.window.localStorage.getItem("krishiSathi.v1");
   dom.window.close();
   dom = await open(saved2);
   a = mk(dom);
-  check(a.text().indexOf("Step 1 of 5") !== -1, "unfinished setup resumes after reopening");
+  check(a.text().indexOf("Step 1 of 4") !== -1, "unfinished setup resumes after reopening");
   check(a.qa('[data-action="back"]').length === 1, "back button exists");
   a.act("back");
-  check(a.text().indexOf("Step 1 of 5") !== -1, "back on first step of unfinished setup stays safe");
-  a.pick("type", "crop");
+  check(a.text().indexOf("Step 1 of 4") !== -1, "back on first step of unfinished setup stays safe");
   a.pick("soil", "light");
   a.pick("ph", "acid");
   a.set("acres", "3");

@@ -108,21 +108,6 @@
 
     ob_step: { en: "Step {n} of {total}", mr: "टप्पा {n} / {total}", hi: "चरण {n} / {total}" },
     ob_title: { en: "About your farm", mr: "तुमच्या शेतीबद्दल", hi: "आपके खेत के बारे में" },
-    ob_type_q: {
-      en: "What do you want to grow?",
-      mr: "तुम्हाला काय लावायचे आहे?",
-      hi: "आप क्या उगाना चाहते हैं?"
-    },
-    ob_type_crop: {
-      en: "Crops (soybean, onion, cotton...)",
-      mr: "पिके (सोयाबीन, कांदा, कापूस...)",
-      hi: "फसलें (सोयाबीन, प्याज़, कपास...)"
-    },
-    ob_type_fruit: {
-      en: "Fruit trees (pomegranate, guava...)",
-      mr: "फळझाडे (डाळिंब, पेरू...)",
-      hi: "फलों के पेड़ (अनार, अमरूद...)"
-    },
     val_type_crop: { en: "Crops", mr: "पिके", hi: "फसलें" },
     val_type_fruit: { en: "Fruit trees", mr: "फळझाडे", hi: "फलों के पेड़" },
 
@@ -267,7 +252,6 @@
       hi: "खेत की जानकारी बदलें"
     },
     dash_lang: { en: "Change language", mr: "भाषा बदला", hi: "भाषा बदलें" },
-    lbl_type: { en: "Growing", mr: "लागवड", hi: "उगाने के लिए" },
     lbl_soil: { en: "Soil", mr: "माती", hi: "मिट्टी" },
     lbl_ph: { en: "pH", mr: "पीएच", hi: "पीएच" },
     lbl_water: { en: "Water", mr: "पाणी", hi: "पानी" },

@@ -57,7 +57,7 @@ More: welcome screen, suggestions, a photo-check question, the admin list.
 - **Water budget:** compares how long your water lasts and how much your pump gives with what each plant needs, and says how many acres your water can really serve
 - Farmer picks when to plant; the app also finds the best planting month for each plant
 - Every plant gets a verdict (Good / Possible with care / Not recommended) and plain-language reasons, each readable aloud in Marathi, Hindi or English
-- Farmer chooses 1 or 2 plants; the choice is saved and shown on the dashboard
+- Crops and fruit trees are two tabs on the same screen. The farmer can keep up to 2 crops and 2 fruit trees at once. All of them show on the dashboard, check-in and photo check. Taking a plant off and choosing it again brings back its planting date.
 - Profit estimate per acre from MSP / mandi prices (dated, approximate)
 
 ### Day 1 - foundation
@@ -66,7 +66,7 @@ More: welcome screen, suggestions, a photo-check question, the admin list.
 - Speaker button on every line, using the phone's own voice
 - Account with mobile number + 4-digit PIN and a consent tick box
 - Guided farm setup, one question per screen with a progress bar:
-  crops or fruit trees, soil type, soil pH (or "I don't know"), land in acres,
+  soil type, soil pH (or "I don't know"), land in acres,
   water source (well, borewell, river/canal, farm pond, only rain),
   how long the water lasts, and pump hours per day
 - Dashboard with a "What to do next" card

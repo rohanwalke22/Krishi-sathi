@@ -196,7 +196,21 @@
     setSelected: function (list) {
       var d = load();
       if (!d.session || !d.users[d.session] || !d.users[d.session].farm) return false;
-      d.users[d.session].farm.selected = list;
+      var farm = d.users[d.session].farm;
+      var memory = farm.memory || {};
+      // a plant that is taken off the list keeps its planting day, so choosing it again asks nothing twice
+      (farm.selected || []).forEach(function (old) {
+        var still = list.some(function (n) {
+          return n.id === old.id;
+        });
+        if (!still && old.plantedOn) memory[old.id] = old.plantedOn;
+      });
+      list.forEach(function (n) {
+        if (!n.plantedOn && memory[n.id]) n.plantedOn = memory[n.id];
+        if (n.plantedOn) delete memory[n.id];
+      });
+      farm.memory = memory;
+      farm.selected = list;
       save(d);
       return true;
     },
