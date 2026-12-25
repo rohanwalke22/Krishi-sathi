@@ -29,6 +29,10 @@
     crop_grapes: { en: "Grapes", mr: "द्राक्षे", hi: "अंगूर" },
     crop_custardapple: { en: "Custard apple (sitaphal)", mr: "सीताफळ", hi: "सीताफल" },
     crop_lemon: { en: "Lemon", mr: "लिंबू", hi: "नींबू" },
+    crop_bajra: { en: "Bajra (pearl millet)", mr: "बाजरी", hi: "बाजरा" },
+    crop_turmeric: { en: "Turmeric", mr: "हळद", hi: "हल्दी" },
+    crop_orange: { en: "Orange", mr: "संत्रे", hi: "संतरा" },
+    crop_pineapple: { en: "Pineapple", mr: "अननस", hi: "अनानास" },
 
     dash_suggest: { en: "What should I grow?", mr: "मी काय लावू?", hi: "मैं क्या उगाऊँ?" },
     dash_mychoice: { en: "My choice", mr: "माझी निवड", hi: "मेरी पसंद" },

@@ -395,10 +395,10 @@ async function run() {
   a.act("goSuggest");
   a.act("pickMonth", '[data-val="12"]');
   var cards = a.qa(".card.crop");
-  check(cards.length === 5 && !!a.q('[data-action="sugAll"]') && a.q('[data-action="sugAll"]').textContent.indexOf("Show 8 more") !== -1, "a long list shows the best 5 and a 'Show 8 more' button");
+  check(cards.length === 5 && !!a.q('[data-action="sugAll"]') && a.q('[data-action="sugAll"]').textContent.indexOf("Show 10 more") !== -1, "a long list shows the best 5 and a 'Show 8 more' button");
   a.act("sugAll");
   cards = a.qa(".card.crop");
-  check(cards.length === 13 && !a.q('[data-action="sugAll"]'), "the button shows all 13 crops and goes away");
+  check(cards.length === 15 && !a.q('[data-action="sugAll"]'), "the button shows all 15 crops and goes away");
   check(cards[0].textContent.indexOf("Cotton") !== -1, "best card first: cotton");
   var onionCard = Array.prototype.slice.call(cards).filter(function (c) { return /\bOnion\b/.test(c.textContent.slice(0, 40)); })[0];
   check(onionCard.textContent.indexOf("Onion") !== -1, "onion card is in the list");
@@ -874,7 +874,7 @@ async function run() {
   check(a.store().users["9876543210"].farm.location && a.store().users["9876543210"].farm.location.lat === 18.52, "farm location survives editing the farm");
   a.act("goSuggest");
   a.act("pickKind", '[data-val="fruit"]');
-  check(a.qa(".card.crop").length === 5 && !!a.q('[data-action="sugAll"]'), "fruit tab shows the best 5 of 8 fruit trees");
+  check(a.qa(".card.crop").length === 5 && !!a.q('[data-action="sugAll"]'), "fruit tab shows the best 5 of 10 fruit trees");
   check(a.text().indexOf("You have only rain") !== -1, "rain-only farm is told what that means");
   check(Array.prototype.every.call(a.qa(".card.crop"), function (c) { return c.className.indexOf("no") !== -1; }), "fruit trees on rain only: all not recommended");
   check(a.text().indexOf("This plant needs irrigation. You have only rain.") !== -1, "reason: needs irrigation");
@@ -884,7 +884,7 @@ async function run() {
   console.log("9a. Crops and fruit trees together, nothing asked twice");
   var F = function () { return a.store().users["9876543210"].farm; };
   a.act("goSuggest");
-  check(a.q('[data-action="pickKind"][data-val="crop"]').className.indexOf("sel") !== -1 && a.qa(".card.crop").length === 5, "opens on the crops tab with the best 5");
+  check(a.q('[data-action="pickKind"][data-val="crop"]').className.indexOf("sel") !== -1 && a.qa(".card.crop").length >= 5 && !!a.q('[data-action="sugAll"]'), "opens on the crops tab with the best 5 (plus chosen ones) and a Show more button");
   a.act("sugAll");
   a.act("pickKind", '[data-val="fruit"]');
   a.click('[data-action="toggleCrop"][data-val="guava"]');
@@ -906,6 +906,7 @@ async function run() {
   a.act("back");
   // remove cotton and choose it again: the planting date is not asked again
   a.act("goSuggest");
+  a.act("sugAll");
   a.click('[data-action="toggleCrop"][data-val="cotton"]');
   check(F().selected.length === 3 && !F().selected.some(function (x) { return x.id === "cotton"; }), "cotton removed");
   a.click('[data-action="toggleCrop"][data-val="cotton"]');
@@ -923,6 +924,7 @@ async function run() {
   check(F().selected.length === 4, "editing the farm keeps all four plants");
   // tidy up for the next sections: only the two fruit trees stay
   a.act("goSuggest");
+  a.act("sugAll");
   a.click('[data-action="toggleCrop"][data-val="cotton"]');
   a.click('[data-action="toggleCrop"][data-val="onion"]');
   a.act("back");

@@ -1,4 +1,4 @@
-/* Krishi Sathi - facts about the 21 plants (5 starting plants + 10 crops and 6 fruit trees added on 25 Dec 2026).
+/* Krishi Sathi - facts about the 25 plants (5 starting plants, then 10 crops and 6 fruit trees, then 2 crops and 2 fruit trees, added on 25 Dec 2026).
    Every number has a "src" note:
      CONFIRMED = read from the named source in Dec 2026
      APPROX    = common agriculture-university / ICAR range, NOT checked line by line.
@@ -639,6 +639,125 @@
       priceLow: 1500, // APPROX
       msp: false,
       priceNote: "Rough price, about Rs 3,500 per quintal. Lemon prices swing a lot between seasons. Check your market.",
+      priceVolatile: true
+    },
+    {
+      id: "bajra",
+      waterIntervalDays: 12, // APPROX
+      irrigDepthMm: 35, // APPROX
+      // Stages by days since sowing, APPROX (about 80-95 days). Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 20, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 21, to: 45, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 46, to: 65, nameKey: "st_grain", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 66, to: 85, nameKey: "st_grainfill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 86, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_bajra",
+      sowMonths: [6, 7], // Jun-Jul, with the monsoon. APPROX
+      rainfedMonths: [6, 7],
+      durationMonths: 3, // APPROX
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 70, red: 90, light: 90 }, // APPROX
+      ph: { idealLo: 6.5, idealHi: 7.5, okLo: 6.0, okHi: 8.5 }, // APPROX
+      yieldRainfed: 6, // quintal per acre, APPROX
+      yieldIrrigated: 9,
+      costRainfed: 11000, // Rs per acre. CONFIRMED basis: PIB cost of production Rs 1,858 per quintal x 6-9 quintal (13 May 2026)
+      costIrrigated: 17000,
+      priceNow: 2900, // CONFIRMED: Kharif MSP 2026-27 (PIB, 13 May 2026). Market price can be lower.
+      priceLow: 2300, // APPROX
+      msp: true,
+      priceNote: "MSP Rs 2,900 per quintal (PIB, 13 May 2026)",
+      priceVolatile: false
+    },
+    {
+      id: "turmeric",
+      waterIntervalDays: 7, // APPROX
+      irrigDepthMm: 40, // APPROX
+      // Stages by days since planting, APPROX (about 7-9 months). Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 45, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"], ["dont", "t_no_standing_water"]] },
+        { from: 46, to: 120, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 121, to: 240, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["dont", "t_no_standing_water"]] },
+        { from: 241, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_turmeric",
+      sowMonths: [5, 6], // May-Jun, rhizomes planted with the first rains. APPROX
+      rainfedMonths: [],
+      durationMonths: 9, // APPROX
+      peakMmDay: 5.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 70, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 20,
+      costRainfed: null, // Rs per acre. APPROX: seed rhizomes are a big cost. Not checked against a published cost. Yield is dry turmeric.
+      costIrrigated: 120000,
+      priceNow: 12000, // APPROX: rough dry turmeric price, not looked up. Check your mandi.
+      priceLow: 7000, // APPROX
+      msp: false,
+      priceNote: "Rough price of dry turmeric, about Rs 12,000 per quintal. Not checked against a mandi. It changes a lot from year to year, check Sangli or your market.",
+      priceVolatile: true
+    },
+    {
+      id: "orange",
+      waterIntervalDays: 5, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Nagpur mandarin / orange. Heavy black soil with poor drainage is risky.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_orange",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 8, // APPROX. See dryIdx in engine.js
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 65, red: 90, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yearsToIncome: 4, // APPROX
+      yieldBearing: 40, // quintal per acre once fully bearing, APPROX
+      annualCost: 60000, // Rs per acre per year, APPROX
+      establishment: 80000, // APPROX
+      priceNow: 3500, // APPROX: rough price, not looked up
+      priceLow: 2000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 3,500 per quintal. Not checked against a mandi. Check your market.",
+      priceVolatile: true
+    },
+    {
+      id: "pineapple",
+      waterIntervalDays: 6, // APPROX
+      // Fruit trees go by the calendar month. APPROX. A crop of about 15-18 months, treated here like a fruit plant.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_pineapple",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 6, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 40, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 5.0, idealHi: 6.0, okLo: 4.5, okHi: 6.5 }, // APPROX
+      yearsToIncome: 2, // APPROX
+      yieldBearing: 120, // quintal per acre once fully bearing, APPROX
+      annualCost: 120000, // Rs per acre per year, APPROX
+      establishment: 100000, // APPROX
+      priceNow: 2500, // APPROX: rough price, not looked up
+      priceLow: 1500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,500 per quintal. Not checked against a mandi. Pineapple grows best in the Konkan with acidic, well-drained soil.",
       priceVolatile: true
     }
   ];
