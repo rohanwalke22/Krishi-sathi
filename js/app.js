@@ -378,6 +378,7 @@
 
   /* ---------- photo check ---------- */
   function revokePhoto() {
+    state.ph.file = null;
     var u = state.ph.photoUrl;
     if (u && /^blob:/.test(u) && window.URL && URL.revokeObjectURL) {
       try {
@@ -394,9 +395,52 @@
     revokePhoto();
     var u = Store.currentUser();
     var sel = (u && u.farm && u.farm.selected) || [];
-    state.ph = { phase: "photo", cropId: null, photoUrl: null, step: 0, answers: {}, result: null, multi: sel.length > 1 };
+    aiToken++; // a late answer from the AI for an earlier photo must not appear
+    state.ph = { phase: "photo", cropId: null, photoUrl: null, file: null, step: 0, answers: {}, result: null, ai: null, aiError: null, multi: sel.length > 1 };
     if (sel.length === 1) state.ph.cropId = sel[0].id;
     if (sel.length > 1) state.ph.phase = "pick";
+  }
+
+  var aiToken = 0;
+
+  function aiFail(key) {
+    state.ph.phase = "photo";
+    state.ph.aiError = key;
+    render();
+  }
+
+  // send the photo to the AI (through the Worker) and show what comes back
+  function startAi() {
+    var ph = state.ph;
+    if (!ph.file) return;
+    var token = ++aiToken;
+    ph.aiError = null;
+    ph.phase = "aiWait";
+    render();
+    var crop = ph.cropId ? KS.crops.get(ph.cropId) : null;
+    KS.ai
+      .ask({ file: ph.file, lang: ui.lang(), crop: crop ? KS.i18n.STR[crop.nameKey].en : "" })
+      .then(function (r) {
+        if (token !== aiToken || state.screen !== "photo" || state.ph !== ph || ph.phase !== "aiWait") return;
+        if (!r.ok) {
+          return aiFail({ net: "ai_err_net", limit: "ai_err_limit", busy: "ai_err_busy", toobig: "ai_err_big", bad: "ai_err_busy" }[r.error] || "ai_err_busy");
+        }
+        if (r.result.notPlant) return aiFail("ai_notplant");
+        if (r.result.unclear) return aiFail("ai_unclear");
+        ph.ai = r.result;
+        ph.phase = "aiResult";
+        Store.addPhotoCheck({
+          date: Store.todayISO(),
+          cropId: ph.cropId,
+          what: "ai",
+          detail: r.result.problem,
+          spread: "",
+          urgency: r.result.urgency,
+          ai: true
+        });
+        render();
+        ui.toast(T("ph_saved"));
+      });
   }
 
   function startPhoto() {
@@ -440,6 +484,8 @@
     if (!/^image\//.test(f.type || "")) return ui.toast(T("ph_err_notimage"));
     if (f.size > 20 * 1024 * 1024) return ui.toast(T("ph_err_big"));
     revokePhoto();
+    state.ph.file = f;
+    state.ph.aiError = null;
     if (window.URL && URL.createObjectURL) {
       state.ph.photoUrl = URL.createObjectURL(f);
       render(true);
@@ -484,7 +530,11 @@
       go("welcome");
     } else if (s === "photo") {
       var ph = state.ph;
-      if (ph.phase === "q" && ph.step > 0) {
+      if (ph.phase === "aiWait" || ph.phase === "aiConsent" || ph.phase === "aiResult") {
+        aiToken++;
+        ph.phase = "photo";
+        render();
+      } else if (ph.phase === "q" && ph.step > 0) {
         ph.step--;
         render();
       } else if (ph.phase === "q") {
@@ -591,6 +641,24 @@
       case "phPick":
         state.ph.cropId = value;
         state.ph.phase = "photo";
+        render();
+        break;
+      case "phAi":
+        state.ph.aiError = null;
+        if (KS.ai.consented()) startAi();
+        else {
+          state.ph.phase = "aiConsent";
+          render();
+        }
+        break;
+      case "phAiAllow":
+        KS.ai.giveConsent();
+        startAi();
+        break;
+      case "phAiDeny":
+        state.ph.phase = "q";
+        state.ph.step = 0;
+        state.ph.answers = {};
         render();
         break;
       case "phContinue":

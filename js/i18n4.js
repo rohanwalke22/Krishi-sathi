@@ -34,6 +34,82 @@
     },
     v_heard: { en: "I heard: {a}", mr: "मी ऐकले: {a}", hi: "मैंने सुना: {a}" },
 
+    /* ---- AI photo check (optional: needs the Cloudflare Worker, see AI-SETUP.md) ---- */
+    ai_ask: { en: "Ask the AI to look at the photo", mr: "AI ला फोटो पाहायला सांगा", hi: "AI से फोटो देखने को कहें" },
+    ph_guided: { en: "Answer the questions myself", mr: "मी स्वतः प्रश्नांची उत्तरे देतो", hi: "मैं खुद सवालों के जवाब देता हूँ" },
+    ph_private_ai: {
+      en: "This app does not save the photo. It is sent to the AI only if you choose to ask it.",
+      mr: "हे अॅप फोटो साठवत नाही. तुम्ही AI ला विचारायचे ठरवले तरच तो पाठवला जातो.",
+      hi: "यह ऐप फोटो सेव नहीं करता। आप AI से पूछना चुनें तभी वह भेजी जाती है।"
+    },
+    ph_honest_ai: {
+      en: "The AI can look at the photo, but it can be wrong. Always confirm at the Krishi Kendra.",
+      mr: "AI फोटो पाहू शकतो, पण तो चुकू शकतो. नेहमी कृषी केंद्रात खात्री करा.",
+      hi: "AI फोटो देख सकता है, पर वह गलत हो सकता है। हमेशा कृषि केंद्र में पक्का करें।"
+    },
+    ai_consent_title: { en: "Send this photo to the AI?", mr: "हा फोटो AI ला पाठवायचा?", hi: "यह फोटो AI को भेजें?" },
+    ai_consent_body: {
+      en: "The photo will be sent once to Google's AI so it can look at it. Google may use it to improve its products, and a person at Google may see it. This app does not save the photo. Do not send photos with people in them.",
+      mr: "फोटो एकदा Google च्या AI ला पाठवला जाईल, म्हणजे तो फोटो पाहू शकेल. Google तो आपली उत्पादने सुधारण्यासाठी वापरू शकते आणि Google मधील एखादी व्यक्ती तो पाहू शकते. हे अॅप फोटो साठवत नाही. माणसे असलेले फोटो पाठवू नका.",
+      hi: "फोटो एक बार Google के AI को भेजा जाएगा ताकि वह उसे देख सके। Google इसे अपने उत्पाद बेहतर बनाने में इस्तेमाल कर सकता है, और Google का कोई व्यक्ति इसे देख सकता है। यह ऐप फोटो सेव नहीं करता। लोगों वाली फोटो न भेजें।"
+    },
+    ai_allow: { en: "Yes, send it", mr: "हो, पाठवा", hi: "हाँ, भेजें" },
+    ai_deny: { en: "No, I will answer the questions", mr: "नाही, मी प्रश्नांची उत्तरे देतो", hi: "नहीं, मैं सवालों के जवाब दूँगा" },
+    ai_wait: {
+      en: "The AI is looking at your photo... this can take up to 30 seconds.",
+      mr: "AI तुमचा फोटो पाहत आहे... यास 30 सेकंद लागू शकतात.",
+      hi: "AI आपकी फोटो देख रहा है... इसमें 30 सेकंड तक लग सकते हैं।"
+    },
+    ai_title: { en: "What the AI sees", mr: "AI ला काय दिसते", hi: "AI को क्या दिखता है" },
+    ai_conf_low: { en: "The AI is not sure.", mr: "AI ला खात्री नाही.", hi: "AI को पक्का नहीं पता।" },
+    ai_conf_medium: { en: "The AI thinks this is likely.", mr: "AI ला वाटते की हे शक्य आहे.", hi: "AI को लगता है कि यह हो सकता है।" },
+    ai_conf_high: { en: "The AI is fairly sure.", mr: "AI ला बऱ्यापैकी खात्री आहे.", hi: "AI को काफ़ी भरोसा है।" },
+    ai_warn: {
+      en: "The AI can be wrong. Please confirm at the Krishi Kendra before you do anything big.",
+      mr: "AI चुकू शकतो. कोणतीही मोठी कृती करण्यापूर्वी कृषी केंद्रात खात्री करा.",
+      hi: "AI गलत हो सकता है। कोई बड़ा कदम उठाने से पहले कृषि केंद्र में पक्का कर लें।"
+    },
+    ai_trimmed: {
+      en: "Some advice from the AI was removed because it named a chemical or an amount. Ask at the Krishi Kendra about that.",
+      mr: "AI च्या काही सल्ल्यात रसायनाचे नाव किंवा प्रमाण होते, म्हणून तो काढला. त्याबद्दल कृषी केंद्रात विचारा.",
+      hi: "AI की कुछ सलाह में रसायन का नाम या कितना डालना है, यह लिखा था, इसलिए उसे हटा दिया। इसके बारे में कृषि केंद्र में पूछें।"
+    },
+    ai_notplant: {
+      en: "This does not look like a plant photo. Please take a closer photo of the leaf, insect or weed.",
+      mr: "हा वनस्पतीचा फोटो दिसत नाही. पान, किडा किंवा तणाचा जवळून फोटो काढा.",
+      hi: "यह पौधे की फोटो नहीं लगती। पत्ते, कीड़े या खरपतवार की पास से फोटो लें।"
+    },
+    ai_unclear: {
+      en: "The photo is not clear enough. Please take another one, closer, in daylight.",
+      mr: "फोटो पुरेसा स्पष्ट नाही. दिवसाच्या उजेडात, जवळून दुसरा फोटो काढा.",
+      hi: "फोटो साफ़ नहीं है। दिन की रोशनी में, पास से दूसरी फोटो लें।"
+    },
+    ai_err_net: {
+      en: "The AI could not be reached. Check your internet, or answer the questions yourself.",
+      mr: "AI शी संपर्क होऊ शकला नाही. इंटरनेट तपासा किंवा स्वतः प्रश्नांची उत्तरे द्या.",
+      hi: "AI से संपर्क नहीं हो सका। इंटरनेट जाँचें, या खुद सवालों के जवाब दें।"
+    },
+    ai_err_limit: {
+      en: "The free AI limit for today is used up. Please answer the questions yourself, or try tomorrow.",
+      mr: "आजची मोफत AI मर्यादा संपली आहे. कृपया स्वतः प्रश्नांची उत्तरे द्या किंवा उद्या प्रयत्न करा.",
+      hi: "आज की मुफ़्त AI सीमा खत्म हो गई है। कृपया खुद सवालों के जवाब दें, या कल कोशिश करें।"
+    },
+    ai_err_busy: {
+      en: "The AI could not look at the photo now. Please answer the questions yourself.",
+      mr: "AI ला आत्ता फोटो पाहता आला नाही. कृपया स्वतः प्रश्नांची उत्तरे द्या.",
+      hi: "AI अभी फोटो नहीं देख सका। कृपया खुद सवालों के जवाब दें।"
+    },
+    ai_err_big: {
+      en: "The photo is too big to send. Please take another photo.",
+      mr: "फोटो पाठवण्यासाठी खूप मोठा आहे. कृपया दुसरा फोटो काढा.",
+      hi: "फोटो भेजने के लिए बहुत बड़ी है। कृपया दूसरी फोटो लें।"
+    },
+    hist_ph_ai: {
+      en: "{date}: {crop}, AI: {problem}. {urg}",
+      mr: "{date}: {crop}, AI: {problem}. {urg}",
+      hi: "{date}: {crop}, AI: {problem}। {urg}"
+    },
+
     /* ---- admin (the farmers registered on this phone) ---- */
     adm_link: { en: "Admin (this phone)", mr: "अॅडमिन (हा फोन)", hi: "एडमिन (यह फ़ोन)" },
     adm_title: { en: "Admin", mr: "अॅडमिन", hi: "एडमिन" },

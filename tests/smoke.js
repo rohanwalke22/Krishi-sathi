@@ -49,7 +49,28 @@ function open(savedStorage) {
       w.SpeechSynthesisUtterance = function (t) { this.text = t; };
       // fake weather: 4 days starting today, controlled by the test
       w.__wx = { mode: "ok", rain: [0, 0, 0, 0], tmax: [31, 31, 31, 31], calls: [] };
-      w.fetch = function (url) {
+      // fake AI Worker: the test decides the answer (mode: ok / limit / busy / net / notplant / unclear / unsafe / hang)
+      w.__ai = { mode: "ok", calls: [], release: null };
+      function aiReply(init) {
+        var m = w.__ai.mode;
+        w.__ai.calls.push(JSON.parse(init.body));
+        function res(status, body) { return { ok: status < 400, status: status, json: function () { return Promise.resolve(body); } }; }
+        var good = { not_plant: false, unclear: false, problem: "Fungal leaf spot", confidence: "medium", urgency: "soon", do: ["Pick off the worst leaves.", "Water at the base in the morning."], dont: ["Do not water the leaves."] };
+        if (m === "net") return Promise.reject(new Error("offline"));
+        if (m === "limit") return Promise.resolve(res(429, { ok: false, error: "limit" }));
+        if (m === "busy") return Promise.resolve(res(502, { ok: false, error: "upstream" }));
+        if (m === "notplant") return Promise.resolve(res(200, { ok: true, result: { not_plant: true } }));
+        if (m === "unclear") return Promise.resolve(res(200, { ok: true, result: { unclear: true } }));
+        if (m === "garbage") return Promise.resolve(res(200, { ok: true, result: { hello: 1 } }));
+        if (m === "unsafe") {
+          good.do = ["Spray mancozeb 2 g per litre of water.", "Pick off the worst leaves.", "Use neem oil every week."];
+          good.dont = ["Do not use urea now."];
+        }
+        if (m === "hang") return new Promise(function (resolve) { w.__ai.release = function () { resolve(res(200, { ok: true, result: good })); }; });
+        return Promise.resolve(res(200, { ok: true, result: good }));
+      }
+      w.fetch = function (url, init) {
+        if (String(url).indexOf("worker.test") !== -1) return aiReply(init);
         w.__wx.calls.push(url);
         if (w.__wx.mode === "fail") return Promise.reject(new Error("offline"));
         var times = [];
@@ -693,6 +714,142 @@ async function run() {
   check(a.text().indexOf("Photo checks in " + yr) !== -1, "photo checks listed in the year records");
   check(a.text().indexOf("Cotton, White powder on it. Act in the next 1 to 2 days.") !== -1 && a.text().indexOf("Cotton, A creeper that climbs. Not urgent. Look again in 3 days.") !== -1, "each photo check shows what and how urgent");
   a.act("back");
+
+  console.log("8f. AI photo check (English, fake AI Worker)");
+  async function choosePhoto() {
+    var inp = a.q("#f-photo");
+    Object.defineProperty(inp, "files", { configurable: true, value: [new dom.window.File(["\xff\xd8\xff\xe0abc"], "leaf.jpg", { type: "image/jpeg" })] });
+    inp.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+    await sleep(60);
+  }
+  dom.window.KS.config.aiUrl = "http://worker.test/ai";
+  a.act("goPhoto");
+  await choosePhoto();
+  check(!a.q('[data-action="phAi"]'), "an address that is not https switches the AI off");
+  dom.window.KS.config.aiUrl = "";
+  a.act("back");
+  dom.window.KS.config.aiUrl = "https://worker.test/ai";
+  a.act("goPhoto");
+  check(a.text().indexOf("This app does not save the photo. It is sent to the AI only if you choose to ask it.") !== -1, "AI on: the privacy line says when the photo is sent");
+  check(a.text().indexOf("The AI can look at the photo, but it can be wrong. Always confirm at the Krishi Kendra.") !== -1, "AI on: says the AI can be wrong");
+  check(!a.q('[data-action="phAi"]') && a.text().indexOf("Continue without a photo") !== -1, "no AI button before a photo is chosen");
+  await choosePhoto();
+  check(!!a.q('[data-action="phAi"]') && a.q('[data-action="phAi"]').textContent.indexOf("Ask the AI to look at the photo") !== -1, "AI button appears once a photo is chosen");
+  check(a.text().indexOf("Answer the questions myself") !== -1, "the guided questions stay available");
+  // consent first
+  a.act("phAi");
+  check(a.text().indexOf("Send this photo to the AI?") !== -1 && a.text().indexOf("Google may use it to improve its products") !== -1 && a.text().indexOf("Do not send photos with people in them.") !== -1, "asks before the photo is sent, and says what Google may do");
+  check(dom.window.__ai.calls.length === 0 && a.q("img.preview") !== null, "nothing is sent before the farmer agrees");
+  a.act("phAiDeny");
+  check(a.text().indexOf("What does the photo show?") !== -1 && dom.window.__ai.calls.length === 0, "'No' goes to the guided questions and sends nothing");
+  check(dom.window.localStorage.getItem("krishiSathi.aiConsent") === null, "'No' does not save consent");
+  a.act("back");
+  check(a.q("img.preview") !== null && !!a.q('[data-action="phAi"]'), "back from the questions: the photo is still there");
+  a.act("phAi");
+  check(a.text().indexOf("Send this photo to the AI?") !== -1, "asked again after 'No'");
+  a.act("back");
+  check(a.text().indexOf("Take a photo of the problem") !== -1, "back from the consent screen returns to the photo");
+  // allow
+  a.act("phAi");
+  dom.window.__ai.mode = "ok";
+  a.act("phAiAllow");
+  check(a.text().indexOf("The AI is looking at your photo") !== -1, "shows that it is waiting");
+  await sleep(80);
+  check(dom.window.localStorage.getItem("krishiSathi.aiConsent") === "1", "consent is remembered on this phone");
+  var sentAi = dom.window.__ai.calls[0];
+  check(dom.window.__ai.calls.length === 1 && typeof sentAi.image === "string" && sentAi.image.length > 4 && /^[A-Za-z0-9+/=]+$/.test(sentAi.image), "one call with the photo as base64");
+  check(sentAi.mime === "image/jpeg" && sentAi.lang === "en" && sentAi.crop === "Cotton", "sends the picture type, the language and the plant");
+  check(a.text().indexOf("What the AI sees") !== -1 && a.text().indexOf("Fungal leaf spot") !== -1, "shows what the AI sees");
+  check(a.text().indexOf("The AI thinks this is likely.") !== -1, "says how sure the AI is");
+  check(!!a.q(".card.urg.urg-soon") && a.text().indexOf("Act within 2 to 3 days.") !== -1, "urgency from the AI");
+  var aDo = a.q(".card.advice.do").textContent;
+  var aDont = a.q(".card.advice.dont").textContent;
+  check(aDo.indexOf("Pick off the worst leaves.") !== -1 && aDo.indexOf("Water at the base in the morning.") !== -1, "the AI's 'do' lines are shown");
+  check(aDo.indexOf("Take 2 or 3 clear photos") !== -1, "the app always adds: take it to the Krishi Kendra");
+  check(aDont.indexOf("Do not water the leaves.") !== -1 && aDont.indexOf("Do not spray any chemical until you know the problem") !== -1, "'don't' lines: the AI's and the app's own no-spraying line");
+  check(a.text().indexOf("The AI can be wrong. Please confirm at the Krishi Kendra before you do anything big.") !== -1, "warning that the AI can be wrong");
+  check(a.qa(".card.advice .speak").length === a.qa(".card.advice .line").length && everySpeakerHasText(a), "every AI line can be read aloud");
+  var recAi = a.store().users["9876543210"].photochecks.filter(function (p) { return p.ai; });
+  check(recAi.length === 1 && recAi[0].detail === "Fungal leaf spot" && recAi[0].urgency === "soon" && recAi[0].cropId === "cotton", "the AI check is saved (problem name and urgency only)");
+  check(JSON.stringify(a.store()).indexOf("data:image") === -1 && JSON.stringify(a.store()).indexOf(sentAi.image) === -1, "the photo is not saved");
+  // the AI answered with a chemical, a dose and a spray: the app removes them
+  a.act("phAgain");
+  dom.window.__ai.mode = "unsafe";
+  await choosePhoto();
+  a.act("phAi");
+  check(a.text().indexOf("Send this photo to the AI?") === -1 && a.text().indexOf("looking at your photo") !== -1, "no second consent question");
+  await sleep(80);
+  check(a.text().indexOf("Fungal leaf spot") !== -1 && a.q(".card.advice.do").textContent.indexOf("Pick off the worst leaves.") !== -1, "the safe line is kept");
+  check(!/mancozeb|neem|urea|2 g|per litre/i.test(a.text()), "chemical names, doses and spraying are removed from the screen");
+  check(a.text().indexOf("Some advice from the AI was removed because it named a chemical or an amount.") !== -1, "tells the farmer that something was removed");
+  // when it cannot work
+  function freshPhoto() {
+    if (a.q('[data-action="phAgain"]')) a.act("phAgain");
+    else if (!a.q("#f-photo")) a.act("back");
+  }
+  async function aiError(mode, text, why) {
+    freshPhoto();
+    await choosePhoto();
+    dom.window.__ai.mode = mode;
+    a.act("phAi");
+    await sleep(80);
+    check(a.text().indexOf(text) !== -1, why);
+    check(a.text().indexOf("Take a photo of the problem") !== -1 && a.q("img.preview") !== null && !!a.q('[data-action="phAi"]'), why + ": back on the photo screen, photo kept");
+  }
+  var before = a.store().users["9876543210"].photochecks.length;
+  await aiError("limit", "The free AI limit for today is used up.", "limit reached");
+  await aiError("busy", "The AI could not look at the photo now.", "AI error");
+  await aiError("net", "The AI could not be reached. Check your internet", "no internet");
+  await aiError("notplant", "This does not look like a plant photo.", "not a plant");
+  await aiError("unclear", "The photo is not clear enough.", "unclear photo");
+  await aiError("garbage", "The AI could not look at the photo now.", "an answer that cannot be used");
+  check(a.store().users["9876543210"].photochecks.length === before, "no record is saved when the AI fails");
+  a.act("phContinue");
+  check(a.text().indexOf("What does the photo show?") !== -1, "after an AI error the farmer can still use the questions");
+  // leaving while the AI is still thinking: a late answer is ignored
+  freshPhoto();
+  await choosePhoto();
+  dom.window.__ai.mode = "hang";
+  a.act("phAi");
+  check(a.text().indexOf("The AI is looking at your photo") !== -1, "waiting");
+  await sleep(80);
+  check(typeof dom.window.__ai.release === "function", "the request is really in flight");
+  a.act("back");
+  check(a.text().indexOf("Take a photo of the problem") !== -1, "back works while waiting");
+  dom.window.__ai.release();
+  await sleep(40);
+  check(a.text().indexOf("What the AI sees") === -1 && a.text().indexOf("Take a photo of the problem") !== -1, "a late answer from the AI is ignored");
+  check(a.store().users["9876543210"].photochecks.length === before, "and nothing is saved for it");
+  // Hindi
+  a.act("back");
+  a.act("changeLang");
+  a.act("setLang", '[data-val="hi"]');
+  dom.window.__ai.mode = "ok";
+  a.act("goPhoto");
+  await choosePhoto();
+  check(a.text().indexOf("AI से फोटो देखने को कहें") !== -1, "AI button in Hindi");
+  a.act("phAi");
+  await sleep(80);
+  check(dom.window.__ai.calls[dom.window.__ai.calls.length - 1].lang === "hi", "asks the AI to answer in Hindi");
+  check(a.text().indexOf("AI को क्या दिखता है") !== -1 && a.text().indexOf("AI गलत हो सकता है") !== -1, "AI result screen in Hindi");
+  dom.window.__spoken.length = 0;
+  a.click(".card.advice .speak");
+  check(dom.window.__spoken[0] && dom.window.__spoken[0].lang === "hi-IN", "the AI's lines are read aloud in Hindi");
+  a.act("phDone");
+  a.act("changeLang");
+  a.act("setLang", '[data-val="en"]');
+  // records by year
+  a.act("goHistory");
+  a.click('[data-action="pickYear"][data-val="' + String(new Date().getFullYear()) + '"]');
+  check(a.text().indexOf("Cotton, AI: Fungal leaf spot. Act within 2 to 3 days.") !== -1, "the year records show the AI checks");
+  a.act("back");
+  // AI switched off again
+  dom.window.KS.config.aiUrl = "";
+  a.act("goPhoto");
+  await choosePhoto();
+  check(!a.q('[data-action="phAi"]') && a.text().indexOf("The photo stays on your phone. It is not saved or sent anywhere.") !== -1, "aiUrl empty: no AI button and the 'stays on your phone' promise is back");
+  a.act("back");
+  dom.window.localStorage.removeItem("krishiSathi.aiConsent");
 
   console.log("9. Edit farm, rain only");
   a.act("editFarm");

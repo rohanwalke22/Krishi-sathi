@@ -257,6 +257,7 @@
         spread: entry.spread,
         urgency: entry.urgency
       };
+      if (entry.ai) rec.ai = true; // detail then holds the AI's short problem name
       u.photochecks.push(rec);
       save(d);
       return rec;

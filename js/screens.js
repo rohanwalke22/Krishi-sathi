@@ -372,12 +372,14 @@
           dq.opts.forEach(function (o) {
             if (o[0] === c.detail) dk = o[1];
           });
-        var text = T("hist_ph_line", {
-          date: formatDate(c.date),
-          crop: pc ? T(pc.nameKey) : T("ph_any_plant"),
-          what: dk ? T(dk) : "",
-          urg: T("ph_urg_" + c.urgency)
-        });
+        var text = c.ai
+          ? T("hist_ph_ai", { date: formatDate(c.date), crop: pc ? T(pc.nameKey) : T("ph_any_plant"), problem: c.detail, urg: T("ph_urg_" + c.urgency) })
+          : T("hist_ph_line", {
+              date: formatDate(c.date),
+              crop: pc ? T(pc.nameKey) : T("ph_any_plant"),
+              what: dk ? T(dk) : "",
+              urg: T("ph_urg_" + c.urgency)
+            });
         html += line(text, "small");
       });
       html += "</div>";
@@ -486,6 +488,12 @@
     { id: "pests", q: "q_pests", opts: [["no", "p_no"], ["yes", "p_yes"]] },
     { id: "watered", q: "q_watered", opts: [["today", "wt_today"], ["few", "wt_few"], ["week", "wt_week"], ["more", "wt_more"]] }
   ];
+
+  // a line of free text (from the AI) with the same look and a speaker button
+  function textLine(kind, text) {
+    var icon = kind === "do" ? "✅" : "⛔";
+    return '<div class="line reason ' + (kind === "do" ? "good" : "bad") + '"><span class="ico" aria-hidden="true">' + icon + "</span><p>" + esc(text) + "</p>" + ui.speakBtn(text) + "</div>";
+  }
 
   function adviceLine(item) {
     var text = T(item.key, item.params || {});
@@ -650,9 +658,50 @@
         ui.speakBtn(takeText) +
         "</div>";
       html += '<input id="f-photo" class="visually-hidden" type="file" accept="image/*">';
-      html += line(T("ph_private"), "hint");
-      html += line(T("ph_honest"), "small");
-      html += ui.btn(T(ph.photoUrl ? "ph_next" : "ph_skip_photo"), "phContinue", ph.photoUrl ? "primary" : "");
+      var aiOn = KS.ai && KS.ai.enabled();
+      html += line(T(aiOn ? "ph_private_ai" : "ph_private"), "hint");
+      html += line(T(aiOn ? "ph_honest_ai" : "ph_honest"), "small");
+      if (ph.aiError) html += '<div class="line"><p class="voice-status" role="alert">' + esc(T(ph.aiError)) + "</p>" + ui.speakBtn(T(ph.aiError)) + "</div>";
+      if (aiOn && ph.photoUrl) {
+        html += '<div class="optrow"><button type="button" class="opt primary" data-action="phAi">🤖 ' + esc(T("ai_ask")) + "</button>" + ui.speakBtn(T("ai_ask")) + "</div>";
+        html += ui.btn(T("ph_guided"), "phContinue", "");
+      } else {
+        html += ui.btn(T(ph.photoUrl ? "ph_next" : "ph_skip_photo"), "phContinue", ph.photoUrl ? "primary" : "");
+      }
+    } else if (ph.phase === "aiConsent") {
+      html += line(T("ai_consent_title"), "h2");
+      if (ph.photoUrl) html += '<img class="preview" src="' + esc(ph.photoUrl) + '" alt="' + esc(T("ph_alt")) + '">';
+      html += line(T("ai_consent_body"), "");
+      html += ui.btn(T("ai_allow"), "phAiAllow", "primary");
+      html += ui.btn(T("ai_deny"), "phAiDeny", "");
+    } else if (ph.phase === "aiWait") {
+      html += line(T("ai_title"), "h2");
+      html += '<p class="voice-status" role="status">⏳ ' + esc(T("ai_wait")) + "</p>";
+    } else if (ph.phase === "aiResult") {
+      var ai = ph.ai;
+      html += line(T("ph_res_title", { crop: crop ? T(crop.nameKey) : T("ph_any_plant") }), "h2");
+      html += '<div class="card"><div class="cardtitle">' + esc(T("ai_title")) + "</div>";
+      html += line(ai.problem, "h3");
+      html += line(T("ai_conf_" + ai.confidence), "small");
+      html += "</div>";
+      html += '<div class="card urg urg-' + ai.urgency + '">' + line(T("ph_urg_" + ai.urgency), "") + "</div>";
+      html += '<div class="card advice do"><div class="cardtitle">' + esc(T("res_do")) + "</div>";
+      ai.dos.forEach(function (t) {
+        html += textLine("do", t);
+      });
+      html += adviceLine({ kind: "do", key: "pd_kvk" });
+      html += "</div>";
+      html += '<div class="card advice dont"><div class="cardtitle">' + esc(T("res_dont")) + "</div>";
+      ai.donts.forEach(function (t) {
+        html += textLine("dont", t);
+      });
+      html += adviceLine({ kind: "dont", key: "a_dont_spray_blind" });
+      html += "</div>";
+      if (ai.dropped > 0) html += line(T("ai_trimmed"), "hint");
+      html += line(T("ai_warn"), "small");
+      html += ui.btn(T("ph_guided"), "phContinue", "");
+      html += ui.btn(T("ph_again"), "phAgain", "");
+      html += ui.btn(T("res_done"), "phDone", "primary");
     } else if (ph.phase === "q") {
       var Q = KS.photo.stepFor(ph.step, ph.answers);
       html += '<div class="stepbar"><div class="stepfill" style="width:' + Math.round(((ph.step + 1) / KS.photo.STEP_COUNT) * 100) + '%"></div></div>';

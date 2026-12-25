@@ -2,7 +2,7 @@
 
 A farm advisor for farmers, in **Marathi, Hindi and English**. It guides the farmer step by step, from choosing a crop or fruit tree to harvest. Every line on screen has a speaker button, so farmers who cannot read well can listen.
 
-> **Status: Day 5 of 5.** Everything that can be built and tested without farmers is done: farm setup, suggestions, weekly check-in, voice answers, photo check and an admin list. What is left is testing with real farmers (see [TESTING.md](TESTING.md)) and fixing what they find.
+> **Status: Day 5 of 5, plus the optional AI photo check.** Everything that can be built and tested without farmers is done: farm setup, suggestions, weekly check-in, voice answers, photo check and an admin list. What is left is testing with real farmers (see [TESTING.md](TESTING.md)) and fixing what they find.
 
 ## Screenshots
 
@@ -18,6 +18,14 @@ More: welcome screen, suggestions, a photo-check question, the admin list.
 
 ## What works today
 
+### Optional: AI photo check (Gemini + Cloudflare Worker)
+- Off by default. It turns on when `aiUrl` in `js/config.js` is set to your Worker address. Setup steps: [AI-SETUP.md](AI-SETUP.md).
+- The farmer taps **Ask the AI**, agrees once (the screen says Google may use the photo and a person may see it), and gets the problem name, how sure the AI is, urgency, and do / don't lines, all readable aloud.
+- The phone shrinks the photo to 1024 px (this also removes the location) and sends it to the Worker. The Worker holds the Gemini key; the key is never in the app or the repo. The app does not save the photo, only the problem name and urgency.
+- **Safety filter on the phone:** any AI line with a chemical name, a dose or spraying advice is removed and the farmer is told. The app always adds "take photos and a sample to the Krishi Kendra" and "do not spray blindly". If nothing safe is left, it falls back to the guided questions.
+- Any failure (no internet, daily limit, not a plant, unclear photo) returns to the photo screen and the guided questions still work.
+- **Not tested against the real Gemini** (only a pretend one). Your first live test is the proof.
+
 ### Day 5 - Admin list (this phone only) and a test guide
 - On the welcome screen, **Admin (this phone)** asks the person to choose a 4-digit admin PIN the first time. After that the PIN opens a list of every farmer who registered **on this phone**: name, mobile, village, plants, and how many check-ins, photo checks and rain entries.
 - **Download list (CSV)** saves the list as a file that Excel or Google Sheets can open (Marathi and Hindi names are kept). Cells that start with `=`, `+`, `-` or `@` get a leading apostrophe, so a farmer's name cannot run as a spreadsheet formula.
@@ -30,7 +38,7 @@ More: welcome screen, suggestions, a photo-check question, the admin list.
 - The app never guesses: "not wet", "yes and no" or silence all lead to *say it again*. Marathi, Hindi and English words are understood on any screen.
 - If the phone cannot listen (or the microphone is blocked) the button is hidden or a friendly message appears, and the answers can still be tapped.
 - **Photo check:** the farmer takes or chooses a photo of the problem (leaf, insects or eaten parts, a weed, fruit/flower/pod), then answers 3 tap-or-voice questions (what is wrong, how many plants). The app gives how urgent it is, a **do** list and a **do not** list, each line readable aloud.
-- **The app does not read the photo.** It says so on screen. The photo stays on the phone: it is shown for the farmer and never saved or sent anywhere. Only the farmer's answers are saved, and shown in the records by year.
+- **Without the AI option, the app does not read the photo.** It says so on screen. The photo stays on the phone: it is shown for the farmer and never saved or sent anywhere. Only the farmer's answers are saved, and shown in the records by year.
 - **Safety rule:** only general causes ("can come from a fungus or bacteria"). No chemical names, no doses. A sure diagnosis always goes to the Krishi Kendra with photos and a sample.
 
 ### Day 3 - "What do I do this week?"
@@ -102,13 +110,14 @@ npm install
 npm test
 ```
 
-This runs six things:
+This runs seven things:
 1. **Static checks:** JavaScript syntax, HTML structure, script order, offline cache list, and that every text exists in all 3 languages.
 2. **Engine tests (`tests/engine.js`):** hand-checked cases for the water budget and recommender, plus a sweep of ~100,000 different farms and planting months to make sure the engine never gives a nonsense answer.
 3. **Advice tests (`tests/advice.js`):** growth stages, every watering rule, rain-only farms, weather warnings, pump hours, the weather module (parse, cache, offline), and a sweep of about 780,000 answer combinations that checks the safety rule (no pesticide names or doses, never "water" and "do not water" together).
 4. **Voice and photo tests (`tests/photo.js`):** about 200 spoken phrases in Marathi, Hindi and English (including phrases that must be refused), every photo-check combination (a safety rule must hold in all of them), and a scan of every text for chemical names and doses.
 5. **Admin tests (`tests/admin.js`):** admin PIN, the farmer list, and the CSV (a name that starts with `=` cannot become a formula; quotes and commas stay in one cell; no PIN or hash leaves the app).
-6. **App walkthrough (`tests/smoke.js`):** opens the real app in a fake browser (with fake weather, fake GPS and a fake microphone) and acts like a farmer: register → farm setup → suggestions → choose plants → planting date → place → check-in → advice → rain log → yearly records, in all 3 languages.
+6. **AI tests (`tests/ai.js`):** the safety filter (chemical names, doses, spray advice, in 3 languages) and the Worker with a pretend Gemini: allowed origin, bad requests, the key never leaking, error mapping.
+7. **App walkthrough (`tests/smoke.js`):** opens the real app in a fake browser (with fake weather, fake GPS and a fake microphone) and acts like a farmer: register → farm setup → suggestions → choose plants → planting date → place → check-in → advice → rain log → yearly records, in all 3 languages.
 
 ## Project structure
 
@@ -132,7 +141,11 @@ js/ui.js            small HTML helpers
 js/screens.js       every screen
 js/app.js           taps, forms, navigation
 sw.js, manifest.json   offline mode + installable app
-tests/              automated checks (check.js, engine.js, advice.js, photo.js, admin.js, smoke.js)
+tests/              automated checks (check.js, engine.js, advice.js, photo.js, admin.js, ai.js, smoke.js)
+worker/worker.mjs   Cloudflare Worker that calls Gemini (holds the key)
+js/config.js        the Worker address (empty = AI off)
+js/ai.js            sends the photo to the Worker and filters the answer
+AI-SETUP.md         step-by-step AI setup
 docs/screenshots/   pictures used in this README
 TESTING.md          how to test the app with a farmer
 ```
@@ -168,7 +181,7 @@ Every number in `js/crops.js` is tagged `CONFIRMED` or `APPROX`.
 
 ## Known limits (honest list)
 
-- **No AI reads the photo.** There is no trained model for cotton, onion, pomegranate or guava diseases that I could verify, and the app has no server. A wrong guess on a real crop is worse than none, so the farmer describes what they see. If you later get a model that covers your plants and has been tested on real field photos, it can be added to `js/photo.js`.
+- **The AI photo check is optional and unverified against the real Gemini.** It can be wrong, depends on a free daily limit, and sends the photo to Google when the farmer agrees. Without it, no AI reads the photo: there is no trained model for cotton, onion, pomegranate or guava diseases that I could verify, and the app has no server. A wrong guess on a real crop is worse than none, so the farmer describes what they see. If you later get a model that covers your plants and has been tested on real field photos, it can be added to `js/photo.js`.
 - **Voice input uses the phone's browser.** It works in Chrome on Android. In Chrome the audio is processed by Google's servers, so it needs internet and the farmer's voice leaves the phone for that moment. Say this to farmers (and add it to the consent text before real use). Other browsers just show no microphone button.
 - Voice recognition accuracy for Marathi has not been tested on real farmers' voices. The word lists in `js/voice.js` were written by Claude: please add the words farmers really say.
 - Pump flow is assumed, not measured. The app says so on screen. Later it will ask for pump HP or measured flow.

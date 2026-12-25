@@ -16,7 +16,7 @@ function ok(msg) {
 
 /* 1. JS syntax */
 console.log("JS syntax");
-["js/i18n.js", "js/i18n2.js", "js/i18n3.js", "js/i18n4.js", "js/crops.js", "js/engine.js", "js/places.js", "js/weather.js", "js/advice.js", "js/voice.js", "js/photo.js", "js/storage.js", "js/speech.js", "js/ui.js", "js/screens.js", "js/app.js", "sw.js"].forEach(function (f) {
+["js/i18n.js", "js/i18n2.js", "js/i18n3.js", "js/i18n4.js", "js/config.js", "js/crops.js", "js/engine.js", "js/places.js", "js/weather.js", "js/advice.js", "js/voice.js", "js/photo.js", "js/ai.js", "js/storage.js", "js/speech.js", "js/ui.js", "js/screens.js", "js/app.js", "sw.js"].forEach(function (f) {
   try {
     new vm.Script(fs.readFileSync(path.join(root, f), "utf8"), { filename: f });
     ok(f);
@@ -61,11 +61,11 @@ while ((mt = re.exec(html))) {
 }
 if (balanced && stack.length) fail("unclosed tags: " + stack.join(", "));
 else if (balanced) ok("index.html tags balanced");
-["css/style.css", "js/i18n.js", "js/i18n2.js", "js/i18n3.js", "js/i18n4.js", "js/crops.js", "js/engine.js", "js/places.js", "js/weather.js", "js/advice.js", "js/voice.js", "js/photo.js", "js/storage.js", "js/speech.js", "js/ui.js", "js/screens.js", "js/app.js", "manifest.json"].forEach(function (f) {
+["css/style.css", "js/i18n.js", "js/i18n2.js", "js/i18n3.js", "js/i18n4.js", "js/config.js", "js/crops.js", "js/engine.js", "js/places.js", "js/weather.js", "js/advice.js", "js/voice.js", "js/photo.js", "js/ai.js", "js/storage.js", "js/speech.js", "js/ui.js", "js/screens.js", "js/app.js", "manifest.json"].forEach(function (f) {
   if (html.indexOf(f) === -1) fail("index.html does not reference " + f);
 });
 // script order matters: texts, data and engine must load before the screens
-var order = ["js/i18n.js", "js/i18n2.js", "js/i18n3.js", "js/i18n4.js", "js/crops.js", "js/engine.js", "js/places.js", "js/weather.js", "js/advice.js", "js/voice.js", "js/photo.js", "js/storage.js", "js/ui.js", "js/screens.js", "js/app.js"].map(function (f) { return html.indexOf(f); });
+var order = ["js/i18n.js", "js/i18n2.js", "js/i18n3.js", "js/i18n4.js", "js/config.js", "js/crops.js", "js/engine.js", "js/places.js", "js/weather.js", "js/advice.js", "js/voice.js", "js/photo.js", "js/ai.js", "js/storage.js", "js/ui.js", "js/screens.js", "js/app.js"].map(function (f) { return html.indexOf(f); });
 if (order.some(function (v, i) { return i > 0 && v < order[i - 1]; })) fail("scripts are loaded in the wrong order in index.html");
 else ok("script order in index.html");
 // the service worker must cache every script the page loads
@@ -125,7 +125,7 @@ while ((mt = r3.exec(code))) used[mt[1]] = 1;
 // keys written inside the engine and the crop data
 ["js/engine.js", "js/crops.js", "js/advice.js", "js/photo.js"].forEach(function (f) {
   var txt = fs.readFileSync(path.join(root, f), "utf8");
-  var r4 = /"((?:r|crop|st|t|a|pd|ph)_[a-z_0-9]+)"/g;
+  var r4 = /"((?:r|crop|st|t|a|pd|ph|ai)_[a-z_0-9]+)"/g;
   var mm;
   while ((mm = r4.exec(txt))) used[mm[1]] = 1;
 });
@@ -133,6 +133,8 @@ while ((mt = r3.exec(code))) used[mt[1]] = 1;
 ["good", "maybe", "no"].forEach(function (s) { used["verdict_" + s] = 1; });
 ["now", "soon", "wait_rain", "skip_wet", "stop", "ok", "rain_only_dry"].forEach(function (s) { used["act_" + s] = 1; });
 ["watch", "soon", "urgent"].forEach(function (s) { used["ph_urg_" + s] = 1; });
+["low", "medium", "high"].forEach(function (s) { used["ai_conf_" + s] = 1; });
+["ai_err_net", "ai_err_limit", "ai_err_busy", "ai_err_big", "ai_notplant", "ai_unclear"].forEach(function (k) { used[k] = 1; });
 ["v_denied", "v_error"].forEach(function (s) { used[s] = 1; });
 // every question, answer and stage tip is listed in the screens / crop data
 var qs = fs.readFileSync(path.join(root, "js/screens.js"), "utf8");

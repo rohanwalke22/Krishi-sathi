@@ -4,7 +4,7 @@
   "description": "Farm advisor for farmers in Marathi, Hindi and English",
   "private": true,
   "scripts": {
-    "test": "node tests/check.js && node tests/engine.js && node tests/advice.js && node tests/photo.js && node tests/admin.js && node tests/smoke.js"
+    "test": "node tests/check.js && node tests/engine.js && node tests/advice.js && node tests/photo.js && node tests/admin.js && node tests/ai.js && node tests/smoke.js"
   },
   "devDependencies": {
     "jsdom": "^24.1.0"
