@@ -298,6 +298,16 @@
     st_fill: { en: "Filling pods or bolls", mr: "शेंगा किंवा बोंडे भरणे", hi: "फलियाँ या डोडे भरना" },
     st_bulb: { en: "Bulb forming", mr: "कांद्याची गाठ तयार होणे", hi: "प्याज़ की गाँठ बनना" },
     st_mature: { en: "Getting ready for harvest", mr: "काढणीसाठी तयार होणे", hi: "कटाई के लिए तैयार होना" },
+    sug_show_all: { en: "Show {n} more", mr: "आणखी {n} दाखवा", hi: "{n} और दिखाएँ" },
+    st_grand: { en: "Fast growth", mr: "वेगाने वाढ", hi: "तेज़ बढ़त" },
+    st_fruiting: { en: "Flowering and fruit setting", mr: "फुले आणि फळे लागणे", hi: "फूल आना और फल लगना" },
+    st_grain: { en: "Flowering and grain setting", mr: "फुले आणि दाणे धरणे", hi: "फूल आना और दाने बनना" },
+    st_grainfill: { en: "Filling grains", mr: "दाणे भरणे", hi: "दाने भरना" },
+    t_harvest_generic: {
+      en: "Harvest when the crop looks ripe and dry. Ask your Krishi Kendra for the right time for your variety.",
+      mr: "पीक पक्व आणि कोरडे दिसले की काढणी करा. तुमच्या वाणासाठी योग्य वेळ कृषी केंद्रात विचारा.",
+      hi: "फसल पकी और सूखी दिखे तब कटाई करें। अपनी किस्म का सही समय कृषि केंद्र से पूछें।"
+    },
     st_hot: { en: "Hot dry months", mr: "उष्ण कोरडे महिने", hi: "गर्म सूखे महीने" },
     st_monsoon: { en: "Rainy months", mr: "पावसाळ्याचे महिने", hi: "बारिश के महीने" },
     st_cool: { en: "Cool months", mr: "थंडीचे महिने", hi: "ठंड के महीने" },

@@ -617,7 +617,12 @@
       case "goSuggest":
         state.planMonth = null;
         state.sugKind = null;
+        state.sugAll = false;
         go("suggest");
+        break;
+      case "sugAll":
+        state.sugAll = true;
+        render(true);
         break;
       case "pickKind":
         state.sugKind = value === "fruit" ? "fruit" : "crop";

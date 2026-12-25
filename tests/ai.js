@@ -87,6 +87,9 @@ check(S(good({ do: ["Pick leaves.", "The soil is sublime."] })).dos.length === 2
     if (upstreamMode === "throw") throw new Error("network");
     if (upstreamMode === "429") return new Response("{\"error\":{\"message\":\"quota exceeded for key " + KEY + "\"}}", { status: 429 });
     if (upstreamMode === "500") return new Response("{\"error\":{\"message\":\"boom " + KEY + "\"}}", { status: 500 });
+    if (upstreamMode === "503once" && calls.length === 1) return new Response("{\"error\":{\"code\":503,\"message\":\"overloaded\"}}", { status: 503 });
+    if (upstreamMode === "503main" && String(u).indexOf("gemini-main") !== -1) return new Response("{\"error\":{\"code\":503}}", { status: 503 });
+    if (upstreamMode === "503all") return new Response("{\"error\":{\"code\":503}}", { status: 503 });
     if (upstreamMode === "400") return new Response("{\"error\":{\"message\":\"API key not valid " + KEY + "\"}}", { status: 400 });
     if (upstreamMode === "empty") return new Response(JSON.stringify({ candidates: [] }), { status: 200 });
     if (upstreamMode === "badjson") return new Response("not json at all", { status: 200 });
@@ -192,6 +195,28 @@ check(S(good({ do: ["Pick leaves.", "The soil is sublime."] })).dos.length === 2
   await upstreamCase("empty", 502, "bad_answer", "no answer");
   await upstreamCase("badjson", 502, "upstream", "reply that is not JSON");
   await upstreamCase("prose", 502, "bad_answer", "an answer in plain words");
+
+  console.log("4b. Worker: Google busy (503) -> retry, then the spare model");
+  calls.length = 0; upstreamMode = "503once";
+  res = await post(okBody);
+  var j503 = await res.json();
+  check(res.status === 200 && j503.ok === true && calls.length === 2 && calls[0].url === calls[1].url, "one 503, then the same model answers on the second try");
+  calls.length = 0; upstreamMode = "503main";
+  res = await post(okBody, { env: { GEMINI_API_KEY: KEY, ALLOWED_ORIGIN: ORIGIN, MODEL: "gemini-main", MODEL_FALLBACK: "gemini-spare" } });
+  j503 = await res.json();
+  check(res.status === 200 && j503.ok === true && calls.length === 3 && calls[2].url.indexOf("gemini-spare") !== -1, "main model stays busy: the spare model answers (2 tries + 1)");
+  calls.length = 0; upstreamMode = "503all";
+  res = await post(okBody);
+  j503 = await res.json();
+  check(res.status === 502 && j503.error === "upstream" && j503.status === 503 && calls.length === 4, "everything busy: stops after 4 tries with a clear error");
+  check(JSON.stringify(j503).indexOf(KEY) === -1, "the key is not in that error");
+  calls.length = 0; upstreamMode = "400";
+  res = await post(okBody);
+  check(res.status === 502 && calls.length === 1, "a bad key is not retried");
+  calls.length = 0; upstreamMode = "429";
+  res = await post(okBody);
+  check(res.status === 429 && calls.length === 1, "the free limit is not retried");
+  upstreamMode = "ok";
   check(W.parseModelJson("[1,2]") === null && W.parseModelJson("5") === null && W.parseModelJson(null) === null && W.parseModelJson('{"a":1}').a === 1, "only a JSON object is accepted");
   check(/Marathi/.test(W.systemPrompt("Marathi (Devanagari script)", "")), "systemPrompt works on its own");
 

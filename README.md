@@ -81,7 +81,7 @@ More: welcome screen, suggestions, a photo-check question, the admin list.
 | Day | Plan |
 |---|---|
 | 1 ✅ | App shell, languages, voice output, login, farm setup, rain log, yearly records |
-| 2 ✅ | Water budget engine + crop / fruit tree recommender (soybean, onion, cotton, pomegranate, guava) |
+| 2 ✅ | Water budget engine + crop / fruit tree recommender (21 plants: 13 crops and 8 fruit trees; soybean, onion, cotton, pomegranate and guava first, then tur, gram, wheat, maize, groundnut, jowar, sugarcane, tomato, chilli, brinjal, banana, mango, papaya, grapes, custard apple and lemon) |
 | 3 ✅ | Weekly check-in and "do / don't do" advice, weather-based alerts |
 | 4 ✅ | Photo check for disease / pest / weed (photo + guided questions), voice answers ("didn't understand, say again") |
 | 5 ✅/⏳ | Admin list, screenshots and test guide: done. Testing with real farmers and fixing what they find: you + me, next |
@@ -125,7 +125,7 @@ This runs seven things:
 index.html          page shell
 css/style.css       styles (large buttons, high contrast)
 js/i18n.js          all text in Marathi, Hindi, English
-js/crops.js         facts about the 5 plants (prices, water need, sowing months)
+js/crops.js         facts about the 21 plants (prices, water need, sowing months)
 js/engine.js        water budget + recommender (plain rules, explainable)
 js/i18n2.js         texts for the suggestion screens
 js/i18n3.js         texts for the check-in and advice screens
@@ -189,7 +189,8 @@ Every number in `js/crops.js` is tagged `CONFIRMED` or `APPROX`.
 - Weather comes from [Open-Meteo.com](https://open-meteo.com/). The free service's browser access (CORS) and attribution terms were **not verified**: the app credits Open-Meteo on screen and works without it, but test it once on the real site and read their terms before sharing widely. The live call could not be tested in the build sandbox (tests use a fake forecast).
 - Water-need and stage rules for each plant are general guidance (see the confidence list above), not a replacement for the local agriculture officer.
 - Marathi and Hindi texts were written by Claude. Please have a native speaker read `js/i18n.js`, `js/i18n2.js` and `js/i18n3.js`.
-- Only 5 plants for now, on purpose. Adding a plant means adding one entry in `js/crops.js`.
+- 21 plants. Prices of tur, maize, groundnut, jowar, soybean and cotton (Kharif MSP 2026-27, PIB 13 May 2026), wheat and gram (Rabi MSP 2027-28, PIB 30 Sep 2026) and sugarcane (FRP Rs 365 per quintal, 2026-27) come from government announcements. Tomato is one mandi on one day. The **prices of chilli, brinjal, banana, mango, papaya, grapes, custard apple and lemon are rough guesses**, not looked up. **Yields, costs, water need, soil and pH fit of the 16 plants added on 25 Dec 2026 are approximate (tagged APPROX in `js/crops.js`)** and have not been checked by an agriculture officer. Adding a plant means adding one entry in `js/crops.js` plus its name in `js/i18n2.js`.
+- The suggestion list shows the best 5 plants and a "Show more" button.
 
 ## Next steps (after the 26th)
 - **Online database** (for example Firebase or Supabase, both have free plans) so an admin can see all farmers on all phones, and so a farmer keeps their data if they change phones. This needs a proper login and a privacy notice.

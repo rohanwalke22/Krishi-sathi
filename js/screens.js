@@ -457,11 +457,17 @@
     }
     html += "</div>";
 
-    // one card per plant, best first
-    results.forEach(function (r) {
+    // one card per plant, best first. A long list is cut to the best 5, but the plants already chosen always show.
+    var SHOW_FIRST = 5;
+    var hidden = 0;
+    results.forEach(function (r, idx) {
       var isChosen = chosen.some(function (s) {
         return s.id === r.id;
       });
+      if (!ui.state.sugAll && idx >= SHOW_FIRST && !isChosen) {
+        hidden++;
+        return;
+      }
       html += '<div class="card crop ' + r.verdict + '">';
       html += line(T(r.nameKey), "h3");
       var verdictText = T("verdict_" + r.verdict);
@@ -482,6 +488,9 @@
       html += "</div>";
     });
 
+    if (hidden > 0) {
+      html += '<button type="button" class="btn" data-action="sugAll">' + esc(T("sug_show_all", { n: hidden })) + "</button>";
+    }
     var dateText = KS.i18n.monthName(ui.lang(), KS.crops.dataMonth) + " " + KS.crops.dataYear;
     html += line(T("sug_disclaimer", { date: dateText }), "hint");
     html += "</section>";

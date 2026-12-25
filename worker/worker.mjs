@@ -15,7 +15,10 @@ const DEFAULT_MODEL = "gemini-2.5-flash";
 const MAX_IMAGE_B64 = 3_500_000; // about 2.6 MB of picture. The app shrinks photos to far less than this.
 const ALLOWED_MIME = ["image/jpeg", "image/png", "image/webp"];
 const LANGS = { en: "English", mr: "Marathi (Devanagari script)", hi: "Hindi (Devanagari script)" };
-const UPSTREAM_TIMEOUT_MS = 25000;
+const UPSTREAM_TIMEOUT_MS = 20000;
+const TOTAL_BUDGET_MS = 40000; // stop trying after this long
+const RETRY_WAIT_MS = 1200;
+const DEFAULT_FALLBACK = "gemini-flash-lite-latest";
 
 export function systemPrompt(langName, crop) {
   return [
@@ -104,32 +107,67 @@ export default {
     if (image.length > MAX_IMAGE_B64) return reply(413, { ok: false, error: "toobig" }, origin);
     if (ALLOWED_MIME.indexOf(mime) === -1 || !LANGS[lang]) return reply(400, { ok: false, error: "bad_request" }, origin);
 
-    const model = String(env.MODEL || DEFAULT_MODEL).replace(/[^A-Za-z0-9._-]/g, "");
-    const url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
+    const clean = (m) => String(m || "").replace(/[^A-Za-z0-9._-]/g, "");
+    // models to try, in order: MODEL, then the ones in MODEL_FALLBACK (comma list), then a built-in spare
+    const models = [];
+    [env.MODEL || DEFAULT_MODEL].concat(String(env.MODEL_FALLBACK || DEFAULT_FALLBACK).split(",")).forEach((m) => {
+      const c = clean(m.trim ? m.trim() : m);
+      if (c && models.indexOf(c) === -1) models.push(c);
+    });
     const payload = {
       systemInstruction: { parts: [{ text: systemPrompt(LANGS[lang], crop) }] },
       contents: [{ role: "user", parts: [{ inlineData: { mimeType: mime, data: image } }, { text: "Look at this photo and answer in the JSON shape." }] }],
-      generationConfig: { responseMimeType: "application/json", temperature: 0.2, maxOutputTokens: 2048 }
+      generationConfig: { responseMimeType: "application/json", temperature: 0.2, maxOutputTokens: 8192 }
     };
 
-    let upstream;
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), UPSTREAM_TIMEOUT_MS);
-    try {
-      upstream = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-        body: JSON.stringify(payload),
-        signal: ctl.signal
-      });
-    } catch (e) {
-      return reply(504, { ok: false, error: "timeout" }, origin);
-    } finally {
-      clearTimeout(timer);
+    // Google's free models are sometimes "overloaded" (503) for a short time. Try again once, then the next model.
+    const started = Date.now();
+    let upstream = null;
+    let timedOut = false;
+    for (let mi = 0; mi < models.length && Date.now() - started < TOTAL_BUDGET_MS; mi++) {
+      for (let attempt = 0; attempt < 2 && Date.now() - started < TOTAL_BUDGET_MS; attempt++) {
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), UPSTREAM_TIMEOUT_MS);
+        timedOut = false;
+        try {
+          upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + models[mi] + ":generateContent", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+            body: JSON.stringify(payload),
+            signal: ctl.signal
+          });
+        } catch (e) {
+          upstream = null;
+          timedOut = true;
+        } finally {
+          clearTimeout(timer);
+        }
+        if (upstream && upstream.ok) break;
+        if (upstream) {
+          // the status number and Google's message help to find the problem. No key or photo in it.
+          let why = "";
+          try {
+            why = String(await upstream.clone().text()).replace(/AIza[0-9A-Za-z_-]+/g, "[key]").slice(0, 300);
+          } catch (e) {
+            why = "";
+          }
+          console.log("gemini " + models[mi] + " status " + upstream.status + " " + why);
+        } else {
+          console.log("gemini " + models[mi] + " no answer in time");
+        }
+        const st = upstream ? upstream.status : 0;
+        // a busy or slow model: wait a moment and try again. Anything else (bad key, 404, 429...) will not get better by waiting.
+        if (!(st === 503 || st === 500 || st === 502 || st === 504 || st === 0)) break;
+        await new Promise((r) => setTimeout(r, RETRY_WAIT_MS));
+      }
+      if (upstream && upstream.ok) break;
+      // a wrong key or a refused request fails on every model. A missing model (404) is worth trying with the next one.
+      if (upstream && [400, 401, 403, 429].indexOf(upstream.status) !== -1) break;
     }
 
+    if (!upstream) return reply(504, { ok: false, error: timedOut ? "timeout" : "upstream" }, origin);
     if (upstream.status === 429) return reply(429, { ok: false, error: "limit" }, origin);
-    if (!upstream.ok) return reply(502, { ok: false, error: "upstream" }, origin);
+    if (!upstream.ok) return reply(502, { ok: false, error: "upstream", status: upstream.status }, origin);
 
     let data;
     try {
@@ -138,9 +176,16 @@ export default {
       return reply(502, { ok: false, error: "upstream" }, origin);
     }
     const parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
-    const text = Array.isArray(parts) ? parts.map((p) => (p && typeof p.text === "string" ? p.text : "")).join("") : "";
+    // newer Gemini models may send "thought" parts first: only the real answer is used
+    const text = Array.isArray(parts) ? parts.map((p) => (p && p.thought !== true && typeof p.text === "string" ? p.text : "")).join("") : "";
     const result = parseModelJson(text);
-    if (!result) return reply(502, { ok: false, error: "bad_answer" }, origin);
+    if (!result) {
+      const cand = data && data.candidates && data.candidates[0];
+      const finish = cand && cand.finishReason ? String(cand.finishReason) : "none";
+      const block = data && data.promptFeedback && data.promptFeedback.blockReason ? String(data.promptFeedback.blockReason) : "";
+      console.log("gemini bad answer: finish=" + finish + " block=" + block + " text=" + text.slice(0, 200));
+      return reply(502, { ok: false, error: "bad_answer", finish, block }, origin);
+    }
     return reply(200, { ok: true, result }, origin);
   }
 };
