@@ -420,7 +420,7 @@
     if (!ui.state.planMonth) ui.state.planMonth = new Date().getMonth() + 1;
     var planMonth = ui.state.planMonth;
     // crops and fruit trees are two tabs on the same farm: nothing is asked again
-    var kind = ui.state.sugKind === "fruit" ? "fruit" : "crop";
+    var kind = ui.state.sugKind === "fruit" || ui.state.sugKind === "vegetable" ? ui.state.sugKind : "crop";
     var farmView = {};
     Object.keys(farm).forEach(function (k) {
       farmView[k] = farm[k];
@@ -433,7 +433,7 @@
     html += line(T("sug_title"), "h2");
 
     html += '<div class="years kinds">';
-    ["crop", "fruit"].forEach(function (k) {
+    ["crop", "vegetable", "fruit"].forEach(function (k) {
       html += '<button type="button" class="chip ' + (k === kind ? "sel" : "") + '" data-action="pickKind" data-val="' + k + '">' + esc(T("val_type_" + k)) + "</button>";
     });
     html += "</div>";

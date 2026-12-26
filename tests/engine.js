@@ -47,7 +47,7 @@ check(near(E.supplyMmPerDay({ source: "river", acres: 1, pump: 1 }), 6 * 3600 / 
 
 console.log("Crop farm, borewell lasting to February, planning in December");
 var r = E.recommend(base, 12);
-check(r.length === 15 && r.every(function (x) { return x.type === "crop"; }), "all 15 crops are listed (and no fruit)");
+check(r.length === 22 && r.every(function (x) { return x.type === "crop"; }), "all 22 crops are listed (no fruit, no vegetable)");
 check(byId(r, "onion").rightNow === true, "onion: December is the right time");
 check(byId(r, "onion").water.shortMonths === 1, "onion planted in Dec: water ends 1 month early (March)");
 check(byId(r, "onion").verdict === "maybe", "onion is 'maybe'");
@@ -68,11 +68,21 @@ check(E.profit(KS.crops.get("soybean"), rain).perAcre === 7900, "soybean rain-fe
 console.log("Fruit farm");
 var fruit = { type: "fruit", soil: "black", ph: { kind: "neutral", value: 7.2 }, acres: 2, source: "borewell", lasts: "feb", pump: 4 };
 r = E.recommend(fruit, 12);
-check(r.length === 10 && r.every(function (x) { return x.type === "fruit"; }), "all 10 fruit trees are listed (and no crop)");
+check(r.length === 18 && r.every(function (x) { return x.type === "fruit"; }), "all 18 fruit trees are listed (and no crop)");
 check(byId(r, "pomegranate").water.shortMonths === 3, "pomegranate: water ends 3 months early");
 check(byId(r, "pomegranate").verdict === "no" && byId(r, "pomegranate").score === 45, "pomegranate blocked by water, capped at 45");
 check(byId(r, "guava").water.shortMonths === 2, "guava: water ends 2 months early");
 check(byId(r, "guava").verdict === "maybe", "guava is 'maybe'");
+// a price that was not confirmed (priceRough) is judged on the weak-market price, never on a good day
+var roughOk = true;
+KS.crops.list.forEach(function (c) {
+  if (c.priceRough) {
+    var pr = E.profit(c, { source: "well" });
+    var expectedPrice = Math.round(c.priceLow / 50) * 50;
+    if (pr.price !== expectedPrice) roughOk = false;
+  } else if (c.msp === false && /Rough/.test(c.priceNote || "")) roughOk = false;
+});
+check(roughOk, "every plant with a rough price is ranked on its weak-market price, and none was missed");
 var rich = { type: "fruit", soil: "red", ph: { kind: "neutral", value: 7.0 }, acres: 2, source: "well", lasts: "all", pump: 8 };
 r = E.recommend(rich, 12);
 check(r[0].id === "pomegranate" && r[0].verdict === "good", "with plenty of water, pomegranate ranks first and is 'good'");
@@ -105,7 +115,7 @@ check(near(sum, 1, 1e-9), "weights sum to 100%");
 
 console.log("Sweep of every kind of farm");
 var combos = 0;
-var types = ["crop", "fruit"];
+var types = ["crop", "vegetable", "fruit"];
 var soils = ["black", "red", "light", "unknown"];
 var phs = [
   { kind: "acid", value: null },
@@ -141,7 +151,7 @@ types.forEach(function (type) {
               for (var m = 1; m <= 12; m++) {
                 var list = E.recommend(farm, m);
                 combos++;
-                var expected = type === "crop" ? 15 : 10;
+                var expected = type === "crop" ? 22 : type === "vegetable" ? 19 : 18;
                 if (list.length !== expected) problems++;
                 for (var i = 0; i < list.length; i++) {
                   var x = list[i];

@@ -109,6 +109,7 @@
     ob_step: { en: "Step {n} of {total}", mr: "टप्पा {n} / {total}", hi: "चरण {n} / {total}" },
     ob_title: { en: "About your farm", mr: "तुमच्या शेतीबद्दल", hi: "आपके खेत के बारे में" },
     val_type_crop: { en: "Crops", mr: "पिके", hi: "फसलें" },
+    val_type_vegetable: { en: "Vegetables", mr: "भाज्या", hi: "सब्ज़ियाँ" },
     val_type_fruit: { en: "Fruit trees", mr: "फळझाडे", hi: "फलों के पेड़" },
 
     ob_soil_q: {

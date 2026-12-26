@@ -154,7 +154,8 @@
   // Rs per acre per year. Price used = middle of the weak-market price and today's price,
   // so a very volatile crop like onion is not judged only on a good day.
   function profit(crop, farm) {
-    var price = (crop.priceNow + crop.priceLow) / 2;
+    // a price that was not confirmed (priceRough) is never used on a good day: the weak-market price is used
+    var price = crop.priceRough ? crop.priceLow : (crop.priceNow + crop.priceLow) / 2;
     if (crop.perennial) {
       var bearing = crop.yieldBearing * price - crop.annualCost;
       var horizon = 10;

@@ -625,7 +625,7 @@
         render(true);
         break;
       case "pickKind":
-        state.sugKind = value === "fruit" ? "fruit" : "crop";
+        state.sugKind = value === "fruit" || value === "vegetable" ? value : "crop";
         render(true);
         break;
       case "pickMonth":
