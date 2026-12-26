@@ -194,10 +194,13 @@
       ps * WEIGHTS.profit +
       ts * WEIGHTS.timing;
 
+    // Niche plants (small market, special climate or local buyer): a guess must not put them first
+    if (crop.niche) total = total * 0.8;
     var blocked = water.score <= 20;
     if (blocked && total > 45) total = 45;
     total = Math.round(total);
     var verdict = blocked ? "no" : total >= 70 ? "good" : total >= 50 ? "maybe" : "no";
+    if (crop.niche && verdict === "good") verdict = "maybe";
 
     var reasons = [];
     water.reasons.forEach(function (r) {
@@ -219,6 +222,7 @@
         params: { p: pr.perAcre, price: pr.price }
       });
     }
+    if (crop.niche) reasons.push({ key: "r_niche", tone: "warn" });
     if (crop.msp) reasons.push({ key: "r_msp", tone: "good" });
     if (crop.priceVolatile) reasons.push({ key: "r_price_risk", tone: "warn" });
 

@@ -1,4 +1,4 @@
-/* Krishi Sathi - facts about the 89 plants (5 starting plants, then more added on 25-26 Dec 2026).
+/* Krishi Sathi - facts about the 179 plants (5 starting plants, then more added on 25-26 Dec 2026).
    Every number has a "src" note:
      CONFIRMED = read from the named source in Dec 2026
      APPROX    = common agriculture-university / ICAR range, NOT checked line by line.
@@ -1753,6 +1753,7 @@
     },
     {
       id: "dragonfruit",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
       waterIntervalDays: 10, // APPROX
       // Fruit trees go by the calendar month. APPROX. Needs poles.
       seasons: [
@@ -2499,6 +2500,7 @@
     },
     {
       id: "kokum",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
       waterIntervalDays: 10, // APPROX
       // Fruit trees go by the calendar month. APPROX. Konkan.
       seasons: [
@@ -2529,6 +2531,7 @@
     },
     {
       id: "strawberry",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
       waterIntervalDays: 5, // APPROX
       // Fruit trees go by the calendar month. APPROX. Mahabaleshwar type climate. Replanted every year.
       seasons: [
@@ -2649,6 +2652,7 @@
     },
     {
       id: "avocado",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
       waterIntervalDays: 6, // APPROX
       // Fruit trees go by the calendar month. APPROX. Hill climate.
       seasons: [
@@ -2679,6 +2683,7 @@
     },
     {
       id: "arecanut",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
       waterIntervalDays: 5, // APPROX
       // Fruit trees go by the calendar month. APPROX. Konkan. Dry nuts.
       seasons: [
@@ -2709,6 +2714,7 @@
     },
     {
       id: "pomelo",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
       waterIntervalDays: 6, // APPROX
       // Fruit trees go by the calendar month. APPROX. Like a large citrus.
       seasons: [
@@ -2734,6 +2740,2855 @@
       priceLow: 1200, // APPROX
       msp: false,
       priceNote: "Rough price, about Rs 2,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "cumin",
+      waterIntervalDays: 10, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 30, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 31, to: 55, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 56, to: 80, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 81, to: 100, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 101, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_cumin",
+      sowMonths: [11], // Nov (Rabi). APPROX (jeera, dry seed, a risky crop in cloudy or humid weather)
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 70, red: 90, light: 85 }, // APPROX
+      ph: { idealLo: 7.0, idealHi: 8.5, okLo: 6.5, okHi: 9.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 3.5,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 25000,
+      priceNow: 25000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 15000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 25,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "fenugreekseed",
+      waterIntervalDays: 10, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 26, to: 50, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 51, to: 70, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 71, to: 90, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 91, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_fenugreekseed",
+      sowMonths: [10, 11], // Oct-Nov (Rabi). APPROX (methi, dry seed)
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 85, red: 90, light: 80 }, // APPROX
+      ph: { idealLo: 6.5, idealHi: 7.5, okLo: 6.0, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 5,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 15000,
+      priceNow: 6000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 4000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 6,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "fennel",
+      waterIntervalDays: 12, // APPROX
+      irrigDepthMm: 35, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 35, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 36, to: 80, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 81, to: 110, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 111, to: 140, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 141, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_fennel",
+      sowMonths: [10, 11], // Oct-Nov (Rabi). APPROX (badishep)
+      rainfedMonths: [],
+      durationMonths: 6, // APPROX
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.75,
+      soil: { black: 70, red: 90, light: 85 }, // APPROX
+      ph: { idealLo: 6.5, idealHi: 8.0, okLo: 6.0, okHi: 8.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 6,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 25000,
+      priceNow: 9000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 6000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 9,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "ajwain",
+      waterIntervalDays: 12, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 30, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 31, to: 65, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 66, to: 95, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 96, to: 125, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 126, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_ajwain",
+      sowMonths: [10, 11], // Oct-Nov (Rabi). APPROX (omam)
+      rainfedMonths: [],
+      durationMonths: 5, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 80, red: 90, light: 90 }, // APPROX
+      ph: { idealLo: 6.5, idealHi: 8.0, okLo: 6.0, okHi: 8.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 3,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 20000,
+      priceNow: 12000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 8000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 12,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "rajma",
+      waterIntervalDays: 10, // APPROX
+      irrigDepthMm: 40, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 20, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 21, to: 40, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 41, to: 60, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 61, to: 85, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 86, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_rajma",
+      sowMonths: [6, 7, 10, 11], // Jun-Jul or Oct-Nov. APPROX (kidney bean, dry grain)
+      rainfedMonths: [],
+      durationMonths: 3, // APPROX
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.75,
+      soil: { black: 80, red: 90, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: 3, // quintal per acre, APPROX
+      yieldIrrigated: 5,
+      costRainfed: 10000, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 15000,
+      priceNow: 9000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 6000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 9,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "dolichos",
+      waterIntervalDays: 12, // APPROX
+      irrigDepthMm: 35, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 26, to: 50, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 51, to: 70, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 71, to: 100, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 101, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_dolichos",
+      sowMonths: [6, 7, 9, 10], // Jun-Jul or Sep-Oct. APPROX (val, dry grain)
+      rainfedMonths: [6, 7],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 80, red: 90, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: 2.5, // quintal per acre, APPROX
+      yieldIrrigated: 4,
+      costRainfed: 8000, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 11000,
+      priceNow: 6500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 4500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 6,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "fieldpea",
+      waterIntervalDays: 12, // APPROX
+      irrigDepthMm: 40, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 26, to: 55, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 56, to: 75, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 76, to: 100, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 101, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_fieldpea",
+      sowMonths: [10, 11], // Oct-Nov (Rabi). APPROX (dry peas, matar)
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.75,
+      soil: { black: 85, red: 90, light: 80 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 6,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 14000,
+      priceNow: 5500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 4000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 5,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "mothbean",
+      waterIntervalDays: 14, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 20, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 21, to: 40, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 41, to: 55, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 56, to: 75, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 76, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_mothbean",
+      sowMonths: [6, 7], // Jun-Jul, with the monsoon. APPROX (matki)
+      rainfedMonths: [6, 7],
+      durationMonths: 3, // APPROX
+      peakMmDay: 2.5, // APPROX
+      efficiency: 0.75,
+      soil: { black: 50, red: 90, light: 100 }, // APPROX
+      ph: { idealLo: 6.5, idealHi: 8.0, okLo: 6.0, okHi: 9.0 }, // APPROX
+      yieldRainfed: 1.5, // quintal per acre, APPROX
+      yieldIrrigated: 2.5,
+      costRainfed: 6000, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 8000,
+      priceNow: 7500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 5500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 7,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "guar",
+      waterIntervalDays: 14, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 26, to: 45, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 46, to: 65, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 66, to: 90, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 91, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_guar",
+      sowMonths: [6, 7], // Jun-Jul, with the monsoon. APPROX (guar seed)
+      rainfedMonths: [6, 7],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 60, red: 90, light: 100 }, // APPROX
+      ph: { idealLo: 7.0, idealHi: 8.5, okLo: 6.5, okHi: 9.0 }, // APPROX
+      yieldRainfed: 3, // quintal per acre, APPROX
+      yieldIrrigated: 5,
+      costRainfed: 7000, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 10000,
+      priceNow: 5500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 4000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 5,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "linseed",
+      waterIntervalDays: 14, // APPROX
+      irrigDepthMm: 35, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 30, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 31, to: 60, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 61, to: 85, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 86, to: 110, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 111, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_linseed",
+      sowMonths: [10, 11], // Oct-Nov (Rabi). APPROX (javas)
+      rainfedMonths: [10],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 85, red: 90, light: 80 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: 2, // quintal per acre, APPROX
+      yieldIrrigated: 3.5,
+      costRainfed: 8000, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 11000,
+      priceNow: 7500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 5500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 7,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "kodo",
+      waterIntervalDays: 14, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"]] },
+        { from: 26, to: 40, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 41, to: 60, nameKey: "st_grain", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 61, to: 80, nameKey: "st_grainfill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 81, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_kodo",
+      sowMonths: [6, 7], // Jun-Jul, with the monsoon. APPROX (kodra, little known millet)
+      rainfedMonths: [6, 7],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 60, red: 90, light: 100 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.5 }, // APPROX
+      yieldRainfed: 3, // quintal per acre, APPROX
+      yieldIrrigated: 4.5,
+      costRainfed: 7000, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 9000,
+      priceNow: 3500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 2500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 3,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "barnyard",
+      waterIntervalDays: 14, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"]] },
+        { from: 26, to: 35, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 36, to: 50, nameKey: "st_grain", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 51, to: 70, nameKey: "st_grainfill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 71, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_barnyard",
+      sowMonths: [6, 7], // Jun-Jul, with the monsoon. APPROX (bhagar, fasting millet)
+      rainfedMonths: [6, 7],
+      durationMonths: 3, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 60, red: 90, light: 100 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.5 }, // APPROX
+      yieldRainfed: 4, // quintal per acre, APPROX
+      yieldIrrigated: 6,
+      costRainfed: 7000, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 9000,
+      priceNow: 3500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 2500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 3,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "proso",
+      waterIntervalDays: 14, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"]] },
+        { from: 26, to: 35, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 36, to: 50, nameKey: "st_grain", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 51, to: 65, nameKey: "st_grainfill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 66, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_proso",
+      sowMonths: [6, 7], // Jun-Jul, with the monsoon. APPROX (vari, common millet)
+      rainfedMonths: [6, 7],
+      durationMonths: 3, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 60, red: 90, light: 100 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.5 }, // APPROX
+      yieldRainfed: 3, // quintal per acre, APPROX
+      yieldIrrigated: 5,
+      costRainfed: 6500, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 8500,
+      priceNow: 3500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 2500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 3,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "rajgira",
+      waterIntervalDays: 10, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 26, to: 50, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 51, to: 70, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 71, to: 95, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 96, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_rajgira",
+      sowMonths: [6, 7, 10, 11], // Jun-Jul or Oct-Nov. APPROX (amaranth grain)
+      rainfedMonths: [6, 7],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 80, red: 90, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: 3, // quintal per acre, APPROX
+      yieldIrrigated: 5,
+      costRainfed: 8000, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 12000,
+      priceNow: 7000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 5000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 7,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "sorghumfodder",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 10, // APPROX
+      irrigDepthMm: 45, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"]] },
+        { from: 26, to: 40, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 41, to: 60, nameKey: "st_grain", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 61, to: 75, nameKey: "st_grainfill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 76, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_sorghumfodder",
+      sowMonths: [6, 7, 3, 4], // Jun-Jul or Mar-Apr. APPROX (green fodder for cattle, sold per quintal green)
+      rainfedMonths: [6, 7],
+      durationMonths: 3, // APPROX
+      peakMmDay: 5.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 85, red: 90, light: 80 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 8.0, okLo: 5.5, okHi: 8.5 }, // APPROX
+      yieldRainfed: 80, // quintal per acre, APPROX
+      yieldIrrigated: 200,
+      costRainfed: 8000, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 14000,
+      priceNow: 250, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 180, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 250 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Fodder is mostly sold to dairy farmers nearby.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "maizefodder",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 8, // APPROX
+      irrigDepthMm: 45, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"]] },
+        { from: 26, to: 35, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 36, to: 55, nameKey: "st_grain", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 56, to: 70, nameKey: "st_grainfill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 71, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_maizefodder",
+      sowMonths: [6, 7, 2, 3], // Jun-Jul or Feb-Mar. APPROX (green fodder)
+      rainfedMonths: [6, 7],
+      durationMonths: 3, // APPROX
+      peakMmDay: 5.5, // APPROX
+      efficiency: 0.75,
+      soil: { black: 85, red: 90, light: 80 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: 80, // quintal per acre, APPROX
+      yieldIrrigated: 180,
+      costRainfed: 9000, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 15000,
+      priceNow: 250, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 180, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 250 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Fodder is mostly sold to dairy farmers nearby.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "berseem",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 8, // APPROX
+      irrigDepthMm: 45, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 20, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 21, to: 50, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 51, to: 80, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 81, to: 120, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 121, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_berseem",
+      sowMonths: [10, 11], // Oct-Nov (Rabi). APPROX (green fodder, cut many times)
+      rainfedMonths: [],
+      durationMonths: 5, // APPROX
+      peakMmDay: 4.5, // APPROX
+      efficiency: 0.75,
+      soil: { black: 85, red: 90, light: 80 }, // APPROX
+      ph: { idealLo: 6.5, idealHi: 7.5, okLo: 6.0, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 300,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 20000,
+      priceNow: 250, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 180, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 250 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Fodder is mostly sold to dairy farmers nearby.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "oats",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 10, // APPROX
+      irrigDepthMm: 45, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"]] },
+        { from: 26, to: 30, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 31, to: 50, nameKey: "st_grain", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 51, to: 75, nameKey: "st_grainfill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 76, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_oats",
+      sowMonths: [10, 11], // Oct-Nov (Rabi). APPROX (green fodder, jai)
+      rainfedMonths: [],
+      durationMonths: 3, // APPROX
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 85, red: 90, light: 80 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 120,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 12000,
+      priceNow: 250, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 180, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 250 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Fodder is mostly sold to dairy farmers nearby.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "quinoa",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 12, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 26, to: 55, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 56, to: 80, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 81, to: 100, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 101, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_quinoa",
+      sowMonths: [10, 11], // Oct-Nov (Rabi). APPROX (a new crop here, the market is small)
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 60, red: 90, light: 100 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 4,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 15000,
+      priceNow: 8000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 4500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 8,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "buckwheat",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 10, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 20, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 21, to: 40, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 41, to: 60, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 61, to: 80, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 81, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_buckwheat",
+      sowMonths: [9, 10], // Sep-Oct. APPROX (kuttu, fasting flour, mainly a hill crop)
+      rainfedMonths: [],
+      durationMonths: 3, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 70, red: 90, light: 85 }, // APPROX
+      ph: { idealLo: 5.5, idealHi: 7.0, okLo: 5.0, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 3,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 10000,
+      priceNow: 6000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 4000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 6,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "ambadi",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 14, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 30, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 31, to: 60, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 61, to: 90, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 91, to: 120, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 121, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_ambadi",
+      sowMonths: [6, 7], // Jun-Jul, with the monsoon. APPROX (kenaf, fibre)
+      rainfedMonths: [6, 7],
+      durationMonths: 5, // APPROX
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.75,
+      soil: { black: 60, red: 90, light: 100 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.0, okHi: 8.0 }, // APPROX
+      yieldRainfed: 4, // quintal per acre, APPROX
+      yieldIrrigated: 6,
+      costRainfed: 9000, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 12000,
+      priceNow: 5000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 3500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 5,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "sweetsorghum",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 10, // APPROX
+      irrigDepthMm: 45, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"]] },
+        { from: 26, to: 50, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 51, to: 80, nameKey: "st_grain", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 81, to: 110, nameKey: "st_grainfill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 111, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_sweetsorghum",
+      sowMonths: [6, 7], // Jun-Jul, with the monsoon. APPROX (stalks, sold per quintal)
+      rainfedMonths: [6, 7],
+      durationMonths: 4, // APPROX
+      peakMmDay: 5.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 85, red: 90, light: 80 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 8.0, okLo: 5.5, okHi: 8.5 }, // APPROX
+      yieldRainfed: 120, // quintal per acre, APPROX
+      yieldIrrigated: 200,
+      costRainfed: 12000, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 18000,
+      priceNow: 300, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 200, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 300 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "mentha",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 7, // APPROX
+      irrigDepthMm: 40, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 30, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 31, to: 60, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 61, to: 90, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 91, to: 110, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 111, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_mentha",
+      sowMonths: [2, 3], // Feb-Mar. APPROX (mint oil, quintal of OIL, not leaf)
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 4.5, // APPROX
+      efficiency: 0.75,
+      soil: { black: 50, red: 90, light: 100 }, // APPROX
+      ph: { idealLo: 6.5, idealHi: 7.5, okLo: 6.0, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 0.6,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 25000,
+      priceNow: 100000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 70000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 100,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "ashwagandha",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 15, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 30, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 31, to: 70, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 71, to: 100, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 101, to: 130, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 131, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_ashwagandha",
+      sowMonths: [7, 8], // Jul-Aug, with the monsoon. APPROX (dry root)
+      rainfedMonths: [7, 8],
+      durationMonths: 5, // APPROX
+      peakMmDay: 2.5, // APPROX
+      efficiency: 0.75,
+      soil: { black: 60, red: 90, light: 100 }, // APPROX
+      ph: { idealLo: 7.5, idealHi: 8.0, okLo: 6.5, okHi: 8.5 }, // APPROX
+      yieldRainfed: 2, // quintal per acre, APPROX
+      yieldIrrigated: 3,
+      costRainfed: 10000, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 14000,
+      priceNow: 30000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 15000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 30,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "chia",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 12, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 30, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 31, to: 60, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 61, to: 90, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 91, to: 120, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 121, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_chia",
+      sowMonths: [10, 11], // Oct-Nov. APPROX (a new crop here, the market is small)
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 60, red: 90, light: 100 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 3,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 12000,
+      priceNow: 20000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 10000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 20,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "isabgol",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 10, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 26, to: 50, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 51, to: 80, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 81, to: 110, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 111, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_isabgol",
+      sowMonths: [11], // Nov (Rabi). APPROX (psyllium husk crop, mainly Gujarat and Rajasthan)
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 2.5, // APPROX
+      efficiency: 0.75,
+      soil: { black: 60, red: 90, light: 100 }, // APPROX
+      ph: { idealLo: 7.0, idealHi: 8.0, okLo: 6.5, okHi: 8.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 3.5,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 12000,
+      priceNow: 9000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 6000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 9,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "sugarbeet",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 8, // APPROX
+      irrigDepthMm: 40, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 30, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 31, to: 100, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 101, to: 150, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 151, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_sugarbeet",
+      sowMonths: [10, 11], // Oct-Nov. APPROX (a new crop here, check the buyer first)
+      rainfedMonths: [],
+      durationMonths: 6, // APPROX
+      peakMmDay: 4.5, // APPROX
+      efficiency: 0.75,
+      soil: { black: 80, red: 90, light: 90 }, // APPROX
+      ph: { idealLo: 6.5, idealHi: 8.0, okLo: 6.0, okHi: 8.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 200,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 25000,
+      priceNow: 450, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 300, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 450 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "toria",
+      waterIntervalDays: 14, // APPROX
+      irrigDepthMm: 35, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 26, to: 45, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 46, to: 65, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 66, to: 85, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 86, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_toria",
+      sowMonths: [9, 10], // Sep-Oct. APPROX (rapeseed)
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.75,
+      soil: { black: 85, red: 90, light: 80 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: 2.5, // quintal per acre, APPROX
+      yieldIrrigated: 4,
+      costRainfed: 7000, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 10000,
+      priceNow: 6000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 4800, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 6,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "kalonji",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 14, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 30, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 31, to: 65, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 66, to: 100, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 101, to: 130, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 131, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_kalonji",
+      sowMonths: [10, 11], // Oct-Nov. APPROX (black cumin seed)
+      rainfedMonths: [],
+      durationMonths: 5, // APPROX
+      peakMmDay: 2.5, // APPROX
+      efficiency: 0.75,
+      soil: { black: 80, red: 90, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 3,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 12000,
+      priceNow: 25000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 15000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 25,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "tulsi",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 8, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 30, nameKey: "st_establish", water: "normal", tips: [["do", "t_weed_early"], ["dont", "t_no_standing_water"]] },
+        { from: 31, to: 60, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 61, to: 90, nameKey: "st_flower", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 91, to: 110, nameKey: "st_fill", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 111, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "crop",
+      nameKey: "crop_tulsi",
+      sowMonths: [6, 7, 2, 3], // Jun-Jul or Feb-Mar. APPROX (dry herb or seed, a small market)
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.75,
+      soil: { black: 80, red: 90, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 15,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 20000,
+      priceNow: 6000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 3500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 6,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "knolkhol",
+      waterIntervalDays: 6, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 15, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 16, to: 40, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 41, to: 65, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 66, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_knolkhol",
+      sowMonths: [9, 10, 11], // Sep-Nov. APPROX (navalkol)
+      rainfedMonths: [],
+      durationMonths: 3, // APPROX
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 70,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 40000,
+      priceNow: 1200, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 600, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 1,200 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "broccoli",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 6, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 20, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 21, to: 50, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 51, to: 90, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 91, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_broccoli",
+      sowMonths: [9, 10, 11], // Sep-Nov. APPROX
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 40,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 70000,
+      priceNow: 3000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 1500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 3,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "lettuce",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 5, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 15, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 16, to: 30, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 31, to: 50, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 51, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_lettuce",
+      sowMonths: [9, 10, 11], // Sep-Nov. APPROX
+      rainfedMonths: [],
+      durationMonths: 2, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 50,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 50000,
+      priceNow: 2500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 1200, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "spongegourd",
+      waterIntervalDays: 5, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 20, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"], ["dont", "t_no_standing_water"]] },
+        { from: 21, to: 40, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 41, to: 110, nameKey: "st_fruiting", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 111, to: 9999, nameKey: "st_mature", water: "normal", tips: [["do", "t_harvest_generic"], ["do", "t_scout"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_spongegourd",
+      sowMonths: [6, 7, 2, 3], // Jun-Jul or Feb-Mar. APPROX (gilki)
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 5.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 50,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 60000,
+      priceNow: 1800, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 900, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 1,800 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "ivygourd",
+      waterIntervalDays: 6, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 30, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"], ["dont", "t_no_standing_water"]] },
+        { from: 31, to: 60, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 61, to: 180, nameKey: "st_fruiting", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 181, to: 9999, nameKey: "st_mature", water: "normal", tips: [["do", "t_harvest_generic"], ["do", "t_scout"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_ivygourd",
+      sowMonths: [6, 7, 2, 3], // Jun-Jul or Feb-Mar. APPROX (tondli, a climber that lasts years)
+      rainfedMonths: [],
+      durationMonths: 6, // APPROX
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 60,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 60000,
+      priceNow: 2500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 1200, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "pointedgourd",
+      waterIntervalDays: 6, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 30, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"], ["dont", "t_no_standing_water"]] },
+        { from: 31, to: 60, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 61, to: 180, nameKey: "st_fruiting", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 181, to: 9999, nameKey: "st_mature", water: "normal", tips: [["do", "t_harvest_generic"], ["do", "t_scout"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_pointedgourd",
+      sowMonths: [6, 7, 2, 3], // Jun-Jul or Feb-Mar. APPROX (parwal)
+      rainfedMonths: [],
+      durationMonths: 6, // APPROX
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 50,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 70000,
+      priceNow: 4000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 2000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 4,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "yardlongbean",
+      waterIntervalDays: 5, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 20, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"], ["dont", "t_no_standing_water"]] },
+        { from: 21, to: 40, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 41, to: 90, nameKey: "st_fruiting", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 91, to: 9999, nameKey: "st_mature", water: "normal", tips: [["do", "t_harvest_generic"], ["do", "t_scout"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_yardlongbean",
+      sowMonths: [6, 7, 2, 3], // Jun-Jul or Feb-Mar. APPROX (chavli pods)
+      rainfedMonths: [],
+      durationMonths: 3, // APPROX
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 40,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 45000,
+      priceNow: 3000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 1500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 3,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "dolichospods",
+      waterIntervalDays: 7, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"], ["dont", "t_no_standing_water"]] },
+        { from: 26, to: 50, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 51, to: 110, nameKey: "st_fruiting", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 111, to: 9999, nameKey: "st_mature", water: "normal", tips: [["do", "t_harvest_generic"], ["do", "t_scout"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_dolichospods",
+      sowMonths: [6, 7, 10, 11], // Jun-Jul or Oct-Nov. APPROX (pavta, green pods)
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 25,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 35000,
+      priceNow: 3500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 1800, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 3,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "broadbean",
+      waterIntervalDays: 7, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"], ["dont", "t_no_standing_water"]] },
+        { from: 26, to: 50, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 51, to: 110, nameKey: "st_fruiting", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 111, to: 9999, nameKey: "st_mature", water: "normal", tips: [["do", "t_harvest_generic"], ["do", "t_scout"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_broadbean",
+      sowMonths: [10, 11], // Oct-Nov. APPROX (papdi pods)
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 30,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 35000,
+      priceNow: 3000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 1500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 3,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "dill",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 5, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 10, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 11, to: 25, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 26, to: 40, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 41, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_dill",
+      sowMonths: [10, 11, 2], // Oct-Nov or Feb. APPROX (shepu, leaves)
+      rainfedMonths: [],
+      durationMonths: 2, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 30,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 20000,
+      priceNow: 1500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 800, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 1,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "springonion",
+      waterIntervalDays: 6, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 15, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 16, to: 40, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 41, to: 70, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 71, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_springonion",
+      sowMonths: [10, 11, 12], // Oct-Dec. APPROX
+      rainfedMonths: [],
+      durationMonths: 3, // APPROX
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 60,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 50000,
+      priceNow: 2000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 1000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "mint",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 5, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 20, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 21, to: 40, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 41, to: 80, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 81, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_mint",
+      sowMonths: [2, 3, 6, 7], // Feb-Mar or Jun-Jul. APPROX (pudina, leaves)
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 80,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 40000,
+      priceNow: 2000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 1000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "yam",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 8, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 60, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 61, to: 150, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 151, to: 210, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 211, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_yam",
+      sowMonths: [4, 5], // Apr-May, before the monsoon. APPROX (suran)
+      rainfedMonths: [],
+      durationMonths: 8, // APPROX
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 60, red: 90, light: 80 }, // APPROX
+      ph: { idealLo: 5.5, idealHi: 7.0, okLo: 5.0, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 100,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 120000,
+      priceNow: 3000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 1500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 3,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "kantola",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 6, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 20, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"], ["dont", "t_no_standing_water"]] },
+        { from: 21, to: 40, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 41, to: 100, nameKey: "st_fruiting", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 101, to: 9999, nameKey: "st_mature", water: "normal", tips: [["do", "t_harvest_generic"], ["do", "t_scout"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_kantola",
+      sowMonths: [6, 7], // Jun-Jul. APPROX (spiny gourd, kartoli)
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 30,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 40000,
+      priceNow: 5000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 2500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 5,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "turnip",
+      waterIntervalDays: 6, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 15, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 16, to: 40, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 41, to: 70, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 71, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_turnip",
+      sowMonths: [9, 10, 11], // Sep-Nov. APPROX
+      rainfedMonths: [],
+      durationMonths: 3, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 60,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 30000,
+      priceNow: 1000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 1,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "amaranthleaf",
+      waterIntervalDays: 5, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 10, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 11, to: 25, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 26, to: 40, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 41, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_amaranthleaf",
+      sowMonths: [3, 4, 5, 6, 7, 8], // Mar-Aug. APPROX (chavlai, tandulja, leaves)
+      rainfedMonths: [],
+      durationMonths: 2, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 40,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 25000,
+      priceNow: 1200, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 600, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 1,200 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "sorrel",
+      waterIntervalDays: 6, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 15, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 16, to: 40, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 41, to: 60, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 61, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_sorrel",
+      sowMonths: [6, 7, 8], // Jun-Aug. APPROX (ambadi bhaji, leaves)
+      rainfedMonths: [],
+      durationMonths: 3, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 30,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 25000,
+      priceNow: 1200, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 600, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 1,200 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "mustardgreens",
+      waterIntervalDays: 6, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 10, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 11, to: 25, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 26, to: 40, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 41, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_mustardgreens",
+      sowMonths: [10, 11], // Oct-Nov. APPROX (sarson leaves)
+      rainfedMonths: [],
+      durationMonths: 2, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 40,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 25000,
+      priceNow: 1000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 1,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "babycorn",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 6, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"], ["dont", "t_no_standing_water"]] },
+        { from: 26, to: 45, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 46, to: 60, nameKey: "st_fruiting", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 61, to: 9999, nameKey: "st_mature", water: "normal", tips: [["do", "t_harvest_generic"], ["do", "t_scout"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_babycorn",
+      sowMonths: [6, 7, 10, 11, 2], // Jun-Jul, Oct-Nov or Feb. APPROX (peeled baby corn)
+      rainfedMonths: [],
+      durationMonths: 2, // APPROX
+      peakMmDay: 4.5, // APPROX
+      efficiency: 0.9,
+      soil: { black: 80, red: 90, light: 75 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 15,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 35000,
+      priceNow: 3000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 1500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 3,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "zucchini",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 5, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 15, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"], ["dont", "t_no_standing_water"]] },
+        { from: 16, to: 35, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 36, to: 80, nameKey: "st_fruiting", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 81, to: 9999, nameKey: "st_mature", water: "normal", tips: [["do", "t_harvest_generic"], ["do", "t_scout"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_zucchini",
+      sowMonths: [10, 11, 2], // Oct-Nov or Feb. APPROX
+      rainfedMonths: [],
+      durationMonths: 3, // APPROX
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 80,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 60000,
+      priceNow: 2500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 1200, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "cherrytomato",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 5, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 25, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"], ["dont", "t_no_standing_water"]] },
+        { from: 26, to: 60, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 61, to: 150, nameKey: "st_fruiting", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 151, to: 9999, nameKey: "st_mature", water: "normal", tips: [["do", "t_harvest_generic"], ["do", "t_scout"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_cherrytomato",
+      sowMonths: [7, 8, 10, 11], // Jul-Aug or Oct-Nov, transplanted. APPROX
+      rainfedMonths: [],
+      durationMonths: 5, // APPROX
+      peakMmDay: 4.5, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 70,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 130000,
+      priceNow: 4000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 2000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 4,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "redcabbage",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 6, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 20, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 21, to: 50, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 51, to: 110, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 111, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_redcabbage",
+      sowMonths: [9, 10, 11], // Sep-Nov. APPROX
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 80,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 70000,
+      priceNow: 2500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 1200, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "chinacabbage",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 6, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 20, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 21, to: 40, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 41, to: 80, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 81, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_chinacabbage",
+      sowMonths: [9, 10, 11], // Sep-Nov. APPROX
+      rainfedMonths: [],
+      durationMonths: 3, // APPROX
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 100,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 60000,
+      priceNow: 1500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 800, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 1,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "kale",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 6, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 20, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 21, to: 50, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 51, to: 100, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 101, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_kale",
+      sowMonths: [9, 10, 11], // Sep-Nov. APPROX
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 60,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 50000,
+      priceNow: 2500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 1200, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "celery",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 5, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 30, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 31, to: 70, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 71, to: 120, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 121, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_celery",
+      sowMonths: [9, 10], // Sep-Oct. APPROX
+      rainfedMonths: [],
+      durationMonths: 5, // APPROX
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 80,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 80000,
+      priceNow: 2500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 1200, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "parsley",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 5, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 20, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 21, to: 50, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 51, to: 90, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 91, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_parsley",
+      sowMonths: [9, 10, 11], // Sep-Nov. APPROX
+      rainfedMonths: [],
+      durationMonths: 4, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 40,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 40000,
+      priceNow: 3000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 1500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 3,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "leek",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 6, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 30, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 31, to: 80, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 81, to: 130, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 131, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_leek",
+      sowMonths: [9, 10], // Sep-Oct. APPROX
+      rainfedMonths: [],
+      durationMonths: 5, // APPROX
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 70,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 60000,
+      priceNow: 2500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 1200, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "bathua",
+      waterIntervalDays: 6, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 10, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 11, to: 25, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 26, to: 40, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 41, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_bathua",
+      sowMonths: [10, 11], // Oct-Nov. APPROX (leaves)
+      rainfedMonths: [],
+      durationMonths: 2, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 30,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 20000,
+      priceNow: 1000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 1,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "purslane",
+      waterIntervalDays: 5, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 10, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 11, to: 25, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 26, to: 40, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 41, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_purslane",
+      sowMonths: [3, 4, 5, 6, 7], // Mar-Jul. APPROX (ghol, leaves)
+      rainfedMonths: [],
+      durationMonths: 2, // APPROX
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9,
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 25,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 20000,
+      priceNow: 1000, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 1,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "cassava",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 10, // APPROX
+      irrigDepthMm: 30, // APPROX
+      // Stages by days since sowing or planting, APPROX. Verify with MPKV / KVK.
+      stages: [
+        { from: 0, to: 60, nameKey: "st_establish", water: "normal", tips: [["do", "t_even_water"]] },
+        { from: 61, to: 150, nameKey: "st_veg", water: "normal", tips: [["do", "t_weed_early"], ["do", "t_scout"]] },
+        { from: 151, to: 260, nameKey: "st_grand", water: "critical", tips: [["do", "t_critical_water"], ["do", "t_scout"]] },
+        { from: 261, to: 9999, nameKey: "st_mature", water: "stop", tips: [["do", "t_harvest_generic"]] }
+      ],
+      type: "vegetable",
+      nameKey: "crop_cassava",
+      sowMonths: [4, 5, 6], // Apr-Jun. APPROX (tapioca)
+      rainfedMonths: [],
+      durationMonths: 9, // APPROX
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9,
+      soil: { black: 50, red: 95, light: 100 }, // APPROX
+      ph: { idealLo: 5.5, idealHi: 6.5, okLo: 5.0, okHi: 7.5 }, // APPROX
+      yieldRainfed: null, // quintal per acre, APPROX
+      yieldIrrigated: 100,
+      costRainfed: null, // Rs per acre. APPROX: not checked against a published cost.
+      costIrrigated: 50000,
+      priceNow: 1500, // APPROX: rough price, not looked up. Check your mandi.
+      priceLow: 800, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 1,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "coconut",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 6, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Coast.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_coconut",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 8, // APPROX. See dryIdx in engine.js
+      peakMmDay: 4.5, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 60, red: 90, light: 100 }, // APPROX
+      ph: { idealLo: 5.5, idealHi: 7.5, okLo: 5.0, okHi: 8.0 }, // APPROX
+      yearsToIncome: 6, // APPROX
+      yieldBearing: 35, // quintal per acre once fully bearing, APPROX
+      annualCost: 30000, // Rs per acre per year, APPROX
+      establishment: 60000, // APPROX
+      priceNow: 4000, // APPROX: rough price, not looked up
+      priceLow: 2500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 4,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Grows best on the coast and needs a lot of water.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "drumstick",
+      waterIntervalDays: 8, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Quick to bear.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_drumstick",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 3, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 70, red: 95, light: 95 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yearsToIncome: 1, // APPROX
+      yieldBearing: 40, // quintal per acre once fully bearing, APPROX
+      annualCost: 25000, // Rs per acre per year, APPROX
+      establishment: 30000, // APPROX
+      priceNow: 4000, // APPROX: rough price, not looked up
+      priceLow: 2000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 4,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Pods, quick to bear.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "curryleaf",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 8, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Leaves.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_curryleaf",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 3, // APPROX. See dryIdx in engine.js
+      peakMmDay: 2.5, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 70, red: 95, light: 95 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yearsToIncome: 2, // APPROX
+      yieldBearing: 50, // quintal per acre once fully bearing, APPROX
+      annualCost: 30000, // Rs per acre per year, APPROX
+      establishment: 30000, // APPROX
+      priceNow: 4000, // APPROX: rough price, not looked up
+      priceLow: 2000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 4,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Leaves.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "litchi",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 6, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Humid climate.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_litchi",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 8, // APPROX. See dryIdx in engine.js
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 40, red: 90, light: 70 }, // APPROX
+      ph: { idealLo: 5.5, idealHi: 7.0, okLo: 5.0, okHi: 7.5 }, // APPROX
+      yearsToIncome: 6, // APPROX
+      yieldBearing: 25, // quintal per acre once fully bearing, APPROX
+      annualCost: 50000, // Rs per acre per year, APPROX
+      establishment: 70000, // APPROX
+      priceNow: 8000, // APPROX: rough price, not looked up
+      priceLow: 4000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 8,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Needs a humid climate, risky on dry plains.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "kinnow",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 7, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Cool winters.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_kinnow",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 6, // APPROX. See dryIdx in engine.js
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 70, red: 90, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yearsToIncome: 5, // APPROX
+      yieldBearing: 50, // quintal per acre once fully bearing, APPROX
+      annualCost: 50000, // Rs per acre per year, APPROX
+      establishment: 60000, // APPROX
+      priceNow: 2500, // APPROX: rough price, not looked up
+      priceLow: 1500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Does best with cool winters.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "grapefruit",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 7, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Citrus.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_grapefruit",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 6, // APPROX. See dryIdx in engine.js
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 70, red: 90, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yearsToIncome: 5, // APPROX
+      yieldBearing: 60, // quintal per acre once fully bearing, APPROX
+      annualCost: 50000, // Rs per acre per year, APPROX
+      establishment: 60000, // APPROX
+      priceNow: 2500, // APPROX: rough price, not looked up
+      priceLow: 1200, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "carambola",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 8, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Star fruit.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_carambola",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 5, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 70, red: 95, light: 95 }, // APPROX
+      ph: { idealLo: 5.5, idealHi: 7.0, okLo: 5.0, okHi: 7.5 }, // APPROX
+      yearsToIncome: 4, // APPROX
+      yieldBearing: 40, // quintal per acre once fully bearing, APPROX
+      annualCost: 30000, // Rs per acre per year, APPROX
+      establishment: 40000, // APPROX
+      priceNow: 3000, // APPROX: rough price, not looked up
+      priceLow: 1500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 3,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "kavath",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 14, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Wood apple. Hardy.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_kavath",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 5, // APPROX. See dryIdx in engine.js
+      peakMmDay: 2.5, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 75, red: 95, light: 100 }, // APPROX
+      ph: { idealLo: 6.5, idealHi: 8.0, okLo: 6.0, okHi: 8.5 }, // APPROX
+      yearsToIncome: 8, // APPROX
+      yieldBearing: 30, // quintal per acre once fully bearing, APPROX
+      annualCost: 15000, // Rs per acre per year, APPROX
+      establishment: 25000, // APPROX
+      priceNow: 2500, // APPROX: rough price, not looked up
+      priceLow: 1200, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Hardy, dry land.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "mulberry",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 8, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Fruit type.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_mulberry",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 3, // APPROX. See dryIdx in engine.js
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 85, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.5, idealHi: 7.5, okLo: 6.0, okHi: 8.0 }, // APPROX
+      yearsToIncome: 1, // APPROX
+      yieldBearing: 40, // quintal per acre once fully bearing, APPROX
+      annualCost: 30000, // Rs per acre per year, APPROX
+      establishment: 40000, // APPROX
+      priceNow: 4000, // APPROX: rough price, not looked up
+      priceLow: 2000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 4,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Fruit type, not the silk-worm leaf crop.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "datepalm",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 10, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Hot dry climate.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_datepalm",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 8, // APPROX. See dryIdx in engine.js
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 40, red: 70, light: 100 }, // APPROX
+      ph: { idealLo: 7.0, idealHi: 8.5, okLo: 6.5, okHi: 9.0 }, // APPROX
+      yearsToIncome: 5, // APPROX
+      yieldBearing: 40, // quintal per acre once fully bearing, APPROX
+      annualCost: 40000, // Rs per acre per year, APPROX
+      establishment: 100000, // APPROX
+      priceNow: 8000, // APPROX: rough price, not looked up
+      priceLow: 5000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 8,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Needs a very hot, dry climate.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "soursop",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 10, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Warm humid.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_soursop",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 4, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 60, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 5.5, idealHi: 7.0, okLo: 5.0, okHi: 7.5 }, // APPROX
+      yearsToIncome: 4, // APPROX
+      yieldBearing: 25, // quintal per acre once fully bearing, APPROX
+      annualCost: 25000, // Rs per acre per year, APPROX
+      establishment: 40000, // APPROX
+      priceNow: 4000, // APPROX: rough price, not looked up
+      priceLow: 2000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 4,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Warm, humid climate.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "charoli",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 14, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Seed.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_charoli",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 5, // APPROX. See dryIdx in engine.js
+      peakMmDay: 2.5, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 80, red: 95, light: 95 }, // APPROX
+      ph: { idealLo: 6.5, idealHi: 8.0, okLo: 6.0, okHi: 8.5 }, // APPROX
+      yearsToIncome: 7, // APPROX
+      yieldBearing: 2, // quintal per acre once fully bearing, APPROX
+      annualCost: 10000, // Rs per acre per year, APPROX
+      establishment: 20000, // APPROX
+      priceNow: 60000, // APPROX: rough price, not looked up
+      priceLow: 30000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 60,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Seed (chironji), tiny yield but very high price per quintal.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "mahua",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 14, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Very slow.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_mahua",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 6, // APPROX. See dryIdx in engine.js
+      peakMmDay: 2.5, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 75, red: 95, light: 95 }, // APPROX
+      ph: { idealLo: 6.5, idealHi: 8.0, okLo: 6.0, okHi: 8.5 }, // APPROX
+      yearsToIncome: 10, // APPROX
+      yieldBearing: 15, // quintal per acre once fully bearing, APPROX
+      annualCost: 10000, // Rs per acre per year, APPROX
+      establishment: 20000, // APPROX
+      priceNow: 4000, // APPROX: rough price, not looked up
+      priceLow: 2500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 4,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Flowers and seeds, a very slow tree.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "ramphal",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 10, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Bullock's heart.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_ramphal",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 4, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 70, red: 95, light: 95 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 8.0, okLo: 5.5, okHi: 8.5 }, // APPROX
+      yearsToIncome: 4, // APPROX
+      yieldBearing: 25, // quintal per acre once fully bearing, APPROX
+      annualCost: 20000, // Rs per acre per year, APPROX
+      establishment: 30000, // APPROX
+      priceNow: 2500, // APPROX: rough price, not looked up
+      priceLow: 1200, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "lasoda",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 10, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Gonda.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_lasoda",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 4, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 80, red: 95, light: 95 }, // APPROX
+      ph: { idealLo: 6.5, idealHi: 8.0, okLo: 6.0, okHi: 8.5 }, // APPROX
+      yearsToIncome: 5, // APPROX
+      yieldBearing: 30, // quintal per acre once fully bearing, APPROX
+      annualCost: 15000, // Rs per acre per year, APPROX
+      establishment: 30000, // APPROX
+      priceNow: 3000, // APPROX: rough price, not looked up
+      priceLow: 1500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 3,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Gonda, used for pickles.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "noni",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 10, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Noni.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_noni",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 3, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 60, red: 95, light: 95 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 8.0, okLo: 5.5, okHi: 8.5 }, // APPROX
+      yearsToIncome: 2, // APPROX
+      yieldBearing: 40, // quintal per acre once fully bearing, APPROX
+      annualCost: 25000, // Rs per acre per year, APPROX
+      establishment: 35000, // APPROX
+      priceNow: 3000, // APPROX: rough price, not looked up
+      priceLow: 1500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 3,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. A small market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "passionfruit",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 6, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Climber.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_passionfruit",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 3, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 70, red: 95, light: 95 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yearsToIncome: 1, // APPROX
+      yieldBearing: 40, // quintal per acre once fully bearing, APPROX
+      annualCost: 80000, // Rs per acre per year, APPROX
+      establishment: 120000, // APPROX
+      priceNow: 6000, // APPROX: rough price, not looked up
+      priceLow: 3000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 6,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Climber, needs a frame and cooler weather.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "acerola",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 8, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Barbados cherry.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_acerola",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 3, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 60, red: 95, light: 95 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yearsToIncome: 2, // APPROX
+      yieldBearing: 30, // quintal per acre once fully bearing, APPROX
+      annualCost: 25000, // Rs per acre per year, APPROX
+      establishment: 40000, // APPROX
+      priceNow: 5000, // APPROX: rough price, not looked up
+      priceLow: 2500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 5,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "roseapple",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 8, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Jamb.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_roseapple",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 4, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 75, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yearsToIncome: 4, // APPROX
+      yieldBearing: 30, // quintal per acre once fully bearing, APPROX
+      annualCost: 20000, // Rs per acre per year, APPROX
+      establishment: 35000, // APPROX
+      priceNow: 3000, // APPROX: rough price, not looked up
+      priceLow: 1500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 3,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "bilimbi",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 8, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Sour.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_bilimbi",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 3, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 60, red: 95, light: 95 }, // APPROX
+      ph: { idealLo: 5.5, idealHi: 7.0, okLo: 5.0, okHi: 7.5 }, // APPROX
+      yearsToIncome: 3, // APPROX
+      yieldBearing: 30, // quintal per acre once fully bearing, APPROX
+      annualCost: 20000, // Rs per acre per year, APPROX
+      establishment: 30000, // APPROX
+      priceNow: 3000, // APPROX: rough price, not looked up
+      priceLow: 1500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 3,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Sour fruit, used in cooking.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "hogplum",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 10, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Ambada.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_hogplum",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 4, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 60, red: 95, light: 95 }, // APPROX
+      ph: { idealLo: 5.5, idealHi: 7.0, okLo: 5.0, okHi: 7.5 }, // APPROX
+      yearsToIncome: 4, // APPROX
+      yieldBearing: 25, // quintal per acre once fully bearing, APPROX
+      annualCost: 15000, // Rs per acre per year, APPROX
+      establishment: 25000, // APPROX
+      priceNow: 2500, // APPROX: rough price, not looked up
+      priceLow: 1200, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Ambada, mainly Konkan.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "stargooseberry",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 10, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Rai awla.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_stargooseberry",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 3, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 70, red: 95, light: 95 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yearsToIncome: 3, // APPROX
+      yieldBearing: 30, // quintal per acre once fully bearing, APPROX
+      annualCost: 20000, // Rs per acre per year, APPROX
+      establishment: 30000, // APPROX
+      priceNow: 2500, // APPROX: rough price, not looked up
+      priceLow: 1200, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,500 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Rai awla.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "palmyra",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 20, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Tad.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_palmyra",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 8, // APPROX. See dryIdx in engine.js
+      peakMmDay: 2.5, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 50, red: 90, light: 100 }, // APPROX
+      ph: { idealLo: 6.5, idealHi: 8.5, okLo: 6.0, okHi: 9.0 }, // APPROX
+      yearsToIncome: 10, // APPROX
+      yieldBearing: 20, // quintal per acre once fully bearing, APPROX
+      annualCost: 8000, // Rs per acre per year, APPROX
+      establishment: 20000, // APPROX
+      priceNow: 2000, // APPROX: rough price, not looked up
+      priceLow: 1000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 2,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Tad palm, very hardy, very slow.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "peach",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 7, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Low-chill varieties.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_peach",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 4, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 70, red: 95, light: 95 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yearsToIncome: 3, // APPROX
+      yieldBearing: 40, // quintal per acre once fully bearing, APPROX
+      annualCost: 50000, // Rs per acre per year, APPROX
+      establishment: 80000, // APPROX
+      priceNow: 5000, // APPROX: rough price, not looked up
+      priceLow: 2500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 5,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Only low-chill varieties suit the plains.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "plum",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 7, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Low-chill varieties.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_plum",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 4, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 70, red: 95, light: 95 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yearsToIncome: 3, // APPROX
+      yieldBearing: 40, // quintal per acre once fully bearing, APPROX
+      annualCost: 50000, // Rs per acre per year, APPROX
+      establishment: 80000, // APPROX
+      priceNow: 5000, // APPROX: rough price, not looked up
+      priceLow: 2500, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 5,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Only low-chill varieties suit the plains.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "pear",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 7, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Low-chill varieties.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_pear",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 4, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 70, red: 95, light: 95 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.5, okLo: 5.5, okHi: 8.0 }, // APPROX
+      yearsToIncome: 4, // APPROX
+      yieldBearing: 50, // quintal per acre once fully bearing, APPROX
+      annualCost: 50000, // Rs per acre per year, APPROX
+      establishment: 80000, // APPROX
+      priceNow: 4000, // APPROX: rough price, not looked up
+      priceLow: 2000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 4,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Only low-chill varieties suit the plains.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "longan",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 8, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Warm humid.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_longan",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 5, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 60, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 5.5, idealHi: 7.0, okLo: 5.0, okHi: 7.5 }, // APPROX
+      yearsToIncome: 5, // APPROX
+      yieldBearing: 25, // quintal per acre once fully bearing, APPROX
+      annualCost: 40000, // Rs per acre per year, APPROX
+      establishment: 70000, // APPROX
+      priceNow: 8000, // APPROX: rough price, not looked up
+      priceLow: 4000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 8,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Warm, humid climate.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "mangosteen",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 6, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Konkan only.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_mangosteen",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 8, // APPROX. See dryIdx in engine.js
+      peakMmDay: 4.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 40, red: 90, light: 70 }, // APPROX
+      ph: { idealLo: 5.5, idealHi: 6.5, okLo: 5.0, okHi: 7.0 }, // APPROX
+      yearsToIncome: 8, // APPROX
+      yieldBearing: 20, // quintal per acre once fully bearing, APPROX
+      annualCost: 50000, // Rs per acre per year, APPROX
+      establishment: 100000, // APPROX
+      priceNow: 10000, // APPROX: rough price, not looked up
+      priceLow: 5000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 10,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Only the humid Konkan coast.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "olive",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 14, // APPROX
+      // Fruit trees go by the calendar month. APPROX. Dry climate.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_olive",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 6, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.0, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 60, red: 90, light: 100 }, // APPROX
+      ph: { idealLo: 7.0, idealHi: 8.0, okLo: 6.5, okHi: 8.5 }, // APPROX
+      yearsToIncome: 5, // APPROX
+      yieldBearing: 20, // quintal per acre once fully bearing, APPROX
+      annualCost: 30000, // Rs per acre per year, APPROX
+      establishment: 80000, // APPROX
+      priceNow: 8000, // APPROX: rough price, not looked up
+      priceLow: 4000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 8,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Dry climate, mainly Rajasthan.",
+      priceRough: true, // price not confirmed: ranking uses the low price
+      priceVolatile: true
+    },
+    {
+      id: "apple",
+      niche: true, // small market, special climate or local buyer: ranked lower on purpose
+      waterIntervalDays: 7, // APPROX
+      // Fruit trees go by the calendar month. APPROX. HRMN-99 type.
+      seasons: [
+        { months: [3, 4, 5], nameKey: "st_hot", water: "critical", tips: [["do", "t_mulch"], ["do", "t_even_water"]] },
+        { months: [6, 7, 8, 9], nameKey: "st_monsoon", water: "normal", tips: [["do", "t_drain_monsoon"], ["do", "t_clean_orchard"]] },
+        { months: [10, 11, 12, 1, 2], nameKey: "st_cool", water: "normal", tips: [["do", "t_even_water"], ["do", "t_clean_orchard"]] }
+      ],
+      type: "fruit",
+      nameKey: "crop_apple",
+      sowMonths: [7, 8, 2, 3], // plant in monsoon or late winter. APPROX
+      rainfedMonths: [],
+      perennial: true,
+      waterUntilIdx: 4, // APPROX. See dryIdx in engine.js
+      peakMmDay: 3.5, // APPROX
+      efficiency: 0.9, // drip
+      soil: { black: 60, red: 95, light: 90 }, // APPROX
+      ph: { idealLo: 6.0, idealHi: 7.0, okLo: 5.5, okHi: 7.5 }, // APPROX
+      yearsToIncome: 3, // APPROX
+      yieldBearing: 40, // quintal per acre once fully bearing, APPROX
+      annualCost: 60000, // Rs per acre per year, APPROX
+      establishment: 100000, // APPROX
+      priceNow: 8000, // APPROX: rough price, not looked up
+      priceLow: 4000, // APPROX
+      msp: false,
+      priceNote: "Rough price, about Rs 8,000 per quintal. Not checked against a mandi, prices swing a lot. Check your market. Only special low-chill types like HRMN-99 suit the plains.",
       priceRough: true, // price not confirmed: ranking uses the low price
       priceVolatile: true
     }

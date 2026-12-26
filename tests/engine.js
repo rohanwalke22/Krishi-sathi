@@ -47,7 +47,7 @@ check(near(E.supplyMmPerDay({ source: "river", acres: 1, pump: 1 }), 6 * 3600 / 
 
 console.log("Crop farm, borewell lasting to February, planning in December");
 var r = E.recommend(base, 12);
-check(r.length === 32 && r.every(function (x) { return x.type === "crop"; }), "all 32 crops are listed (no fruit, no vegetable)");
+check(r.length === 62 && r.every(function (x) { return x.type === "crop"; }), "all 62 crops are listed (no fruit, no vegetable)");
 check(byId(r, "onion").rightNow === true, "onion: December is the right time");
 check(byId(r, "onion").water.shortMonths === 1, "onion planted in Dec: water ends 1 month early (March)");
 check(byId(r, "onion").verdict === "maybe", "onion is 'maybe'");
@@ -68,11 +68,31 @@ check(E.profit(KS.crops.get("soybean"), rain).perAcre === 7900, "soybean rain-fe
 console.log("Fruit farm");
 var fruit = { type: "fruit", soil: "black", ph: { kind: "neutral", value: 7.2 }, acres: 2, source: "borewell", lasts: "feb", pump: 4 };
 r = E.recommend(fruit, 12);
-check(r.length === 28 && r.every(function (x) { return x.type === "fruit"; }), "all 28 fruit trees are listed (and no crop)");
+check(r.length === 58 && r.every(function (x) { return x.type === "fruit"; }), "all 58 fruit trees are listed (and no crop)");
 check(byId(r, "pomegranate").water.shortMonths === 3, "pomegranate: water ends 3 months early");
 check(byId(r, "pomegranate").verdict === "no" && byId(r, "pomegranate").score === 45, "pomegranate blocked by water, capped at 45");
 check(byId(r, "guava").water.shortMonths === 2, "guava: water ends 2 months early");
 check(byId(r, "guava").verdict === "maybe", "guava is 'maybe'");
+// niche plants (small market, special climate): never "good", always carry the warning reason
+(function () {
+  var nicheIds = KS.crops.list.filter(function (c) { return c.niche; }).map(function (c) { return c.id; });
+  check(nicheIds.length >= 60, "niche plants are flagged (" + nicheIds.length + ")");
+  var bad = 0;
+  ["crop", "vegetable", "fruit"].forEach(function (t) {
+    for (var m = 1; m <= 12; m++) {
+      E.recommend({ type: t, soil: "black", ph: 7.2, acres: 2, source: "well", lasts: 12, pump: 4 }, m).forEach(function (x) {
+        if (nicheIds.indexOf(x.id) !== -1) {
+          var has = x.reasons.some(function (r) { return r.key === "r_niche"; });
+          if (x.verdict === "good" || !has) bad++;
+        } else if (x.reasons.some(function (r) { return r.key === "r_niche"; })) bad++;
+      });
+    }
+  });
+  check(bad === 0, "niche plants are never 'good' and carry r_niche; others do not");
+  var top = E.recommend({ type: "crop", soil: "black", ph: 7.2, acres: 2, source: "well", lasts: 12, pump: 4 }, 6)[0];
+  check(nicheIds.indexOf(top.id) === -1, "the top crop is not a niche plant");
+})();
+
 // a price that was not confirmed (priceRough) is judged on the weak-market price, never on a good day
 var roughOk = true;
 KS.crops.list.forEach(function (c) {
@@ -151,7 +171,7 @@ types.forEach(function (type) {
               for (var m = 1; m <= 12; m++) {
                 var list = E.recommend(farm, m);
                 combos++;
-                var expected = type === "crop" ? 32 : type === "vegetable" ? 29 : 28;
+                var expected = type === "crop" ? 62 : type === "vegetable" ? 59 : 58;
                 if (list.length !== expected) problems++;
                 for (var i = 0; i < list.length; i++) {
                   var x = list[i];
