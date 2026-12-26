@@ -1,6 +1,6 @@
 /* Krishi Sathi - lets the app open without internet after the first visit.
    Change CACHE name whenever you update files so phones fetch the new ones. */
-var CACHE = "krishi-sathi-v11";
+var CACHE = "krishi-sathi-v12";
 var FILES = [
   "./",
   "index.html",

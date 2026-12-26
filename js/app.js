@@ -162,15 +162,6 @@
       ui.toast(T("choice_removed"));
       return;
     }
-    var sameKind = sel.filter(function (s) {
-      var c = KS.crops.get(s.id);
-      return c && c.type === crop.type;
-    });
-    if (sameKind.length >= 2) {
-      ui.toast(T("err_max2"));
-      Speech.say(T("err_max2"), ui.langCode());
-      return;
-    }
     var plan = KS.engine.evaluate(crop, user.farm, state.planMonth || new Date().getMonth() + 1);
     sel.push({ id: id, sowMonth: plan.sowMonth });
     Store.setSelected(sel);

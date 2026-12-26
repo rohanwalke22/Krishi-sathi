@@ -395,10 +395,10 @@ async function run() {
   a.act("goSuggest");
   a.act("pickMonth", '[data-val="12"]');
   var cards = a.qa(".card.crop");
-  check(cards.length === 5 && !!a.q('[data-action="sugAll"]') && a.q('[data-action="sugAll"]').textContent.indexOf("Show 57 more") !== -1, "a long list shows the best 5 and a 'Show 57 more' button");
+  check(cards.length === 5 && !!a.q('[data-action="sugAll"]') && a.q('[data-action="sugAll"]').textContent.indexOf("Show 67 more") !== -1, "a long list shows the best 5 and a 'Show 67 more' button");
   a.act("sugAll");
   cards = a.qa(".card.crop");
-  check(cards.length === 62 && !a.q('[data-action="sugAll"]'), "the button shows all 62 crops and goes away");
+  check(cards.length === 72 && !a.q('[data-action="sugAll"]'), "the button shows all 72 crops and goes away");
   check(cards[0].textContent.indexOf("Cotton") !== -1, "best card first: cotton");
   var onionCard = Array.prototype.slice.call(cards).filter(function (c) { return /\bOnion\b/.test(c.textContent.slice(0, 40)); })[0];
   check(onionCard.textContent.indexOf("Onion") !== -1, "onion card is in the list");
@@ -419,18 +419,18 @@ async function run() {
   check(a.qa(".card.crop")[0].textContent.indexOf("This is the right time to plant.") !== -1, "planning in June: top card is right now");
   a.act("pickMonth", '[data-val="12"]');
 
-  // choose plants: max 2
+  // choose plants: as many as the farmer wants
   a.click('[data-action="toggleCrop"][data-val="onion"]');
   check(a.store().users["9876543210"].farm.selected.length === 1, "onion chosen");
   check(a.q('[data-action="toggleCrop"][data-val="onion"]').textContent.indexOf("Chosen") !== -1, "button shows Chosen");
   a.click('[data-action="toggleCrop"][data-val="cotton"]');
   check(a.store().users["9876543210"].farm.selected.length === 2, "cotton chosen too");
   a.click('[data-action="toggleCrop"][data-val="soybean"]');
-  check(a.store().users["9876543210"].farm.selected.length === 2, "third choice is refused");
-  check(dom.window.document.getElementById("toast").textContent.indexOf("only 2") !== -1, "farmer is told why");
+  check(a.store().users["9876543210"].farm.selected.length === 3, "a third choice of the same kind is allowed (no limit)");
+  a.click('[data-action="toggleCrop"][data-val="soybean"]');
   a.click('[data-action="toggleCrop"][data-val="onion"]');
   var sel = a.store().users["9876543210"].farm.selected;
-  check(sel.length === 1 && sel[0].id === "cotton" && sel[0].sowMonth === 6, "onion removed, cotton stays with plant month June");
+  check(sel.length === 1 && sel[0].id === "cotton" && sel[0].sowMonth === 6, "soybean and onion removed, cotton stays with plant month June");
   a.act("back");
   check(a.q(".card.next").textContent.indexOf("What should I grow") === -1, "next-step card moves on once a plant is chosen");
   check(a.text().indexOf("Cotton: plant in June") !== -1, "dashboard shows My choice");
@@ -874,7 +874,7 @@ async function run() {
   check(a.store().users["9876543210"].farm.location && a.store().users["9876543210"].farm.location.lat === 18.52, "farm location survives editing the farm");
   a.act("goSuggest");
   a.act("pickKind", '[data-val="fruit"]');
-  check(a.qa(".card.crop").length === 5 && !!a.q('[data-action="sugAll"]'), "fruit tab shows the best 5 of 58 fruit trees");
+  check(a.qa(".card.crop").length === 5 && !!a.q('[data-action="sugAll"]'), "fruit tab shows the best 5 of 68 fruit trees");
   check(a.text().indexOf("You have only rain") !== -1, "rain-only farm is told what that means");
   check(Array.prototype.every.call(a.qa(".card.crop"), function (c) { return c.className.indexOf("no") !== -1; }), "fruit trees on rain only: all not recommended");
   check(a.text().indexOf("This plant needs irrigation. You have only rain.") !== -1, "reason: needs irrigation");
@@ -895,15 +895,20 @@ async function run() {
   a.click('[data-action="toggleCrop"][data-val="onion"]');
   check(F().selected.length === 4, "2 crops + 2 fruit trees at the same time");
   a.click('[data-action="toggleCrop"][data-val="soybean"]');
-  check(F().selected.length === 4 && dom.window.document.getElementById("toast").textContent.indexOf("only 2 of each kind") !== -1, "a third crop is refused and the farmer is told why");
-  // vegetables are a third tab with their own limit of 2
+  check(F().selected.length === 5, "a third crop is accepted: there is no limit");
+  a.click('[data-action="toggleCrop"][data-val="soybean"]');
+  check(F().selected.length === 4, "and can be removed again");
+  // vegetables are a third tab
   a.act("pickKind", '[data-val="vegetable"]');
   check(a.q('[data-action="pickKind"][data-val="vegetable"]').className.indexOf("sel") !== -1 && !!a.q('[data-action="toggleCrop"][data-val="tomato"]') && !a.q('[data-action="toggleCrop"][data-val="cotton"]'), "vegetables tab: tomato is here, cotton is not");
   a.click('[data-action="toggleCrop"][data-val="okra"]');
   a.click('[data-action="toggleCrop"][data-val="potato"]');
   check(F().selected.length === 6, "2 crops + 2 vegetables + 2 fruit trees = 6 chosen at the same time");
   a.click('[data-action="toggleCrop"][data-val="tomato"]');
-  check(F().selected.length === 6, "a third vegetable is refused");
+  a.click('[data-action="toggleCrop"][data-val="brinjal"]');
+  check(F().selected.length === 8, "a third and fourth vegetable are accepted");
+  a.click('[data-action="toggleCrop"][data-val="tomato"]');
+  a.click('[data-action="toggleCrop"][data-val="brinjal"]');
   a.click('[data-action="toggleCrop"][data-val="okra"]');
   a.click('[data-action="toggleCrop"][data-val="potato"]');
   check(F().selected.length === 4, "vegetables removed again");
