@@ -395,10 +395,10 @@ async function run() {
   a.act("goSuggest");
   a.act("pickMonth", '[data-val="12"]');
   var cards = a.qa(".card.crop");
-  check(cards.length === 5 && !!a.q('[data-action="sugAll"]') && a.q('[data-action="sugAll"]').textContent.indexOf("Show 17 more") !== -1, "a long list shows the best 5 and a 'Show 8 more' button");
+  check(cards.length === 5 && !!a.q('[data-action="sugAll"]') && a.q('[data-action="sugAll"]').textContent.indexOf("Show 27 more") !== -1, "a long list shows the best 5 and a 'Show 27 more' button");
   a.act("sugAll");
   cards = a.qa(".card.crop");
-  check(cards.length === 22 && !a.q('[data-action="sugAll"]'), "the button shows all 22 crops and goes away");
+  check(cards.length === 32 && !a.q('[data-action="sugAll"]'), "the button shows all 32 crops and goes away");
   check(cards[0].textContent.indexOf("Cotton") !== -1, "best card first: cotton");
   var onionCard = Array.prototype.slice.call(cards).filter(function (c) { return /\bOnion\b/.test(c.textContent.slice(0, 40)); })[0];
   check(onionCard.textContent.indexOf("Onion") !== -1, "onion card is in the list");
@@ -874,7 +874,7 @@ async function run() {
   check(a.store().users["9876543210"].farm.location && a.store().users["9876543210"].farm.location.lat === 18.52, "farm location survives editing the farm");
   a.act("goSuggest");
   a.act("pickKind", '[data-val="fruit"]');
-  check(a.qa(".card.crop").length === 5 && !!a.q('[data-action="sugAll"]'), "fruit tab shows the best 5 of 18 fruit trees");
+  check(a.qa(".card.crop").length === 5 && !!a.q('[data-action="sugAll"]'), "fruit tab shows the best 5 of 28 fruit trees");
   check(a.text().indexOf("You have only rain") !== -1, "rain-only farm is told what that means");
   check(Array.prototype.every.call(a.qa(".card.crop"), function (c) { return c.className.indexOf("no") !== -1; }), "fruit trees on rain only: all not recommended");
   check(a.text().indexOf("This plant needs irrigation. You have only rain.") !== -1, "reason: needs irrigation");

@@ -47,7 +47,7 @@ check(near(E.supplyMmPerDay({ source: "river", acres: 1, pump: 1 }), 6 * 3600 / 
 
 console.log("Crop farm, borewell lasting to February, planning in December");
 var r = E.recommend(base, 12);
-check(r.length === 22 && r.every(function (x) { return x.type === "crop"; }), "all 22 crops are listed (no fruit, no vegetable)");
+check(r.length === 32 && r.every(function (x) { return x.type === "crop"; }), "all 32 crops are listed (no fruit, no vegetable)");
 check(byId(r, "onion").rightNow === true, "onion: December is the right time");
 check(byId(r, "onion").water.shortMonths === 1, "onion planted in Dec: water ends 1 month early (March)");
 check(byId(r, "onion").verdict === "maybe", "onion is 'maybe'");
@@ -68,7 +68,7 @@ check(E.profit(KS.crops.get("soybean"), rain).perAcre === 7900, "soybean rain-fe
 console.log("Fruit farm");
 var fruit = { type: "fruit", soil: "black", ph: { kind: "neutral", value: 7.2 }, acres: 2, source: "borewell", lasts: "feb", pump: 4 };
 r = E.recommend(fruit, 12);
-check(r.length === 18 && r.every(function (x) { return x.type === "fruit"; }), "all 18 fruit trees are listed (and no crop)");
+check(r.length === 28 && r.every(function (x) { return x.type === "fruit"; }), "all 28 fruit trees are listed (and no crop)");
 check(byId(r, "pomegranate").water.shortMonths === 3, "pomegranate: water ends 3 months early");
 check(byId(r, "pomegranate").verdict === "no" && byId(r, "pomegranate").score === 45, "pomegranate blocked by water, capped at 45");
 check(byId(r, "guava").water.shortMonths === 2, "guava: water ends 2 months early");
@@ -151,7 +151,7 @@ types.forEach(function (type) {
               for (var m = 1; m <= 12; m++) {
                 var list = E.recommend(farm, m);
                 combos++;
-                var expected = type === "crop" ? 22 : type === "vegetable" ? 19 : 18;
+                var expected = type === "crop" ? 32 : type === "vegetable" ? 29 : 28;
                 if (list.length !== expected) problems++;
                 for (var i = 0; i < list.length; i++) {
                   var x = list[i];
