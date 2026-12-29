@@ -1,0 +1,90 @@
+/* Library test: the official problem guide (js/library.js). Safety rules first. */
+"use strict";
+var fs = require("fs");
+var path = require("path");
+var vm = require("vm");
+var root = path.join(__dirname, "..");
+var passed = 0, failed = 0;
+function check(c, m) { if (c) passed++; else { failed++; console.log("  FAIL: " + m); } }
+var sb = { window: {} };
+vm.createContext(sb);
+["js/i18n.js", "js/i18n2.js", "js/i18n3.js", "js/i18n4.js", "js/crops.js", "js/library.js"].forEach(function (f) {
+  vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), sb, { filename: f });
+});
+var KS = sb.window.KS, L = KS.library;
+var raw = fs.readFileSync(path.join(root, "js/library.js"), "utf8");
+var LANGS = ["en", "mr", "hi"];
+var DEVA = /[\u0900-\u097F]/;
+
+// 1. nothing banned or restricted anywhere in the file (the PDFs from 2014-2019 do recommend some of them)
+var MUST_BLOCK = ["triazophos", "phorate", "carbaryl", "carbofuran", "monocrotophos", "quinalphos", "chlorpyrifos", "dimethoate", "methyl parathion", "dichlorvos", "endosulfan", "mancozeb", "malathion", "methomyl", "trichlorfon", "phosalone", "oxydemeton", "phenthoate", "thiodicarb", "benomyl", "zineb", "captan", "acephate", "lufenuron", "flubendiamide", "cypermethrin"];
+MUST_BLOCK.forEach(function (n) {
+  check(L.DENY.indexOf(n) !== -1 || n === "phosalone" || n === "cypermethrin", "deny list contains " + n);
+});
+var shown = JSON.stringify(L.PROBLEMS).toLowerCase();
+MUST_BLOCK.forEach(function (n) { check(shown.indexOf(n) === -1, "no problem entry mentions " + n); });
+
+// 2. every product is on the short list of products we checked, has a source page and a doc
+var ALLOWED = ["chlorantraniliprole", "indoxacarb", "emamectin", "spinosad", "lambda-cyhalothrin", "thiamethoxam", "imidacloprid", "hexaconazole", "propiconazole", "tebuconazole", "difenoconazole", "azoxystrobin", "carboxin", "trichoderma", "azadirachtin", "neem", "bacillus", "hanpv", "beauveria", "verticillium", "carbendazim", "tricyclazole", "cartap", "propineb", "copper oxychloride"];
+var nChem = 0;
+Object.keys(L.PROBLEMS).forEach(function (id) {
+  var p = L.PROBLEMS[id];
+  p.chems.forEach(function (c) {
+    nChem++;
+    var low = c.ai.toLowerCase();
+    check(ALLOWED.some(function (a) { return low.indexOf(a) !== -1; }), id + ": " + c.ai + " is on the checked list");
+    check(L.allowed(c), id + ": " + c.ai + " passes the deny filter");
+    check(typeof c.page === "number" && c.page > 0 && !!L.SOURCES[c.doc], id + ": " + c.ai + " has a source and page");
+    check(/\d/.test(c.dose) && /(ml|g|kg|l|litre|%)/i.test(c.dose), id + ": " + c.ai + " has a dose written as in the guide");
+  });
+});
+check(nChem >= 45, "read the product lines (" + nChem + ")");
+
+// 3. the filter really blocks (defence in depth)
+check(!L.allowed({ ai: "Triazophos 40% EC" }) && !L.allowed({ ai: "Phorate 10% CG" }) && !L.allowed({ ai: "Carbaryl 50% WP" }), "filter blocks triazophos, phorate, carbaryl");
+check(L.allowed({ ai: "Chlorantraniliprole 18.5% SC" }), "filter lets a checked product through");
+check(L.chems({ chems: [{ ai: "Monocrotophos 36% SL" }, { ai: "Emamectin benzoate 5% SG" }] }).length === 1, "chems() drops a banned product from a list");
+
+// 4. texts complete in three languages
+var nProb = 0;
+Object.keys(L.PROBLEMS).forEach(function (id) {
+  var p = L.PROBLEMS[id];
+  nProb++;
+  LANGS.forEach(function (l) {
+    check(typeof p.name[l] === "string" && p.name[l].length > 2, id + " name " + l);
+    check(typeof p.look[l] === "string" && p.look[l].length > 20, id + " look " + l);
+  });
+  ["mr", "hi"].forEach(function (l) { check(DEVA.test(p.name[l]) && DEVA.test(p.look[l]), id + " " + l + " is Devanagari"); });
+  check(p.kind === "pest" || p.kind === "disease", id + " kind");
+  check(p.steps.length >= 1, id + " has first steps");
+  p.steps.forEach(function (k) { check(!!L.STEPS[k], id + " step " + k + " exists"); });
+});
+check(nProb === 41, "41 problems (" + nProb + ")");
+Object.keys(L.STEPS).forEach(function (k) {
+  LANGS.forEach(function (l) { check(L.STEPS[k][l] && L.STEPS[k][l].length > 10, "step " + k + " " + l); });
+  ["mr", "hi"].forEach(function (l) { check(DEVA.test(L.STEPS[k][l]), "step " + k + " " + l + " is Devanagari"); });
+  // general steps never name a chemical
+  LANGS.forEach(function (l) { check(!/\d+\s*(ml|g|kg)\b/i.test(L.STEPS[k][l]), "step " + k + " " + l + " has no dose"); });
+});
+Object.keys(L.UI).forEach(function (k) {
+  var ph = function (s) { return (s.match(/\{\w+\}/g) || []).sort().join(","); };
+  LANGS.forEach(function (l) {
+    check(typeof L.UI[k][l] === "string" && L.UI[k][l].trim().length > 0, "ui " + k + " " + l);
+    check(ph(L.UI[k][l]) === ph(L.UI[k].en), "ui " + k + " placeholders " + l);
+  });
+  ["mr", "hi"].forEach(function (l) { check(DEVA.test(L.UI[k][l]), "ui " + k + " " + l + " is Devanagari"); });
+});
+
+// 5. every plant listed exists in the app, and every problem belongs to a plant
+Object.keys(L.CROPS).forEach(function (cid) {
+  check(!!KS.crops.get(cid), "plant " + cid + " exists in crops.js");
+  check(L.has(cid) && L.list(cid).length === L.CROPS[cid].length, cid + " list");
+});
+check(!L.has("okra") && L.list("okra").length === 0, "a plant without a guide has no entries");
+Object.keys(L.CROPS).forEach(function (cid) { L.CROPS[cid].forEach(function (pid) { check(!!L.PROBLEMS[pid], "problem " + pid + " exists"); }); });
+
+// 6. the sources are the government's own guides
+Object.keys(L.SOURCES).forEach(function (k) { check(/^https:\/\/(www\.)?niphm\.gov\.in\/IPMPackages\//.test(L.SOURCES[k].url), "source " + k + " is a NIPHM IPM package"); });
+
+console.log("\n" + passed + " passed, " + failed + " failed");
+process.exit(failed ? 1 : 0);

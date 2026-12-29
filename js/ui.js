@@ -17,6 +17,7 @@
     ph: { phase: "photo", cropId: null, photoUrl: null, step: 0, answers: {}, result: null },
     voice: { status: "idle", fails: 0 },
     adm: { unlocked: false },
+    lib: { cropId: null, itemId: null, from: null },
     flash: null
   };
 

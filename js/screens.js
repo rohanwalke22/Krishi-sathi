@@ -267,6 +267,7 @@
     }
     html += '<div class="optrow"><button type="button" class="opt" data-action="goPhoto">📷 ' + esc(T("dash_photo")) + "</button>" + ui.speakBtn(T("dash_photo")) + "</div>";
     html += '<div class="optrow"><button type="button" class="' + suggestCls + '" data-action="goSuggest">🌱 ' + esc(T("dash_suggest")) + "</button>" + ui.speakBtn(T("dash_suggest")) + "</div>";
+    if (KS.library) html += '<div class="optrow"><button type="button" class="opt" data-action="goLibrary">' + esc(KS.library.ui(ui.lang(), "dash")) + "</button>" + ui.speakBtn(KS.library.ui(ui.lang(), "dash")) + "</div>";
     html += '<div class="optrow"><button type="button" class="opt" data-action="goRain">🌧️ ' + esc(T("dash_rain")) + "</button>" + ui.speakBtn(T("dash_rain")) + "</div>";
     html += '<div class="optrow"><button type="button" class="opt" data-action="goHistory">📅 ' + esc(T("dash_history")) + "</button>" + ui.speakBtn(T("dash_history")) + "</div>";
     html += '<div class="optrow"><button type="button" class="opt" data-action="editFarm">🌾 ' + esc(T("dash_edit_farm")) + "</button>" + ui.speakBtn(T("dash_edit_farm")) + "</div>";
@@ -304,6 +305,69 @@
             '<button type="button" class="btn small danger" data-action="delAsk" data-val="' + esc(r.id) + '">' + esc(T("btn_delete")) + "</button></div>";
         }
       });
+    }
+    html += "</section>";
+    return html;
+  }
+
+  /* ---------- plant problems and official advice (js/library.js) ---------- */
+  function libLine(text, cls) {
+    return line(text, cls);
+  }
+  function libButtonForPhoto(crop) {
+    if (!crop || !KS.library || !KS.library.has(crop.id)) return "";
+    var txt = KS.library.ui(ui.lang(), "from_photo");
+    return '<div class="optrow"><button type="button" class="opt" data-action="libFromPhoto">' + esc(txt) + "</button>" + ui.speakBtn(txt) + "</div>";
+  }
+  function library() {
+    var L = KS.library;
+    var lg = ui.lang();
+    var lib = ui.state.lib;
+    var html = '<section class="screen">' + backBtn();
+    html += libLine(L.ui(lg, "title"), "h2");
+    if (!lib.cropId) {
+      html += libLine(L.ui(lg, "pick"), "h3");
+      html += libLine(L.ui(lg, "pick_note"), "hint");
+      KS.crops.list.forEach(function (c) {
+        if (L.has(c.id)) html += ui.optRow(T(c.nameKey), { action: "libCrop", val: c.id }, false);
+      });
+    } else if (!lib.itemId) {
+      var crop = KS.crops.get(lib.cropId);
+      html += libLine(T(crop.nameKey), "h3");
+      html += libLine(L.ui(lg, "intro"), "hint");
+      html += libLine(L.ui(lg, "see_more"), "small");
+      var items = L.list(lib.cropId);
+      if (!items.length) html += libLine(L.ui(lg, "none"), "");
+      items.forEach(function (p) {
+        var tag = L.ui(lg, p.kind === "pest" ? "pest" : "disease");
+        html += ui.optRow(L.pick(p.name, lg) + " (" + tag + ")", { action: "libItem", val: p.id }, false);
+      });
+    } else {
+      var P = L.get(lib.itemId);
+      html += libLine(L.pick(P.name, lg), "h3");
+      html += libLine(L.ui(lg, P.kind === "pest" ? "pest" : "disease"), "small");
+      html += '<div class="card"><div class="cardtitle">' + esc(L.ui(lg, "look")) + "</div>" + libLine(L.pick(P.look, lg), "") + "</div>";
+      html += '<div class="card advice do"><div class="cardtitle">' + esc(L.ui(lg, "first")) + "</div>";
+      P.steps.forEach(function (k) {
+        html += textLine("do", L.pick(L.STEPS[k], lg));
+      });
+      html += "</div>";
+      var chems = L.chems(P);
+      html += '<div class="card advice dont"><div class="cardtitle">' + esc(L.ui(lg, "official")) + "</div>";
+      if (!chems.length) html += libLine(L.ui(lg, "nochem"), "");
+      chems.forEach(function (c) {
+        var src = L.SOURCES[c.doc];
+        html += libLine(c.ai + " (" + L.ui(lg, c.bio ? "bio" : "chem") + ")", "h3");
+        html += libLine(L.ui(lg, "dose", { d: c.dose }), "");
+        html += libLine(L.ui(lg, "source", { doc: src.title, page: c.page }), "small");
+      });
+      if (chems.length) {
+        html += libLine(L.ui(lg, "ha"), "small");
+        html += libLine(L.ui(lg, "left_out"), "small");
+      }
+      html += libLine(L.ui(lg, "warn"), "hint");
+      html += "</div>";
+      html += ui.btn(L.ui(lg, "back_list"), "libList", "primary");
     }
     html += "</section>";
     return html;
@@ -685,6 +749,7 @@
       } else {
         html += ui.btn(T(ph.photoUrl ? "ph_next" : "ph_skip_photo"), "phContinue", ph.photoUrl ? "primary" : "");
       }
+      html += libButtonForPhoto(crop);
     } else if (ph.phase === "aiConsent") {
       html += line(T("ai_consent_title"), "h2");
       if (ph.photoUrl) html += '<img class="preview" src="' + esc(ph.photoUrl) + '" alt="' + esc(T("ph_alt")) + '">';
@@ -716,6 +781,7 @@
       html += "</div>";
       if (ai.dropped > 0) html += line(T("ai_trimmed"), "hint");
       html += line(T("ai_warn"), "small");
+      html += libButtonForPhoto(crop);
       html += ui.btn(T("ph_guided"), "phContinue", "");
       html += ui.btn(T("ph_again"), "phAgain", "");
       html += ui.btn(T("res_done"), "phDone", "primary");
@@ -757,6 +823,7 @@
         html += "</div>";
       }
       html += line(T("ph_honest"), "hint");
+      html += libButtonForPhoto(crop);
       html += ui.btn(T("ph_again"), "phAgain", "");
       html += ui.btn(T("res_done"), "phDone", "primary");
     }
@@ -767,6 +834,7 @@
   KS.screens = {
     admin: admin,
     photo: photo,
+    library: library,
     checkin: checkin,
     QUESTIONS: QUESTIONS,
     suggest: suggest,

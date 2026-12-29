@@ -542,6 +542,19 @@
         revokePhoto();
         go("dashboard");
       }
+    } else if (s === "library") {
+      var lb = state.lib;
+      if (lb.itemId) {
+        lb.itemId = null;
+        render();
+      } else if (lb.from === "photo") {
+        go("photo");
+      } else if (lb.cropId) {
+        lb.cropId = null;
+        render();
+      } else {
+        go("dashboard");
+      }
     } else if (s === "rain" || s === "history" || s === "suggest") {
       go("dashboard");
     } else {
@@ -642,6 +655,29 @@
         break;
       case "goPhoto":
         startPhoto();
+        break;
+      case "goLibrary":
+        state.lib = { cropId: null, itemId: null, from: "dashboard" };
+        go("library");
+        break;
+      case "libFromPhoto":
+        state.lib = { cropId: state.ph.cropId, itemId: null, from: "photo" };
+        go("library");
+        break;
+      case "libCrop":
+        state.lib.cropId = value;
+        state.lib.itemId = null;
+        render();
+        break;
+      case "libItem":
+        state.lib.itemId = value;
+        render();
+        window.scrollTo(0, 0);
+        break;
+      case "libList":
+        state.lib.itemId = null;
+        render();
+        window.scrollTo(0, 0);
         break;
       case "phPick":
         state.ph.cropId = value;
