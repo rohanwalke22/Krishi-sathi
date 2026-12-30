@@ -500,6 +500,101 @@
     );
   }
 
+  // one plant card (used by the tabs and by the search)
+  function planCard(r, isChosen, showKind) {
+    var html = '<div class="card crop ' + r.verdict + '">';
+    html += line(T(r.nameKey), "h3");
+    if (showKind) html += line(T("val_type_" + r.kind), "small");
+    var verdictText = T("verdict_" + r.verdict);
+    html += '<div class="line"><span class="badge ' + r.verdict + '">' + VERDICT_ICON[r.verdict] + " " + esc(verdictText) + "</span>" + ui.speakBtn(verdictText) + "</div>";
+    var when;
+    if (r.rightNow) when = T("card_now");
+    else if (r.monthsAway === 1) when = T("card_wait1", { month: KS.i18n.monthName(ui.lang(), r.sowMonth - 1) });
+    else when = T("card_wait", { month: KS.i18n.monthName(ui.lang(), r.sowMonth - 1), n: r.monthsAway });
+    html += line(when, "small");
+    r.reasons.forEach(function (x) {
+      html += reasonLine(x);
+    });
+    html +=
+      '<button type="button" class="btn ' + (isChosen ? "chosen" : "primary") + '" data-action="toggleCrop" data-val="' + esc(r.id) + '">' +
+      esc(isChosen ? T("btn_chosen") : T("btn_choose")) +
+      "</button>";
+    return html + "</div>";
+  }
+
+  // does the plant's name (in any of the 3 languages) contain what the farmer typed?
+  function nameMatches(nameKey, q) {
+    var n = KS.i18n.STR[nameKey];
+    if (!n) return false;
+    return ["en", "mr", "hi"].some(function (l) {
+      return typeof n[l] === "string" && n[l].toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  // the list under the search box: the search result over all three kinds, or the plants of the chosen tab
+  function sugResults() {
+    var user = KS.Store.currentUser();
+    var farm = user.farm;
+    var planMonth = ui.state.planMonth || new Date().getMonth() + 1;
+    var chosen = farm.selected || [];
+    function isCh(id) {
+      return chosen.some(function (s) {
+        return s.id === id;
+      });
+    }
+    function run(kind) {
+      var fv = {};
+      Object.keys(farm).forEach(function (k) {
+        fv[k] = farm[k];
+      });
+      fv.type = kind;
+      return KS.engine.recommend(fv, planMonth).map(function (r) {
+        r.kind = kind;
+        return r;
+      });
+    }
+    var q = (ui.state.sugQuery || "").trim().toLowerCase();
+    var html = "";
+    if (q) {
+      var found = [];
+      ["crop", "vegetable", "fruit"].forEach(function (k) {
+        run(k).forEach(function (r) {
+          if (nameMatches(r.nameKey, q)) found.push(r);
+        });
+      });
+      // names that start with the letters come first, then the best-suited
+      function starts(r) {
+        var n = KS.i18n.STR[r.nameKey];
+        return ["en", "mr", "hi"].some(function (l) {
+          return typeof n[l] === "string" && n[l].toLowerCase().indexOf(q) === 0;
+        });
+      }
+      found.sort(function (x, y) {
+        return (starts(y) ? 1 : 0) - (starts(x) ? 1 : 0) || y.score - x.score;
+      });
+      html += '<div class="line"><p class="small">' + esc(found.length ? T("sug_found", { n: found.length }) : T("sug_none")) + "</p>" + ui.speakBtn(found.length ? T("sug_found", { n: found.length }) : T("sug_none")) + "</div>";
+      found.forEach(function (r) {
+        html += planCard(r, isCh(r.id), true);
+      });
+      html += '<button type="button" class="btn" data-action="sugClear">' + esc(T("sug_clear")) + "</button>";
+      return html;
+    }
+    var kind = ui.state.sugKind === "fruit" || ui.state.sugKind === "vegetable" ? ui.state.sugKind : "crop";
+    // a long list is cut to the best 5, but the plants already chosen always show.
+    var SHOW_FIRST = 5;
+    var hidden = 0;
+    run(kind).forEach(function (r, idx) {
+      var ch = isCh(r.id);
+      if (!ui.state.sugAll && idx >= SHOW_FIRST && !ch) {
+        hidden++;
+        return;
+      }
+      html += planCard(r, ch, false);
+    });
+    if (hidden > 0) html += '<button type="button" class="btn" data-action="sugAll">' + esc(T("sug_show_all", { n: hidden })) + "</button>";
+    return html;
+  }
+
   function suggest() {
     var user = KS.Store.currentUser();
     var farm = user.farm;
@@ -507,22 +602,22 @@
     var planMonth = ui.state.planMonth;
     // crops and fruit trees are two tabs on the same farm: nothing is asked again
     var kind = ui.state.sugKind === "fruit" || ui.state.sugKind === "vegetable" ? ui.state.sugKind : "crop";
-    var farmView = {};
-    Object.keys(farm).forEach(function (k) {
-      farmView[k] = farm[k];
-    });
-    farmView.type = kind;
-    var results = KS.engine.recommend(farmView, planMonth);
-    var chosen = farm.selected || [];
 
     var html = '<section class="screen">' + backBtn();
     html += line(T("sug_title"), "h2");
 
+    // one search box for all three kinds: type a few letters, every plant with them in its name shows
+    html +=
+      '<div class="searchrow"><label class="visually-hidden" for="f-search">' + esc(T("sug_search_label")) + '</label>' +
+      '<input id="f-search" class="searchbox" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="🔍 ' + esc(T("sug_search_ph")) +
+      '" value="' + esc(ui.state.sugQuery || "") + '"></div>';
+    var searching = !!(ui.state.sugQuery || "").trim();
+    html += '<div id="sugKinds"' + (searching ? " hidden" : "") + ">";
     html += '<div class="years kinds">';
     ["crop", "vegetable", "fruit"].forEach(function (k) {
       html += '<button type="button" class="chip ' + (k === kind ? "sel" : "") + '" data-action="pickKind" data-val="' + k + '">' + esc(T("val_type_" + k)) + "</button>";
     });
-    html += "</div>";
+    html += "</div></div>";
 
     // when to plant
     html += line(T("sug_month_q"), "small");
@@ -543,40 +638,7 @@
     }
     html += "</div>";
 
-    // one card per plant, best first. A long list is cut to the best 5, but the plants already chosen always show.
-    var SHOW_FIRST = 5;
-    var hidden = 0;
-    results.forEach(function (r, idx) {
-      var isChosen = chosen.some(function (s) {
-        return s.id === r.id;
-      });
-      if (!ui.state.sugAll && idx >= SHOW_FIRST && !isChosen) {
-        hidden++;
-        return;
-      }
-      html += '<div class="card crop ' + r.verdict + '">';
-      html += line(T(r.nameKey), "h3");
-      var verdictText = T("verdict_" + r.verdict);
-      html +=
-        '<div class="line"><span class="badge ' + r.verdict + '">' + VERDICT_ICON[r.verdict] + " " + esc(verdictText) + "</span>" + ui.speakBtn(verdictText) + "</div>";
-      var when;
-      if (r.rightNow) when = T("card_now");
-      else if (r.monthsAway === 1) when = T("card_wait1", { month: KS.i18n.monthName(ui.lang(), r.sowMonth - 1) });
-      else when = T("card_wait", { month: KS.i18n.monthName(ui.lang(), r.sowMonth - 1), n: r.monthsAway });
-      html += line(when, "small");
-      r.reasons.forEach(function (x) {
-        html += reasonLine(x);
-      });
-      html +=
-        '<button type="button" class="btn ' + (isChosen ? "chosen" : "primary") + '" data-action="toggleCrop" data-val="' + esc(r.id) + '">' +
-        esc(isChosen ? T("btn_chosen") : T("btn_choose")) +
-        "</button>";
-      html += "</div>";
-    });
-
-    if (hidden > 0) {
-      html += '<button type="button" class="btn" data-action="sugAll">' + esc(T("sug_show_all", { n: hidden })) + "</button>";
-    }
+    html += '<div id="sugResults">' + sugResults() + "</div>";
     var dateText = KS.i18n.monthName(ui.lang(), KS.crops.dataMonth) + " " + KS.crops.dataYear;
     html += line(T("sug_disclaimer", { date: dateText }), "hint");
     html += "</section>";
@@ -861,6 +923,7 @@
     admin: admin,
     photo: photo,
     library: library,
+    sugResults: sugResults,
     checkin: checkin,
     QUESTIONS: QUESTIONS,
     suggest: suggest,

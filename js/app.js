@@ -626,7 +626,12 @@
         state.planMonth = null;
         state.sugKind = null;
         state.sugAll = false;
+        state.sugQuery = "";
         go("suggest");
+        break;
+      case "sugClear":
+        state.sugQuery = "";
+        render();
         break;
       case "sugAll":
         state.sugAll = true;
@@ -939,6 +944,17 @@
     if (!app) return;
     app.addEventListener("click", onClick);
     app.addEventListener("submit", onSubmit);
+    // search box on the "what should I grow" screen: only the list is redrawn, so the keyboard stays open
+    app.addEventListener("input", function (e) {
+      if (!e.target || e.target.id !== "f-search" || state.screen !== "suggest") return;
+      state.sugQuery = e.target.value;
+      var box = document.getElementById("sugResults");
+      var kinds = document.getElementById("sugKinds");
+      if (!box) return;
+      Speech.stop();
+      box.innerHTML = KS.screens.sugResults();
+      if (kinds) kinds.hidden = !!state.sugQuery.trim();
+    });
     app.addEventListener("change", function (e) {
       if (e.target && e.target.id === "f-photo") onPhotoChosen(e.target);
     });

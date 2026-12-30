@@ -224,3 +224,8 @@ A new screen, "Plant problems and official advice" (dashboard button, and a butt
 ## AI check errors (Day 12)
 
 When "check by AI" fails, the page now jumps to the top and shows a red box with the reason and a short code: 429 (daily limit), 502/503 (Google busy or Worker problem), 413 (photo too big), timeout, or network (no internet or wrong address). If you see no AI button at all, `aiUrl` in `js/config.js` is empty again.
+
+
+## Search on the "what should I grow" screen (Day 13)
+
+One search box over all three kinds (crops, vegetables, fruit trees). Type any letters and every plant with those letters anywhere in its name shows (English, Marathi or Hindi name; capitals and spaces do not matter). "w" shows many, "whe" fewer. Names that start with the letters come first. Each result card says which kind it is and can be chosen or removed right there. Clearing the box brings the three tabs back.

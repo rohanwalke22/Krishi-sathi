@@ -1080,6 +1080,60 @@ async function run() {
   a.act("changeLang");
   a.act("setLang", '[data-val="en"]');
 
+  console.log("9d. Search over all three kinds");
+  a.act("goSuggest");
+  function typeSearch(v) {
+    var el = dom.window.document.getElementById("f-search");
+    el.value = v;
+    el.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+  }
+  function names() { return a.qa("#sugResults .card.crop h3, #sugResults .card.crop .line.h3").length; }
+  check(!!dom.window.document.getElementById("f-search"), "a search box is on the 'what should I grow' screen");
+  typeSearch("w");
+  var nW = a.qa("#sugResults .card.crop").length;
+  check(nW > 5 && !dom.window.document.getElementById("sugKinds").hasAttribute("hidden") === false, "typing 'w' lists many plants and hides the three tabs");
+  typeSearch("whe");
+  var nWhe = a.qa("#sugResults .card.crop").length;
+  check(nWhe >= 1 && nWhe < nW, "'whe' narrows the list (" + nWhe + " < " + nW + ")");
+  check(!!a.q('#sugResults [data-action="toggleCrop"][data-val="wheat"]'), "'whe' finds wheat");
+  check(/Wheat/.test(a.q("#sugResults").textContent), "the card says Wheat");
+  var allHave = Array.prototype.slice.call(a.qa("#sugResults .card.crop")).every(function (c) { return /whe/i.test(c.querySelector(".h3, h3").textContent); });
+  check(allHave, "every plant shown has 'whe' in its name");
+  typeSearch("WHE");
+  check(a.qa("#sugResults .card.crop").length === nWhe, "capital letters work the same");
+  typeSearch("  whe ");
+  check(a.qa("#sugResults .card.crop").length === nWhe, "spaces around the letters are ignored");
+  // crops, vegetables and fruit trees all appear in one search
+  typeSearch("a");
+  var kindsSeen = {};
+  Array.prototype.slice.call(a.qa("#sugResults .card.crop")).forEach(function (c) { kindsSeen[c.querySelectorAll(".line.small, p.small")[0].textContent.trim()] = true; });
+  check(Object.keys(kindsSeen).length >= 3, "a one-letter search shows crops, vegetables and fruit trees together (" + Object.keys(kindsSeen).join(", ") + ")");
+  typeSearch("zzzq");
+  check(a.qa("#sugResults .card.crop").length === 0 && a.text().indexOf("No plant has these letters") !== -1, "no match: a clear message");
+  check(everySpeakerHasText(a), "search results: every speaker has text");
+  typeSearch("whe");
+  a.click('#sugResults [data-action="toggleCrop"][data-val="wheat"]');
+  check(F().selected.some(function (x) { return x.id === "wheat"; }), "a plant can be chosen straight from the search results");
+  check(dom.window.document.getElementById("f-search").value === "whe" && !!a.q('#sugResults [data-action="toggleCrop"][data-val="wheat"]'), "the search stays after choosing");
+  a.click('#sugResults [data-action="toggleCrop"][data-val="wheat"]');
+  check(!F().selected.some(function (x) { return x.id === "wheat"; }), "and removed again");
+  a.act("sugClear");
+  check(dom.window.document.getElementById("f-search").value === "" && a.qa(".card.crop").length >= 5 && !!a.q('[data-action="pickKind"]'), "Clear search brings the tabs back");
+  // other languages: the plant name in Marathi and Hindi
+  a.act("back");
+  a.act("changeLang"); a.act("setLang", '[data-val="mr"]'); a.act("goSuggest");
+  typeSearch("गह");
+  check(!!a.q('#sugResults [data-action="toggleCrop"][data-val="wheat"]'), "Marathi letters 'गह' find wheat (गहू)");
+  a.act("back");
+  a.act("changeLang"); a.act("setLang", '[data-val="hi"]'); a.act("goSuggest");
+  typeSearch("गेह");
+  check(!!a.q('#sugResults [data-action="toggleCrop"][data-val="wheat"]'), "Hindi letters 'गेह' find wheat (गेहूँ)");
+  a.act("back");
+  a.act("changeLang"); a.act("setLang", '[data-val="en"]');
+  a.act("goSuggest");
+  check(dom.window.document.getElementById("f-search").value === "", "opening the screen again starts with an empty search");
+  a.act("back");
+
   console.log("10. Logout and login");
   a.act("logout");
   check(a.text().indexOf("Welcome") !== -1, "back to welcome after logout");
