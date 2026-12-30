@@ -789,19 +789,20 @@ async function run() {
     if (a.q('[data-action="phAgain"]')) a.act("phAgain");
     else if (!a.q("#f-photo")) a.act("back");
   }
-  async function aiError(mode, text, why) {
+  async function aiError(mode, text, why, code) {
     freshPhoto();
     await choosePhoto();
     dom.window.__ai.mode = mode;
     a.act("phAi");
     await sleep(80);
     check(a.text().indexOf(text) !== -1, why);
+    if (code) check(a.text().indexOf("Reason code: " + code) !== -1 && !!a.q(".err[role=alert]"), why + ": a red box with the reason code is shown (" + code + ")");
     check(a.text().indexOf("Take a photo of the problem") !== -1 && a.q("img.preview") !== null && !!a.q('[data-action="phAi"]'), why + ": back on the photo screen, photo kept");
   }
   var before = a.store().users["9876543210"].photochecks.length;
-  await aiError("limit", "The free AI limit for today is used up.", "limit reached");
-  await aiError("busy", "The AI could not look at the photo now.", "AI error");
-  await aiError("net", "The AI could not be reached. Check your internet", "no internet");
+  await aiError("limit", "The free AI limit for today is used up.", "limit reached", "429");
+  await aiError("busy", "The AI could not look at the photo now.", "AI error", "502");
+  await aiError("net", "The AI could not be reached. Check your internet", "no internet", "network");
   await aiError("notplant", "This does not look like a plant photo.", "not a plant");
   await aiError("unclear", "The photo is not clear enough.", "unclear photo");
   await aiError("garbage", "The AI could not look at the photo now.", "an answer that cannot be used");
@@ -1028,9 +1029,12 @@ async function run() {
   check(!a.q('[data-action="libCrop"][data-val="okra"]'), "a plant without a guide (okra) is not listed");
   a.act("libCrop", '[data-val="soybean"]');
   check(a.qa('[data-action="libItem"]').length === 5, "soybean shows its 5 known problems");
+  check(a.qa('[data-action="libItem"] img.libthumb').length >= 4, "the list shows a small photo next to each problem that has one");
   a.act("libItem", '[data-val="soy_tobacco"]');
   check(a.text().indexOf("Chlorantraniliprole 18.5% SC") !== -1 && a.text().indexOf("150 ml per hectare") !== -1, "official product and dose from the guide are shown");
   check(/Source: .*Soybean, page \d+/.test(a.text()), "the source and page are shown");
+  check(!!a.q("img.libimg") && /images\/lib\/soy_tobacco\.jpg$/.test(a.q("img.libimg").getAttribute("src")) && a.q("img.libimg").getAttribute("alt").indexOf("Tobacco") !== -1, "the problem page shows an example photo with alt text");
+  check(/Example photo\. Source: .*Soybean, page 50/.test(a.text()), "the photo credit with source and page is shown");
   check(a.text().indexOf("Confirm with your KVK") !== -1 && a.text().indexOf("banned or restricted") !== -1, "the warning and the banned-products note are shown");
   check(a.text().toLowerCase().indexOf("triazophos") === -1, "triazophos (banned) is not shown");
   check(everySpeakerHasText(a), "every line has a speaker button with text");

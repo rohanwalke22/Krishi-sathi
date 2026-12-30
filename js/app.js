@@ -398,10 +398,12 @@
 
   var aiToken = 0;
 
-  function aiFail(key) {
+  function aiFail(key, code) {
     state.ph.phase = "photo";
     state.ph.aiError = key;
+    state.ph.aiCode = code || null;
     render();
+    window.scrollTo(0, 0);
   }
 
   // send the photo to the AI (through the Worker) and show what comes back
@@ -410,18 +412,20 @@
     if (!ph.file) return;
     var token = ++aiToken;
     ph.aiError = null;
+    ph.aiCode = null;
     ph.phase = "aiWait";
     render();
+    window.scrollTo(0, 0);
     var crop = ph.cropId ? KS.crops.get(ph.cropId) : null;
     KS.ai
       .ask({ file: ph.file, lang: ui.lang(), crop: crop ? KS.i18n.STR[crop.nameKey].en : "" })
       .then(function (r) {
         if (token !== aiToken || state.screen !== "photo" || state.ph !== ph || ph.phase !== "aiWait") return;
         if (!r.ok) {
-          return aiFail({ net: "ai_err_net", limit: "ai_err_limit", busy: "ai_err_busy", toobig: "ai_err_big", bad: "ai_err_busy" }[r.error] || "ai_err_busy");
+          return aiFail({ net: "ai_err_net", limit: "ai_err_limit", busy: "ai_err_busy", toobig: "ai_err_big", bad: "ai_err_busy" }[r.error] || "ai_err_busy", r.code || r.error);
         }
-        if (r.result.notPlant) return aiFail("ai_notplant");
-        if (r.result.unclear) return aiFail("ai_unclear");
+        if (r.result.notPlant) return aiFail("ai_notplant", "");
+        if (r.result.unclear) return aiFail("ai_unclear", "");
         ph.ai = r.result;
         ph.phase = "aiResult";
         Store.addPhotoCheck({

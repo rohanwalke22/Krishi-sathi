@@ -340,12 +340,34 @@
       if (!items.length) html += libLine(L.ui(lg, "none"), "");
       items.forEach(function (p) {
         var tag = L.ui(lg, p.kind === "pest" ? "pest" : "disease");
-        html += ui.optRow(L.pick(p.name, lg) + " (" + tag + ")", { action: "libItem", val: p.id }, false);
+        var label = L.pick(p.name, lg) + " (" + tag + ")";
+        html +=
+          '<div class="optrow"><button type="button" class="opt libopt" data-action="libItem" data-val="' +
+          esc(p.id) +
+          '">' +
+          (p.img
+            ? '<img class="libthumb" src="' + esc(p.img.file) + '" alt="' + esc(L.ui(lg, "photo_alt", { name: L.pick(p.name, lg) })) + '" loading="lazy">'
+            : '<span class="libthumb libnone" aria-hidden="true">🌿</span>') +
+          '<span class="libname">' +
+          esc(label) +
+          "</span></button>" +
+          ui.speakBtn(label) +
+          "</div>";
       });
     } else {
       var P = L.get(lib.itemId);
       html += libLine(L.pick(P.name, lg), "h3");
       html += libLine(L.ui(lg, P.kind === "pest" ? "pest" : "disease"), "small");
+      if (P.img) {
+        var isrc = L.SOURCES[P.img.doc];
+        html +=
+          '<figure class="libphoto"><img class="preview libimg" src="' +
+          esc(P.img.file) +
+          '" alt="' +
+          esc(L.ui(lg, "photo_alt", { name: L.pick(P.name, lg) })) +
+          '" loading="lazy">';
+        html += "<figcaption>" + esc(L.ui(lg, "photo_credit", { doc: isrc.title, page: P.img.page })) + "</figcaption></figure>";
+      }
       html += '<div class="card"><div class="cardtitle">' + esc(L.ui(lg, "look")) + "</div>" + libLine(L.pick(P.look, lg), "") + "</div>";
       html += '<div class="card advice do"><div class="cardtitle">' + esc(L.ui(lg, "first")) + "</div>";
       P.steps.forEach(function (k) {
@@ -742,7 +764,11 @@
       var aiOn = KS.ai && KS.ai.enabled();
       html += line(T(aiOn ? "ph_private_ai" : "ph_private"), "hint");
       html += line(T(aiOn ? "ph_honest_ai" : "ph_honest"), "small");
-      if (ph.aiError) html += '<div class="line"><p class="voice-status" role="alert">' + esc(T(ph.aiError)) + "</p>" + ui.speakBtn(T(ph.aiError)) + "</div>";
+      if (ph.aiError) {
+        html += '<div class="err" role="alert"><p>' + esc(T(ph.aiError)) + "</p>" + ui.speakBtn(T(ph.aiError));
+        if (ph.aiCode) html += '<p class="small">' + esc(T("ai_code", { c: ph.aiCode })) + "</p>";
+        html += "</div>";
+      }
       if (aiOn && ph.photoUrl) {
         html += '<div class="optrow"><button type="button" class="opt primary" data-action="phAi">🤖 ' + esc(T("ai_ask")) + "</button>" + ui.speakBtn(T("ai_ask")) + "</div>";
         html += ui.btn(T("ph_guided"), "phContinue", "");

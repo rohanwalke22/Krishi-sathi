@@ -86,5 +86,27 @@ Object.keys(L.CROPS).forEach(function (cid) { L.CROPS[cid].forEach(function (pid
 // 6. the sources are the government's own guides
 Object.keys(L.SOURCES).forEach(function (k) { check(/^https:\/\/(www\.)?niphm\.gov\.in\/IPMPackages\//.test(L.SOURCES[k].url), "source " + k + " is a NIPHM IPM package"); });
 
+// 7. photos: every image exists, is a real JPEG, is small, and points at a real source and page
+var FS = require("fs"), PATH = require("path");
+var nImg = 0;
+Object.keys(L.PROBLEMS).forEach(function (pid) {
+  var im = L.PROBLEMS[pid].img;
+  if (!im) return;
+  nImg++;
+  var fp = PATH.join(__dirname, "..", im.file);
+  check(FS.existsSync(fp), "photo exists " + pid);
+  if (FS.existsSync(fp)) {
+    var b = FS.readFileSync(fp);
+    check(b[0] === 0xff && b[1] === 0xd8, "photo is a JPEG " + pid);
+    check(b.length > 3000 && b.length < 90000, "photo size ok " + pid + " (" + b.length + ")");
+  }
+  check(!!L.SOURCES[im.doc], "photo source " + pid);
+  check(im.page > 0 && im.page < 200, "photo page " + pid);
+  var sw = FS.readFileSync(PATH.join(__dirname, "..", "sw.js"), "utf8");
+  check(sw.indexOf('"' + im.file + '"') >= 0, "photo is cached by sw.js " + pid);
+});
+check(nImg >= 28, "at least 28 problems have a photo (" + nImg + ")");
+check(L.ui("mr", "photo_credit", { doc: "X", page: 3 }).indexOf("X") >= 0, "photo credit text");
+
 console.log("\n" + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

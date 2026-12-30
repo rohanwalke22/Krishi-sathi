@@ -204,7 +204,12 @@
     "page": 25
    }
   ],
-  "doc": "soybean"
+  "doc": "soybean",
+  "img": {
+   "file": "images/lib/soy_tobacco.jpg",
+   "doc": "soybean",
+   "page": 50
+  }
  },
  "soy_girdle": {
   "id": "soy_girdle",
@@ -232,7 +237,12 @@
     "page": 25
    }
   ],
-  "doc": "soybean"
+  "doc": "soybean",
+  "img": {
+   "file": "images/lib/soy_girdle.jpg",
+   "doc": "soybean",
+   "page": 50
+  }
  },
  "soy_collar": {
   "id": "soy_collar",
@@ -261,7 +271,12 @@
     "page": 26
    }
   ],
-  "doc": "soybean"
+  "doc": "soybean",
+  "img": {
+   "file": "images/lib/soy_collar.jpg",
+   "doc": "soybean",
+   "page": 51
+  }
  },
  "soy_mosaic": {
   "id": "soy_mosaic",
@@ -282,7 +297,12 @@
    "variety"
   ],
   "chems": [],
-  "doc": "soybean"
+  "doc": "soybean",
+  "img": {
+   "file": "images/lib/soy_mosaic.jpg",
+   "doc": "soybean",
+   "page": 51
+  }
  },
  "tur_wilt": {
   "id": "tur_wilt",
@@ -370,7 +390,12 @@
     "page": 25
    }
   ],
-  "doc": "tur"
+  "doc": "tur",
+  "img": {
+   "file": "images/lib/tur_borer.jpg",
+   "doc": "tur",
+   "page": 29
+  }
  },
  "tur_podfly": {
   "id": "tur_podfly",
@@ -398,7 +423,12 @@
     "page": 25
    }
   ],
-  "doc": "tur"
+  "doc": "tur",
+  "img": {
+   "file": "images/lib/tur_podfly.jpg",
+   "doc": "tur",
+   "page": 30
+  }
  },
  "tur_sterility": {
   "id": "tur_sterility",
@@ -463,7 +493,12 @@
     "page": 27
    }
   ],
-  "doc": "gram"
+  "doc": "gram",
+  "img": {
+   "file": "images/lib/gram_borer.jpg",
+   "doc": "tur",
+   "page": 29
+  }
  },
  "gram_wilt": {
   "id": "gram_wilt",
@@ -492,7 +527,12 @@
     "page": 27
    }
   ],
-  "doc": "gram"
+  "doc": "gram",
+  "img": {
+   "file": "images/lib/gram_wilt.jpg",
+   "doc": "gram",
+   "page": 53
+  }
  },
  "gram_ascochyta": {
   "id": "gram_ascochyta",
@@ -513,7 +553,12 @@
    "timely"
   ],
   "chems": [],
-  "doc": "gram"
+  "doc": "gram",
+  "img": {
+   "file": "images/lib/gram_ascochyta.jpg",
+   "doc": "gram",
+   "page": 53
+  }
  },
  "wheat_rust": {
   "id": "wheat_rust",
@@ -548,7 +593,12 @@
     "page": 29
    }
   ],
-  "doc": "wheat"
+  "doc": "wheat",
+  "img": {
+   "file": "images/lib/wheat_rust.jpg",
+   "doc": "wheat",
+   "page": 56
+  }
  },
  "wheat_smut": {
   "id": "wheat_smut",
@@ -611,7 +661,12 @@
     "page": 25
    }
   ],
-  "doc": "wheat"
+  "doc": "wheat",
+  "img": {
+   "file": "images/lib/wheat_termite.jpg",
+   "doc": "wheat",
+   "page": 37
+  }
  },
  "tom_blight": {
   "id": "tom_blight",
@@ -641,7 +696,12 @@
     "page": 29
    }
   ],
-  "doc": "tomato"
+  "doc": "tomato",
+  "img": {
+   "file": "images/lib/tom_blight.jpg",
+   "doc": "tomato",
+   "page": 63
+  }
  },
  "tom_borer": {
   "id": "tom_borer",
@@ -692,7 +752,12 @@
     "page": 34
    }
   ],
-  "doc": "tomato"
+  "doc": "tomato",
+  "img": {
+   "file": "images/lib/tom_borer.jpg",
+   "doc": "tomato",
+   "page": 49
+  }
  },
  "tom_curl": {
   "id": "tom_curl",
@@ -772,7 +837,12 @@
     "page": 36
    }
   ],
-  "doc": "cotton"
+  "doc": "cotton",
+  "img": {
+   "file": "images/lib/cot_bollworm.jpg",
+   "doc": "cotton",
+   "page": 88
+  }
  },
  "cot_whitefly": {
   "id": "cot_whitefly",
@@ -801,7 +871,12 @@
     "page": 37
    }
   ],
-  "doc": "cotton"
+  "doc": "cotton",
+  "img": {
+   "file": "images/lib/cot_whitefly.jpg",
+   "doc": "cotton",
+   "page": 87
+  }
  },
  "cot_blight": {
   "id": "cot_blight",
@@ -830,7 +905,12 @@
     "page": 43
    }
   ],
-  "doc": "cotton"
+  "doc": "cotton",
+  "img": {
+   "file": "images/lib/cot_blight.jpg",
+   "doc": "cotton",
+   "page": 89
+  }
  },
  "cot_leafspot": {
   "id": "cot_leafspot",
@@ -859,7 +939,12 @@
     "page": 43
    }
   ],
-  "doc": "cotton"
+  "doc": "cotton",
+  "img": {
+   "file": "images/lib/cot_leafspot.jpg",
+   "doc": "cotton",
+   "page": 89
+  }
  },
  "cot_rootrot": {
   "id": "cot_rootrot",
@@ -888,7 +973,12 @@
     "page": 44
    }
   ],
-  "doc": "cotton"
+  "doc": "cotton",
+  "img": {
+   "file": "images/lib/cot_rootrot.jpg",
+   "doc": "cotton",
+   "page": 89
+  }
  },
  "onion_blotch": {
   "id": "onion_blotch",
@@ -918,7 +1008,12 @@
     "page": 26
    }
   ],
-  "doc": "onion"
+  "doc": "onion",
+  "img": {
+   "file": "images/lib/onion_blotch.jpg",
+   "doc": "onion",
+   "page": 41
+  }
  },
  "onion_thrips": {
   "id": "onion_thrips",
@@ -946,7 +1041,12 @@
     "page": 24
    }
   ],
-  "doc": "onion"
+  "doc": "onion",
+  "img": {
+   "file": "images/lib/onion_thrips.jpg",
+   "doc": "onion",
+   "page": 36
+  }
  },
  "onion_downy": {
   "id": "onion_downy",
@@ -968,7 +1068,12 @@
    "seed"
   ],
   "chems": [],
-  "doc": "onion"
+  "doc": "onion",
+  "img": {
+   "file": "images/lib/onion_downy.jpg",
+   "doc": "onion",
+   "page": 46
+  }
  },
  "pom_bacterial": {
   "id": "pom_bacterial",
@@ -1017,7 +1122,12 @@
     "page": 27
    }
   ],
-  "doc": "pomegranate"
+  "doc": "pomegranate",
+  "img": {
+   "file": "images/lib/pom_spot.jpg",
+   "doc": "pomegranate",
+   "page": 42
+  }
  },
  "pom_anthracnose": {
   "id": "pom_anthracnose",
@@ -1038,7 +1148,12 @@
    "destroy"
   ],
   "chems": [],
-  "doc": "pomegranate"
+  "doc": "pomegranate",
+  "img": {
+   "file": "images/lib/pom_anthracnose.jpg",
+   "doc": "pomegranate",
+   "page": 42
+  }
  },
  "ban_sigatoka": {
   "id": "ban_sigatoka",
@@ -1074,7 +1189,12 @@
     "page": 25
    }
   ],
-  "doc": "banana"
+  "doc": "banana",
+  "img": {
+   "file": "images/lib/ban_sigatoka.jpg",
+   "doc": "banana",
+   "page": 38
+  }
  },
  "ban_moko": {
   "id": "ban_moko",
@@ -1095,7 +1215,12 @@
    "destroy"
   ],
   "chems": [],
-  "doc": "banana"
+  "doc": "banana",
+  "img": {
+   "file": "images/lib/ban_moko.jpg",
+   "doc": "banana",
+   "page": 39
+  }
  },
  "ban_bunchy": {
   "id": "ban_bunchy",
@@ -1144,7 +1269,12 @@
     "page": 27
    }
   ],
-  "doc": "ber"
+  "doc": "ber",
+  "img": {
+   "file": "images/lib/ber_mildew.jpg",
+   "doc": "ber",
+   "page": 47
+  }
  },
  "ber_leafspot": {
   "id": "ber_leafspot",
@@ -1200,7 +1330,12 @@
     "page": 27
    }
   ],
-  "doc": "rice"
+  "doc": "rice",
+  "img": {
+   "file": "images/lib/rice_blast.jpg",
+   "doc": "rice",
+   "page": 50
+  }
  },
  "rice_sheath": {
   "id": "rice_sheath",
@@ -1236,7 +1371,12 @@
     "page": 27
    }
   ],
-  "doc": "rice"
+  "doc": "rice",
+  "img": {
+   "file": "images/lib/rice_sheath.jpg",
+   "doc": "rice",
+   "page": 50
+  }
  },
  "rice_bph": {
   "id": "rice_bph",
@@ -1265,7 +1405,12 @@
     "page": 26
    }
   ],
-  "doc": "rice"
+  "doc": "rice",
+  "img": {
+   "file": "images/lib/rice_bph.jpg",
+   "doc": "rice",
+   "page": 51
+  }
  },
  "rice_borer": {
   "id": "rice_borer",
@@ -1294,7 +1439,12 @@
     "page": 26
    }
   ],
-  "doc": "rice"
+  "doc": "rice",
+  "img": {
+   "file": "images/lib/rice_borer.jpg",
+   "doc": "rice",
+   "page": 51
+  }
  },
  "pul_borer": {
   "id": "pul_borer",
@@ -1474,6 +1624,16 @@
   "en": "Only plants with a checked official guide are listed.",
   "mr": "फक्त ज्यांचे तपासलेले अधिकृत मार्गदर्शक आहे तीच पिके दाखवली आहेत.",
   "hi": "सिर्फ वही फसलें दिखाई गई हैं जिनकी जाँची हुई सरकारी मार्गदर्शिका है।"
+ },
+ "photo_credit": {
+  "en": "Example photo. Source: {doc}, page {page}. Your plant may look a little different.",
+  "mr": "उदाहरणासाठी फोटो. स्रोत: {doc}, पान {page}. तुमच्या पिकावर थोडे वेगळे दिसू शकते.",
+  "hi": "उदाहरण की फोटो। स्रोत: {doc}, पृष्ठ {page}। आपके पौधे पर थोड़ा अलग दिख सकता है।"
+ },
+ "photo_alt": {
+  "en": "Example photo: {name}",
+  "mr": "उदाहरणाचा फोटो: {name}",
+  "hi": "उदाहरण की फोटो: {name}"
  },
  "look": {
   "en": "What it looks like",

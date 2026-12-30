@@ -181,9 +181,9 @@
           .then(
             function (res) {
               clearTimeout(timer);
-              if (res.status === 429) return { ok: false, error: "limit" };
-              if (res.status === 413) return { ok: false, error: "toobig" };
-              if (!res.ok) return { ok: false, error: "busy" };
+              if (res.status === 429) return { ok: false, error: "limit", code: 429 };
+              if (res.status === 413) return { ok: false, error: "toobig", code: 413 };
+              if (!res.ok) return { ok: false, error: "busy", code: res.status };
               return res.json().then(
                 function (j) {
                   var r = j && j.ok ? sanitize(j.result) : null;
@@ -194,9 +194,9 @@
                 }
               );
             },
-            function () {
+            function (e) {
               clearTimeout(timer);
-              return { ok: false, error: "net" };
+              return { ok: false, error: "net", code: e && e.name === "AbortError" ? "timeout" : "network" };
             }
           );
       },
