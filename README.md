@@ -215,3 +215,12 @@ A new screen, "Plant problems and official advice" (dashboard button, and a butt
 - **Written by Claude, not from the PDFs:** the "what it looks like" text and the general first steps. Please have an agriculture officer check them. Marathi and Hindi are not checked by a native speaker.
 - **The AI photo check is unchanged:** it still never names a product. The library is a separate, browsable page. The farmer compares the photo with the listed problems. It does not "match" the photo automatically.
 - **Known limits:** the guides are 2014-2019 and registrations change; they list no spray for some problems (the screen says so); doses were not converted from per hectare to per acre; only 13 plants are covered. To add more plants, download the NIPHM PDF, ask Claude to add its problems and regenerate `js/library.js`.
+
+
+## Photos in the problem library (Day 12)
+
+30 of the 41 problems show an example photo (`images/lib/<problem id>.jpg`, about 13 KB each). The photos are cut from the government NIPHM IPM guides (the plates and the "damage symptoms" pictures) and every photo shows its source guide and page. Problems without a clear, labelled photo in the guide have none (soybean rust, pigeon pea wilt and sterility mosaic, tomato leaf curl, wheat loose smut, pomegranate bacterial blight, banana bunchy top, ber leaf spot and the three black/green gram problems). The photos are examples only: the plant may look a little different. The gram pod borer uses the same Helicoverpa caterpillar photo as the pigeon pea one.
+
+## AI check errors (Day 12)
+
+When "check by AI" fails, the page now jumps to the top and shows a red box with the reason and a short code: 429 (daily limit), 502/503 (Google busy or Worker problem), 413 (photo too big), timeout, or network (no internet or wrong address). If you see no AI button at all, `aiUrl` in `js/config.js` is empty again.
