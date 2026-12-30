@@ -1029,6 +1029,8 @@ async function run() {
   check(!a.q('[data-action="libCrop"][data-val="okra"]'), "a plant without a guide (okra) is not listed");
   a.act("libCrop", '[data-val="soybean"]');
   check(a.qa('[data-action="libItem"]').length === 5, "soybean shows its 5 known problems");
+  check(!!a.q('a.govbtn[href="https://niphm.gov.in/IPMPackages/Soyabean.pdf"]') && a.q("a.govbtn").getAttribute("target") === "_blank" && /noopener/.test(a.q("a.govbtn").getAttribute("rel")), "the plant's list shows the link to the official government PDF (opens in a new tab)");
+  check(a.text().indexOf("banned or restricted in India. We have left them out") !== -1, "and says that banned or restricted products are left out");
   check(a.qa('[data-action="libItem"] img.libthumb').length >= 4, "the list shows a small photo next to each problem that has one");
   a.act("libItem", '[data-val="soy_tobacco"]');
   check(a.text().indexOf("Chlorantraniliprole 18.5% SC") !== -1 && a.text().indexOf("150 ml per hectare") !== -1, "official product and dose from the guide are shown");

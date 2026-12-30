@@ -319,6 +319,21 @@
     var txt = KS.library.ui(ui.lang(), "from_photo");
     return '<div class="optrow"><button type="button" class="opt" data-action="libFromPhoto">' + esc(txt) + "</button>" + ui.speakBtn(txt) + "</div>";
   }
+  // link to the official guide (PDF) of the plant, with the note about products we left out
+  function govLink(docKey, lg) {
+    var src = docKey && KS.library.SOURCES[docKey];
+    if (!src) return "";
+    var note = KS.library.ui(lg, "gov_note");
+    return (
+      '<div class="card govlink">' +
+      libLine(KS.library.ui(lg, "gov_link"), "small") +
+      '<a class="btn primary govbtn" href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer">📄 ' + esc(src.title) + " — " + esc(KS.library.ui(lg, "gov_open")) + "</a>" +
+      '<p class="credit govurl">' + esc(src.url) + "</p>" +
+      libLine(note, "hint") +
+      "</div>"
+    );
+  }
+
   function library() {
     var L = KS.library;
     var lg = ui.lang();
@@ -338,6 +353,7 @@
       html += libLine(L.ui(lg, "see_more"), "small");
       var items = L.list(lib.cropId);
       if (!items.length) html += libLine(L.ui(lg, "none"), "");
+      html += govLink(items.length ? items[0].doc : null, lg);
       items.forEach(function (p) {
         var tag = L.ui(lg, p.kind === "pest" ? "pest" : "disease");
         var label = L.pick(p.name, lg) + " (" + tag + ")";
@@ -389,6 +405,7 @@
       }
       html += libLine(L.ui(lg, "warn"), "hint");
       html += "</div>";
+      html += govLink(P.doc, lg);
       html += ui.btn(L.ui(lg, "back_list"), "libList", "primary");
     }
     html += "</section>";

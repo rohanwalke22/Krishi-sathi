@@ -1635,6 +1635,21 @@
   "mr": "उदाहरणाचा फोटो: {name}",
   "hi": "उदाहरण की फोटो: {name}"
  },
+ "gov_link": {
+  "en": "Official government guide for this plant (NIPHM, Government of India):",
+  "mr": "या पिकासाठी अधिकृत सरकारी मार्गदर्शक (NIPHM, भारत सरकार):",
+  "hi": "इस फसल के लिए सरकारी मार्गदर्शिका (NIPHM, भारत सरकार):"
+ },
+ "gov_open": {
+  "en": "Open the guide (PDF)",
+  "mr": "मार्गदर्शक उघडा (PDF)",
+  "hi": "मार्गदर्शिका खोलें (PDF)"
+ },
+ "gov_note": {
+  "en": "Some pesticides and other products named in this guide are now banned or restricted in India. We have left them out of the advice on our pages. Please do not use them, even though the guide still lists them.",
+  "mr": "या मार्गदर्शकात नमूद केलेली काही कीटकनाशके आणि इतर उत्पादने आता भारतात बंदी किंवा मर्यादित वापराची आहेत. आम्ही ती आमच्या पानांवरील सल्ल्यातून वगळली आहेत. मार्गदर्शकात अजूनही दिसत असली तरी कृपया ती वापरू नका.",
+  "hi": "इस मार्गदर्शिका में बताए गए कुछ कीटनाशक और अन्य उत्पाद अब भारत में प्रतिबंधित या सीमित हैं। हमने उन्हें अपने पन्नों की सलाह से हटा दिया है। मार्गदर्शिका में अब भी दिखें तो भी कृपया उनका उपयोग न करें।"
+ },
  "look": {
   "en": "What it looks like",
   "mr": "कसे दिसते",

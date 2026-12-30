@@ -283,3 +283,6 @@ label.camera { display: flex; align-items: center; justify-content: center; text
 .searchbox { width: 100%; box-sizing: border-box; font-size: 18px; padding: 14px 16px; border: 2px solid var(--green); border-radius: var(--radius); background: #fff; color: inherit; }
 .searchbox:focus { outline: 3px solid var(--green-soft); }
 [hidden] { display: none !important; }
+
+.govlink .govbtn { display: block; text-align: center; text-decoration: none; margin: 8px 0; }
+.govurl { word-break: break-all; }

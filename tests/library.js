@@ -108,5 +108,6 @@ Object.keys(L.PROBLEMS).forEach(function (pid) {
 check(nImg >= 28, "at least 28 problems have a photo (" + nImg + ")");
 check(L.ui("mr", "photo_credit", { doc: "X", page: 3 }).indexOf("X") >= 0, "photo credit text");
 
+["gov_link", "gov_open", "gov_note"].forEach(function (k) { LANGS.forEach(function (l) { check(L.UI[k] && L.UI[k][l].length > 10, "ui " + k + " " + l); }); });
 console.log("\n" + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);
