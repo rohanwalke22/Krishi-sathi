@@ -229,3 +229,14 @@ When "check by AI" fails, the page now jumps to the top and shows a red box with
 ## Search on the "what should I grow" screen (Day 13)
 
 One search box over all three kinds (crops, vegetables, fruit trees). Type any letters and every plant with those letters anywhere in its name shows (English, Marathi or Hindi name; capitals and spaces do not matter). "w" shows many, "whe" fewer. Names that start with the letters come first. Each result card says which kind it is and can be chosen or removed right there. Clearing the box brings the three tabs back.
+
+## Ten more official guides (Day 15)
+
+Added the NIPHM guides for Brinjal, Chilli, Groundnut, Maize, Sugarcane, Potato, Okra, Cabbage and Cauliflower, Grapes and Mango.
+- The library now has 89 problems over 24 plant ids, with 65 example photos cut from the guides (credit and page shown under each photo).
+- Spray lines are copied only from the guide text (each quote is checked against the PDF by the generator). Banned or restricted products are removed.
+- Mango, Maize and Cabbage/Cauliflower guides mostly list banned or restricted products, so those plants show few or no spray lines (steps, description and photos only).
+- Some problems have no clear labelled photo in the guide; they show a leaf icon instead.
+- Doses are as written in each guide (per acre or per hectare). Guides are from 2014-2019, so product registrations may have changed.
+- Marathi/Hindi texts and "what it looks like" texts were written by Claude and are not yet expert-reviewed.
+- After every upload of the zip, set `aiUrl` again in `js/config.js`. Upload `images/lib` too.

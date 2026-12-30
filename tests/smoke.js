@@ -1026,7 +1026,7 @@ async function run() {
   console.log("9c. Plant problems and official advice");
   a.act("goLibrary");
   check(a.text().indexOf("Plant problems and official advice") !== -1 && !!a.q('[data-action="libCrop"][data-val="soybean"]'), "library opens from the dashboard and lists plants with a checked guide");
-  check(!a.q('[data-action="libCrop"][data-val="okra"]'), "a plant without a guide (okra) is not listed");
+  check(!a.q('[data-action="libCrop"][data-val="tulsi"]'), "a plant without a guide (tulsi) is not listed");
   a.act("libCrop", '[data-val="soybean"]');
   check(a.qa('[data-action="libItem"]').length === 5, "soybean shows its 5 known problems");
   check(!!a.q('a.govbtn[href="https://niphm.gov.in/IPMPackages/Soyabean.pdf"]') && a.q("a.govbtn").getAttribute("target") === "_blank" && /noopener/.test(a.q("a.govbtn").getAttribute("rel")), "the plant's list shows the link to the official government PDF (opens in a new tab)");

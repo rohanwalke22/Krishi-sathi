@@ -25,7 +25,7 @@ var shown = JSON.stringify(L.PROBLEMS).toLowerCase();
 MUST_BLOCK.forEach(function (n) { check(shown.indexOf(n) === -1, "no problem entry mentions " + n); });
 
 // 2. every product is on the short list of products we checked, has a source page and a doc
-var ALLOWED = ["chlorantraniliprole", "indoxacarb", "emamectin", "spinosad", "lambda-cyhalothrin", "thiamethoxam", "imidacloprid", "hexaconazole", "propiconazole", "tebuconazole", "difenoconazole", "azoxystrobin", "carboxin", "trichoderma", "azadirachtin", "neem", "bacillus", "hanpv", "beauveria", "verticillium", "carbendazim", "tricyclazole", "cartap", "propineb", "copper oxychloride"];
+var ALLOWED = ["chlorantraniliprole", "indoxacarb", "emamectin", "spinosad", "lambda-cyhalothrin", "thiamethoxam", "imidacloprid", "hexaconazole", "propiconazole", "tebuconazole", "difenoconazole", "azoxystrobin", "carboxin", "trichoderma", "azadirachtin", "neem", "bacillus", "hanpv", "slnpv", "beauveria", "verticillium", "carbendazim", "tricyclazole", "cartap", "propineb", "copper oxychloride"];
 var nChem = 0;
 Object.keys(L.PROBLEMS).forEach(function (id) {
   var p = L.PROBLEMS[id];
@@ -59,7 +59,7 @@ Object.keys(L.PROBLEMS).forEach(function (id) {
   check(p.steps.length >= 1, id + " has first steps");
   p.steps.forEach(function (k) { check(!!L.STEPS[k], id + " step " + k + " exists"); });
 });
-check(nProb === 41, "41 problems (" + nProb + ")");
+check(nProb === 89, "89 problems (" + nProb + ")");
 Object.keys(L.STEPS).forEach(function (k) {
   LANGS.forEach(function (l) { check(L.STEPS[k][l] && L.STEPS[k][l].length > 10, "step " + k + " " + l); });
   ["mr", "hi"].forEach(function (l) { check(DEVA.test(L.STEPS[k][l]), "step " + k + " " + l + " is Devanagari"); });
@@ -80,7 +80,7 @@ Object.keys(L.CROPS).forEach(function (cid) {
   check(!!KS.crops.get(cid), "plant " + cid + " exists in crops.js");
   check(L.has(cid) && L.list(cid).length === L.CROPS[cid].length, cid + " list");
 });
-check(!L.has("okra") && L.list("okra").length === 0, "a plant without a guide has no entries");
+check(!L.has("tulsi") && L.list("tulsi").length === 0, "a plant without a guide has no entries");
 Object.keys(L.CROPS).forEach(function (cid) { L.CROPS[cid].forEach(function (pid) { check(!!L.PROBLEMS[pid], "problem " + pid + " exists"); }); });
 
 // 6. the sources are the government's own guides
