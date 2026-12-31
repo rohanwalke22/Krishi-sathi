@@ -240,3 +240,12 @@ Added the NIPHM guides for Brinjal, Chilli, Groundnut, Maize, Sugarcane, Potato,
 - Doses are as written in each guide (per acre or per hectare). Guides are from 2014-2019, so product registrations may have changed.
 - Marathi/Hindi texts and "what it looks like" texts were written by Claude and are not yet expert-reviewed.
 - After every upload of the zip, set `aiUrl` again in `js/config.js`. Upload `images/lib` too.
+
+## Ten more official guides (Day 16)
+
+Added the NIPHM guides for Mustard, Guava, Citrus (lemon, orange, mosambi), Pearl millet (bajra), Sorghum (jowar), Fenugreek (methi), Fig, Amla, Curry leaf and Jackfruit.
+- The library now has 152 problems over 41 plant ids, with 104 example photos from the guides (credit and page shown under each).
+- Guava, Fig, Amla, Jackfruit, Fenugreek and Mustard sawfly show no spray lines: the guides list only banned products, neem, natural enemies or nothing. They show steps, description and photos.
+- Allowed lines are only quoted from the guide text (checked against the PDF by the generator): e.g. imidacloprid / thiamethoxam for citrus psylla, seed treatments for bajra and jowar, NPV and neem for jowar.
+- Marathi/Hindi and "what it looks like" texts are written by Claude and not yet expert-reviewed. Guides are 2014-2019, so product registrations may have changed.
+- Cache name is now krishi-sathi-v20. After every upload of the zip, set `aiUrl` again in `js/config.js`, and upload `images/lib` too.

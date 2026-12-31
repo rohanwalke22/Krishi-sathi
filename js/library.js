@@ -95,6 +95,46 @@
  "mango": {
   "title": "AESA based IPM package for Mango",
   "url": "https://niphm.gov.in/IPMPackages/Mango.pdf"
+ },
+ "mustard": {
+  "title": "AESA based IPM package for Mustard/Rapeseed",
+  "url": "https://www.niphm.gov.in/IPMPackages/Mustard.pdf"
+ },
+ "guava": {
+  "title": "AESA based IPM package for Guava",
+  "url": "https://niphm.gov.in/IPMPackages/Guava.pdf"
+ },
+ "citrus": {
+  "title": "AESA based IPM package for Citrus",
+  "url": "https://niphm.gov.in/IPMPackages/Citrus.pdf"
+ },
+ "bajra": {
+  "title": "IPM package for Pearl millet (bajra)",
+  "url": "https://niphm.gov.in/IPMPackages/Pearlmillet.pdf"
+ },
+ "fenugreek": {
+  "title": "AESA based IPM package for Fenugreek (methi)",
+  "url": "https://niphm.gov.in/IPMPackages/Fenugreek.pdf"
+ },
+ "fig": {
+  "title": "AESA based IPM package for Fig (anjeer)",
+  "url": "https://niphm.gov.in/IPMPackages/Fig.pdf"
+ },
+ "amla": {
+  "title": "AESA based IPM package for Amla",
+  "url": "https://www.niphm.gov.in/IPMPackages/Amla.pdf"
+ },
+ "curryleaf": {
+  "title": "IPM package for Curry leaf",
+  "url": "https://niphm.gov.in/IPMPackages/Curryleaf.pdf"
+ },
+ "jackfruit": {
+  "title": "AESA based IPM package for Jackfruit",
+  "url": "https://niphm.gov.in/IPMPackages/Jackfruit.pdf"
+ },
+ "sorghum": {
+  "title": "IPM package for Sorghum (jowar)",
+  "url": "https://niphm.gov.in/IPMPackages/Sorghum.pdf"
  }
 };
   var STEPS = {
@@ -197,6 +237,36 @@
   "en": "Raise healthy seedlings in a raised nursery bed with good drainage, and plant only strong, clean seedlings.",
   "mr": "निचऱ्याच्या चांगल्या सोयीसह उंच वाफ्यावर निरोगी रोपे तयार करा आणि फक्त जोमदार, स्वच्छ रोपे लावा.",
   "hi": "अच्छी जल निकासी वाली ऊँची क्यारी में स्वस्थ पौध तैयार करें और केवल मज़बूत, साफ़ पौध रोपें।"
+ },
+ "prune": {
+  "en": "Cut off the affected twigs and branches and burn them. Cut a little into the healthy part.",
+  "mr": "बाधित फांद्या आणि डहाळ्या कापून जाळा. थोडा निरोगी भागही कापा.",
+  "hi": "प्रभावित टहनियाँ और डालियाँ काटकर जला दें। थोड़ा स्वस्थ हिस्सा भी काटें।"
+ },
+ "hole": {
+  "en": "Clean the borer hole, push a wire in to kill the grub, then plug the hole with a cotton wick and seal it with mud.",
+  "mr": "छिद्र साफ करा, तार घालून आतील अळी मारा, नंतर कापसाची वात घालून चिखलाने बंद करा.",
+  "hi": "छेद साफ करें, तार डालकर अंदर की इल्ली मारें, फिर रुई की बत्ती लगाकर मिट्टी से बंद करें।"
+ },
+ "fallen": {
+  "en": "Pick up fallen and rotten fruits every few days and bury them deep or destroy them.",
+  "mr": "गळलेली आणि कुजलेली फळे दर काही दिवसांनी वेचून खोल पुरा किंवा नष्ट करा.",
+  "hi": "गिरे और सड़े फल हर कुछ दिन में बीनकर गहरा गाड़ें या नष्ट करें।"
+ },
+ "bag": {
+  "en": "Cover young fruits with paper or thin bags so that insects cannot lay eggs on them.",
+  "mr": "कोवळी फळे कागदी किंवा पातळ पिशव्यांनी झाका, म्हणजे किडी अंडी घालू शकत नाहीत.",
+  "hi": "छोटे फलों को कागज़ या पतली थैलियों से ढकें, ताकि कीट अंडे न दे सकें।"
+ },
+ "neemcake": {
+  "en": "Mix neem cake into the soil at sowing or planting. It helps against soil pests and wilt.",
+  "mr": "पेरणी किंवा लागवडीच्या वेळी निंबोळी पेंड मातीत मिसळा. ती मातीतील कीड आणि मर रोगात मदत करते.",
+  "hi": "बुवाई या रोपाई के समय नीम की खली मिट्टी में मिलाएँ। यह मिट्टी के कीट और उकठा में मदद करती है।"
+ },
+ "ants": {
+  "en": "Control the ants on the tree. They protect sap-sucking bugs and carry them up.",
+  "mr": "झाडावरील मुंग्या नियंत्रणात ठेवा. त्या रस शोषक किडींचे संरक्षण करतात आणि त्यांना वर नेतात.",
+  "hi": "पेड़ की चींटियाँ रोकें। वे रस चूसने वाले कीटों को बचाती हैं और ऊपर ले जाती हैं।"
  }
 };
   var PROBLEMS = {
@@ -3242,6 +3312,1753 @@
   ],
   "chems": [],
   "doc": "mango"
+ },
+ "mus_aphid": {
+  "id": "mus_aphid",
+  "kind": "pest",
+  "name": {
+   "en": "Mustard aphid",
+   "mr": "मोहरीवरील मावा",
+   "hi": "सरसों का माहू (एफिड)"
+  },
+  "look": {
+   "en": "Tiny soft green or grey insects in dense colonies on the flower heads, pods and tender shoots. Leaves curl, pods stay small, and a black sooty layer grows on the sticky honeydew.",
+   "mr": "फुलोरा, शेंगा आणि कोवळ्या शेंड्यांवर लहान मऊ हिरव्या किंवा राखाडी किडींच्या दाट वसाहती. पाने गुंडाळतात, शेंगा लहान राहतात आणि चिकट गोडव्यावर काळी बुरशी वाढते.",
+   "hi": "फूलों, फलियों और कोमल शाखाओं पर छोटे नरम हरे या स्लेटी कीटों के घने झुंड। पत्ते मुड़ते हैं, फलियाँ छोटी रहती हैं और चिपचिपे रस पर काली फफूंद जमती है।"
+  },
+  "steps": [
+   "timely",
+   "traps",
+   "destroy",
+   "conserve"
+  ],
+  "chems": [
+   {
+    "ai": "Neem oil and Neem seed kernel extract (NSKE)",
+    "dose": "2% neem oil or 5% NSKE spray",
+    "bio": true,
+    "doc": "mustard",
+    "page": 23
+   },
+   {
+    "ai": "Thiamethoxam 25% WG",
+    "dose": "20-40 g in 200-400 litres of water per acre",
+    "bio": false,
+    "doc": "mustard",
+    "page": 23
+   }
+  ],
+  "doc": "mustard",
+  "img": {
+   "file": "images/lib/mus_aphid.jpg",
+   "doc": "mustard",
+   "page": 34
+  }
+ },
+ "mus_paintedbug": {
+  "id": "mus_paintedbug",
+  "kind": "pest",
+  "name": {
+   "en": "Painted bug",
+   "mr": "रंगीत ढेकूण (पेंटेड बग)",
+   "hi": "चित्रित कीड़ा (पेंटेड बग)"
+  },
+  "look": {
+   "en": "Shield-shaped black bugs with orange and white marks. They suck sap from young plants, flowers and pods. Seedlings wither and the pods and grain shrivel.",
+   "mr": "काळे, नारिंगी आणि पांढऱ्या खुणा असलेले ढालीच्या आकाराचे ढेकूण. ते कोवळ्या रोपांतील, फुलांतील आणि शेंगांतील रस शोषतात. रोपे सुकतात आणि शेंगा व दाणे आकसतात.",
+   "hi": "काले रंग पर नारंगी और सफेद निशान वाले ढाल जैसे कीड़े। ये छोटे पौधों, फूलों और फलियों का रस चूसते हैं। पौधे मुरझाते हैं और फलियाँ व दाने सिकुड़ जाते हैं।"
+  },
+  "steps": [
+   "timely",
+   "deepplough",
+   "irrigate",
+   "sanitation"
+  ],
+  "chems": [
+   {
+    "ai": "Imidacloprid 70% WS (seed treatment)",
+    "dose": "700 g per 100 kg of seed",
+    "bio": false,
+    "doc": "mustard",
+    "page": 24
+   }
+  ],
+  "doc": "mustard",
+  "img": {
+   "file": "images/lib/mus_paintedbug.jpg",
+   "doc": "mustard",
+   "page": 35
+  }
+ },
+ "mus_sawfly": {
+  "id": "mus_sawfly",
+  "kind": "pest",
+  "name": {
+   "en": "Mustard sawfly",
+   "mr": "मोहरीवरील करवत माशी (सॉफ्लाय)",
+   "hi": "सरसों की आरा मक्खी (सॉफ्लाई)"
+  },
+  "look": {
+   "en": "Dark green or blackish caterpillars eat holes in the leaves of seedlings, mostly in the morning and evening. Whole young plants can be eaten and the crop has to be sown again.",
+   "mr": "गडद हिरव्या किंवा काळसर अळ्या रोपांच्या पानांना छिद्रे पाडतात, बहुतेक सकाळी आणि संध्याकाळी. लहान रोपे पूर्ण खाल्ली जाऊ शकतात आणि पेरणी पुन्हा करावी लागते.",
+   "hi": "गहरे हरे या काले रंग की इल्लियाँ पौधों के पत्तों में छेद करती हैं, ज्यादातर सुबह और शाम। छोटे पौधे पूरे खाए जा सकते हैं और दोबारा बुवाई करनी पड़ती है।"
+  },
+  "steps": [
+   "timely",
+   "deepplough",
+   "handpick",
+   "irrigate"
+  ],
+  "chems": [],
+  "doc": "mustard",
+  "img": {
+   "file": "images/lib/mus_sawfly.jpg",
+   "doc": "mustard",
+   "page": 36
+  }
+ },
+ "mus_alternaria": {
+  "id": "mus_alternaria",
+  "kind": "disease",
+  "name": {
+   "en": "Alternaria blight",
+   "mr": "अल्टरनेरिया करपा",
+   "hi": "अल्टरनेरिया झुलसा"
+  },
+  "look": {
+   "en": "Round brown spots with rings, first on the lower leaves, then on stems and pods. Leaves dry and fall, pods shrivel. It spreads in humid weather.",
+   "mr": "तपकिरी गोल ठिपके, त्यात वलये, आधी खालच्या पानांवर, मग खोडावर आणि शेंगांवर. पाने वाळून गळतात, शेंगा आकसतात. दमट हवेत रोग पसरतो.",
+   "hi": "भूरे गोल धब्बे, जिनमें छल्ले दिखते हैं, पहले निचले पत्तों पर, फिर तनों और फलियों पर। पत्ते सूखकर गिरते हैं, फलियाँ सिकुड़ती हैं। नमी में रोग फैलता है।"
+  },
+  "steps": [
+   "seed",
+   "variety",
+   "destroy",
+   "rotate"
+  ],
+  "chems": [],
+  "doc": "mustard",
+  "img": {
+   "file": "images/lib/mus_alternaria.jpg",
+   "doc": "mustard",
+   "page": 39
+  }
+ },
+ "mus_whiterust": {
+  "id": "mus_whiterust",
+  "kind": "disease",
+  "name": {
+   "en": "White rust",
+   "mr": "पांढरा तांबेरा (व्हाईट रस्ट)",
+   "hi": "सफेद रतुआ (व्हाइट रस्ट)"
+  },
+  "look": {
+   "en": "White creamy blisters on the underside of leaves, with yellow patches on top. Flower stalks swell and twist like a stag's horn and give no seed.",
+   "mr": "पानांच्या खालच्या बाजूला पांढरे मलईसारखे फोड, वरच्या बाजूला पिवळे डाग. फुलोऱ्याचे दांडे फुगून हरणाच्या शिंगासारखे वाकडे होतात आणि दाणे धरत नाहीत.",
+   "hi": "पत्तों के नीचे सफेद क्रीम जैसे फफोले, ऊपर पीले धब्बे। फूल की डंडियाँ फूलकर हिरन के सींग जैसी मुड़ जाती हैं और दाने नहीं बनते।"
+  },
+  "steps": [
+   "seed",
+   "variety",
+   "destroy",
+   "rotate"
+  ],
+  "chems": [],
+  "doc": "mustard",
+  "img": {
+   "file": "images/lib/mus_whiterust.jpg",
+   "doc": "mustard",
+   "page": 39
+  }
+ },
+ "guava_fruitfly": {
+  "id": "guava_fruitfly",
+  "kind": "pest",
+  "name": {
+   "en": "Fruit fly",
+   "mr": "फळमाशी",
+   "hi": "फल मक्खी"
+  },
+  "look": {
+   "en": "Small pin-prick marks on ripening fruit. Inside, white maggots turn the pulp into a bad-smelling liquid and the fruit rots and drops.",
+   "mr": "पिकणाऱ्या फळावर टाचणीसारखे बारीक छिद्र. आत पांढऱ्या अळ्या गर कुजवून दुर्गंधीयुक्त द्रव करतात आणि फळ सडून गळते.",
+   "hi": "पकते फल पर सुई जैसे बारीक छेद। अंदर सफेद इल्लियाँ गूदे को बदबूदार तरल बना देती हैं और फल सड़कर गिर जाता है।"
+  },
+  "steps": [
+   "fallen",
+   "deepplough",
+   "bag",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "guava",
+  "img": {
+   "file": "images/lib/guava_fruitfly.jpg",
+   "doc": "guava",
+   "page": 35
+  }
+ },
+ "guava_borer": {
+  "id": "guava_borer",
+  "kind": "pest",
+  "name": {
+   "en": "Fruit borers (castor capsule borer, pomegranate butterfly)",
+   "mr": "फळ पोखरणाऱ्या अळ्या (एरंड बोंडअळी, डाळिंब फुलपाखरू)",
+   "hi": "फल छेदक (अरंडी फली छेदक, अनार तितली)"
+  },
+  "look": {
+   "en": "Caterpillars bore into young fruits and eat the pulp and seeds. Droppings show at the hole, the fruit rots, dries up and falls or hangs on the tree.",
+   "mr": "अळ्या कोवळ्या फळांत शिरून गर आणि बिया खातात. छिद्रावर विष्ठा दिसते, फळ सडते, वाळते आणि गळते किंवा झाडावर लटकून राहते.",
+   "hi": "इल्लियाँ छोटे फलों में घुसकर गूदा और बीज खाती हैं। छेद पर मल दिखता है, फल सड़ता है, सूखता है और गिरता है या पेड़ पर लटका रहता है।"
+  },
+  "steps": [
+   "bag",
+   "fallen",
+   "prune",
+   "traps"
+  ],
+  "chems": [],
+  "doc": "guava",
+  "img": {
+   "file": "images/lib/guava_borer.jpg",
+   "doc": "guava",
+   "page": 38
+  }
+ },
+ "guava_wilt": {
+  "id": "guava_wilt",
+  "kind": "disease",
+  "name": {
+   "en": "Guava wilt",
+   "mr": "पेरू मर रोग (विल्ट)",
+   "hi": "अमरूद का उकठा (विल्ट)"
+  },
+  "look": {
+   "en": "Leaves turn yellow, curl and fall, and branches dry from the top. Fruits stay small and hard. The whole tree can die within weeks, mostly after the monsoon.",
+   "mr": "पाने पिवळी पडून गुंडाळतात आणि गळतात, फांद्या शेंड्याकडून वाळतात. फळे लहान आणि कडक राहतात. झाड काही आठवड्यांत पूर्ण मरू शकते, बहुधा पावसाळ्यानंतर.",
+   "hi": "पत्ते पीले पड़कर मुड़ते और गिरते हैं, डालियाँ ऊपर से सूखती हैं। फल छोटे और कड़े रहते हैं। पेड़ कुछ हफ्तों में पूरा मर सकता है, ज्यादातर बरसात के बाद।"
+  },
+  "steps": [
+   "destroy",
+   "drain",
+   "neemcake",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "guava",
+  "img": {
+   "file": "images/lib/guava_wilt.jpg",
+   "doc": "guava",
+   "page": 46
+  }
+ },
+ "guava_mealybug": {
+  "id": "guava_mealybug",
+  "kind": "pest",
+  "name": {
+   "en": "Mealybug",
+   "mr": "पिठ्या ढेकूण (मिलीबग)",
+   "hi": "मिलीबग (चूर्णी कीट)"
+  },
+  "look": {
+   "en": "White cotton-like masses on fruits, tender shoots and the underside of leaves. They suck sap, fruits drop, and black sooty mould grows on the honeydew.",
+   "mr": "फळांवर, कोवळ्या शेंड्यांवर आणि पानांच्या खालच्या बाजूला कापसासारखे पांढरे पुंजके. ते रस शोषतात, फळे गळतात आणि गोड चिकट स्रावावर काळी बुरशी वाढते.",
+   "hi": "फलों, कोमल शाखाओं और पत्तों के नीचे रुई जैसे सफेद गुच्छे। ये रस चूसते हैं, फल गिरते हैं और चिपचिपे रस पर काली फफूंद जमती है।"
+  },
+  "steps": [
+   "prune",
+   "ants",
+   "conserve",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "guava",
+  "img": {
+   "file": "images/lib/guava_mealybug.jpg",
+   "doc": "guava",
+   "page": 41
+  }
+ },
+ "guava_anthracnose": {
+  "id": "guava_anthracnose",
+  "kind": "disease",
+  "name": {
+   "en": "Anthracnose, dieback and fruit canker",
+   "mr": "अँथ्रॅक्नोज, फांदी मर आणि फळांवरील खैरा",
+   "hi": "एन्थ्रेक्नोज, शाखा सूखना और फल कैंकर"
+  },
+  "look": {
+   "en": "Twigs dry from the tip downwards. Unripe fruits get dark sunken spots, turn hard and cracked, and ripe fruits rot. It is worst in the rainy season.",
+   "mr": "फांद्या शेंड्याकडून खाली वाळतात. कच्च्या फळांवर गडद खोलगट ठिपके पडतात, फळे कडक होऊन तडकतात आणि पिकलेली फळे सडतात. पावसाळ्यात जास्त.",
+   "hi": "टहनियाँ ऊपर से नीचे सूखती हैं। कच्चे फलों पर गहरे धँसे धब्बे पड़ते हैं, फल कड़े होकर फटते हैं और पके फल सड़ते हैं। बरसात में ज्यादा।"
+  },
+  "steps": [
+   "prune",
+   "sanitation",
+   "spacing",
+   "bag"
+  ],
+  "chems": [],
+  "doc": "guava",
+  "img": {
+   "file": "images/lib/guava_anthracnose.jpg",
+   "doc": "guava",
+   "page": 48
+  }
+ },
+ "guava_barkcat": {
+  "id": "guava_barkcat",
+  "kind": "pest",
+  "name": {
+   "en": "Bark eating caterpillar",
+   "mr": "खोड पोखरणारी अळी (बार्क ईटिंग कॅटरपिलर)",
+   "hi": "छाल खाने वाली इल्ली"
+  },
+  "look": {
+   "en": "Thick webs of chewed bark and droppings hang on the branch joints and trunk. Caterpillars hide in holes in the stem. Branches weaken and dry, and the tree gives less fruit.",
+   "mr": "फांद्यांच्या सांध्यावर आणि खोडावर खाल्लेल्या सालीचे आणि विष्ठेचे जाड जाळे लटकते. अळ्या खोडातील छिद्रात लपतात. फांद्या कमजोर होऊन वाळतात आणि फळे कमी येतात.",
+   "hi": "डालियों के जोड़ और तने पर चबाई छाल और मल के मोटे जाले लटकते हैं। इल्लियाँ तने के छेद में छिपती हैं। डालियाँ कमजोर होकर सूखती हैं और फल कम आते हैं।"
+  },
+  "steps": [
+   "hole",
+   "prune",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "guava"
+ },
+ "cit_butterfly": {
+  "id": "cit_butterfly",
+  "kind": "pest",
+  "name": {
+   "en": "Lemon butterfly caterpillar",
+   "mr": "लिंबावरील फुलपाखराची अळी",
+   "hi": "नींबू तितली की इल्ली"
+  },
+  "look": {
+   "en": "Green caterpillars with white marks, like bird droppings when small. They eat the tender leaves right down to the midrib, so young plants and nursery plants are damaged most.",
+   "mr": "पांढऱ्या खुणा असलेल्या हिरव्या अळ्या, लहान असताना पक्ष्याच्या विष्ठेसारख्या दिसतात. त्या कोवळी पाने शिरेपर्यंत खातात, त्यामुळे लहान झाडे आणि रोपवाटिकेतील रोपांचे जास्त नुकसान होते.",
+   "hi": "सफेद निशान वाली हरी इल्लियाँ, छोटी होने पर चिड़िया की बीट जैसी दिखती हैं। ये कोमल पत्ते बीच की नस तक खा जाती हैं, इसलिए छोटे पौधे और नर्सरी को ज्यादा नुकसान होता है।"
+  },
+  "steps": [
+   "handpick",
+   "conserve",
+   "nursery"
+  ],
+  "chems": [],
+  "doc": "citrus",
+  "img": {
+   "file": "images/lib/cit_butterfly.jpg",
+   "doc": "citrus",
+   "page": 34
+  }
+ },
+ "cit_psylla": {
+  "id": "cit_psylla",
+  "kind": "pest",
+  "name": {
+   "en": "Citrus psylla",
+   "mr": "लिंबूवर्गीय सायला",
+   "hi": "नींबू वर्गीय सिल्ला"
+  },
+  "look": {
+   "en": "Tiny brownish insects and orange nymphs on new shoots. Young leaves curl and twist, new growth dries and a sticky honeydew with black mould forms. The psylla also spreads the greening disease.",
+   "mr": "नवीन फुटीवर लहान तपकिरी किडे आणि नारिंगी पिल्ले. कोवळी पाने गुंडाळतात आणि वाकडी होतात, नवी फूट वाळते आणि चिकट स्रावावर काळी बुरशी येते. सायला ग्रीनिंग रोगही पसरवतो.",
+   "hi": "नई कोंपलों पर छोटे भूरे कीट और नारंगी निम्फ। कोमल पत्ते मुड़ते हैं, नई बढ़वार सूखती है और चिपचिपे रस पर काली फफूंद जमती है। सिल्ला ग्रीनिंग रोग भी फैलाता है।"
+  },
+  "steps": [
+   "prune",
+   "traps",
+   "conserve",
+   "threshold"
+  ],
+  "chems": [
+   {
+    "ai": "Imidacloprid 17.8% SL",
+    "dose": "50 ml, quantity depending on the size of the tree",
+    "bio": false,
+    "doc": "citrus",
+    "page": 25
+   },
+   {
+    "ai": "Thiamethoxam 25% WG",
+    "dose": "40 g in 400 litres of water per acre",
+    "bio": false,
+    "doc": "citrus",
+    "page": 25
+   }
+  ],
+  "doc": "citrus",
+  "img": {
+   "file": "images/lib/cit_psylla.jpg",
+   "doc": "citrus",
+   "page": 35
+  }
+ },
+ "cit_leafminer": {
+  "id": "cit_leafminer",
+  "kind": "pest",
+  "name": {
+   "en": "Citrus leaf miner",
+   "mr": "लिंबूवर्गीय पाने पोखरणारी अळी (लीफ मायनर)",
+   "hi": "नींबू का पत्ती सुरंगक (लीफ माइनर)"
+  },
+  "look": {
+   "en": "Silvery winding tunnels on young leaves. Leaves curl, twist and dry. Young plants and nursery plants are hurt most, and the damaged leaves get canker easily.",
+   "mr": "कोवळ्या पानांवर चंदेरी नागमोडी बोगदे. पाने गुंडाळतात, वाकडी होतात आणि वाळतात. लहान झाडे आणि रोपांचे जास्त नुकसान होते आणि खराब पानांवर कॅन्कर सहज येतो.",
+   "hi": "कोमल पत्तों पर चमकीली टेढ़ी-मेढ़ी सुरंगें। पत्ते मुड़ते, ऐंठते और सूखते हैं। छोटे पौधों और नर्सरी को ज्यादा नुकसान होता है और खराब पत्तों पर कैंकर आसानी से लगता है।"
+  },
+  "steps": [
+   "prune",
+   "traps",
+   "conserve",
+   "nursery"
+  ],
+  "chems": [
+   {
+    "ai": "Imidacloprid 17.8% SL",
+    "dose": "50 ml, spray volume depending on the size of the tree",
+    "bio": false,
+    "doc": "citrus",
+    "page": 25
+   }
+  ],
+  "doc": "citrus",
+  "img": {
+   "file": "images/lib/cit_leafminer.jpg",
+   "doc": "citrus",
+   "page": 36
+  }
+ },
+ "cit_mealybug": {
+  "id": "cit_mealybug",
+  "kind": "pest",
+  "name": {
+   "en": "Mealybug",
+   "mr": "पिठ्या ढेकूण (मिलीबग)",
+   "hi": "मिलीबग (चूर्णी कीट)"
+  },
+  "look": {
+   "en": "White waxy cottony masses on fruits, twigs and leaves, often with ants. Fruits and leaves drop early, twigs die back, and black sooty mould grows on the honeydew.",
+   "mr": "फळे, फांद्या आणि पानांवर पांढरे मेणचट कापसासारखे पुंजके, बहुधा मुंग्यांसह. फळे आणि पाने लवकर गळतात, फांद्या वाळतात आणि चिकट स्रावावर काळी बुरशी वाढते.",
+   "hi": "फलों, टहनियों और पत्तों पर सफेद मोमी रुई जैसे गुच्छे, अक्सर चींटियों के साथ। फल और पत्ते जल्दी गिरते हैं, टहनियाँ सूखती हैं और चिपचिपे रस पर काली फफूंद जमती है।"
+  },
+  "steps": [
+   "prune",
+   "ants",
+   "conserve",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "citrus",
+  "img": {
+   "file": "images/lib/cit_mealybug.jpg",
+   "doc": "citrus",
+   "page": 37
+  }
+ },
+ "cit_canker": {
+  "id": "cit_canker",
+  "kind": "disease",
+  "name": {
+   "en": "Citrus canker",
+   "mr": "लिंबावरील कॅन्कर (खैऱ्या)",
+   "hi": "नींबू का कैंकर"
+  },
+  "look": {
+   "en": "Raised, rough, corky brown spots with a yellow ring on leaves, twigs and fruits. Heavy attack makes leaves and fruits fall. Spreads by wind-blown rain.",
+   "mr": "पाने, फांद्या आणि फळांवर उंचवटे असलेले, खरखरीत तपकिरी ठिपके, भोवती पिवळे वलय. जास्त प्रादुर्भावात पाने आणि फळे गळतात. वाऱ्यासह पडणाऱ्या पावसाने पसरतो.",
+   "hi": "पत्तों, टहनियों और फलों पर उभरे, खुरदरे भूरे धब्बे, चारों ओर पीला घेरा। ज्यादा प्रकोप में पत्ते और फल गिरते हैं। हवा के साथ बारिश से फैलता है।"
+  },
+  "steps": [
+   "prune",
+   "seed",
+   "sanitation",
+   "spacing"
+  ],
+  "chems": [],
+  "doc": "citrus"
+ },
+ "cit_gummosis": {
+  "id": "cit_gummosis",
+  "kind": "disease",
+  "name": {
+   "en": "Gummosis",
+   "mr": "डिंक्या (गमोसिस)",
+   "hi": "गमोसिस (गोंद रोग)"
+  },
+  "look": {
+   "en": "Gum oozes from cracks in the bark near the ground. The bark rots and peels, leaves turn yellow and the tree slowly dries. Fruits near the ground can rot.",
+   "mr": "जमिनीजवळ सालीच्या भेगांतून डिंक पाझरतो. साल कुजून निघते, पाने पिवळी पडतात आणि झाड हळूहळू वाळते. जमिनीजवळची फळे कुजू शकतात.",
+   "hi": "ज़मीन के पास छाल की दरारों से गोंद रिसता है। छाल सड़कर उतरती है, पत्ते पीले पड़ते हैं और पेड़ धीरे-धीरे सूखता है। नीचे के फल सड़ सकते हैं।"
+  },
+  "steps": [
+   "drain",
+   "prune",
+   "irrigate"
+  ],
+  "chems": [],
+  "doc": "citrus"
+ },
+ "cit_scab": {
+  "id": "cit_scab",
+  "kind": "disease",
+  "name": {
+   "en": "Citrus scab",
+   "mr": "लिंबावरील खरूज (स्कॅब)",
+   "hi": "नींबू का स्कैब"
+  },
+  "look": {
+   "en": "Small raised pale pink or brown scabby spots on leaves and fruits. Leaves get twisted and fruits are rough and ugly, so they fetch a low price.",
+   "mr": "पाने आणि फळांवर लहान उंचवट्याचे फिकट गुलाबी किंवा तपकिरी खपल्यांसारखे डाग. पाने वाकडी होतात आणि फळे खडबडीत व कुरूप दिसतात, त्यामुळे भाव कमी मिळतो.",
+   "hi": "पत्तों और फलों पर छोटे उभरे हल्के गुलाबी या भूरे खुरंट जैसे धब्बे। पत्ते टेढ़े होते हैं और फल खुरदरे व भद्दे दिखते हैं, इसलिए भाव कम मिलता है।"
+  },
+  "steps": [
+   "destroy",
+   "prune",
+   "spacing"
+  ],
+  "chems": [],
+  "doc": "citrus"
+ },
+ "bajra_downy": {
+  "id": "bajra_downy",
+  "kind": "disease",
+  "name": {
+   "en": "Downy mildew (green ear)",
+   "mr": "केवडा (हिरवी कणसे)",
+   "hi": "हरित बाली रोग (डाउनी मिल्ड्यू)"
+  },
+  "look": {
+   "en": "Pale yellow streaks on the leaves with white fluffy growth underneath in damp weather. Later the ear turns into green leafy parts and gives no grain.",
+   "mr": "पानांवर फिकट पिवळ्या रेषा, दमट हवेत खालच्या बाजूला पांढरी बुरशी. नंतर कणीस हिरव्या पानांसारखे होते आणि दाणे धरत नाही.",
+   "hi": "पत्तों पर हल्की पीली धारियाँ, नम मौसम में नीचे सफेद फफूंद। बाद में बाली हरी पत्तियों जैसी बन जाती है और दाने नहीं देती।"
+  },
+  "steps": [
+   "seed",
+   "variety",
+   "destroy",
+   "rotate",
+   "drain"
+  ],
+  "chems": [
+   {
+    "ai": "Metalaxyl-M 31.8% ES (seed treatment)",
+    "dose": "2 ml per kg of seed",
+    "bio": false,
+    "doc": "bajra",
+    "page": 24
+   }
+  ],
+  "doc": "bajra",
+  "img": {
+   "file": "images/lib/bajra_downy.jpg",
+   "doc": "bajra",
+   "page": 38
+  }
+ },
+ "bajra_shootfly": {
+  "id": "bajra_shootfly",
+  "kind": "pest",
+  "name": {
+   "en": "Shoot fly",
+   "mr": "खोडमाशी (शूट फ्लाय)",
+   "hi": "प्ररोह मक्खी (शूट फ्लाई)"
+  },
+  "look": {
+   "en": "In young plants the central shoot dries and can be pulled out easily with a bad smell (dead heart). The plant puts out side tillers. Late sown crop is hurt more.",
+   "mr": "लहान रोपांचा मधला कोंब वाळतो आणि दुर्गंधीसह सहज उपटून येतो (डेड हार्ट). झाड फुटवे काढते. उशिरा पेरलेल्या पिकाचे जास्त नुकसान होते.",
+   "hi": "छोटे पौधों का बीच का गभ्भा सूख जाता है और बदबू के साथ आसानी से खिंच जाता है (डेड हार्ट)। पौधा बगल से कल्ले निकालता है। देर से बोई फसल को ज्यादा नुकसान।"
+  },
+  "steps": [
+   "timely",
+   "destroy",
+   "stubble"
+  ],
+  "chems": [
+   {
+    "ai": "Imidacloprid 48% FS (seed treatment)",
+    "dose": "12 ml per kg of seed",
+    "bio": false,
+    "doc": "bajra",
+    "page": 25
+   },
+   {
+    "ai": "Imidacloprid 70% WS (seed treatment)",
+    "dose": "10 g per kg of seed",
+    "bio": false,
+    "doc": "bajra",
+    "page": 25
+   }
+  ],
+  "doc": "bajra"
+ },
+ "bajra_ergot": {
+  "id": "bajra_ergot",
+  "kind": "disease",
+  "name": {
+   "en": "Ergot (sugary disease)",
+   "mr": "अरगट (चिकट्या रोग)",
+   "hi": "अरगट (चेपा/शहद रोग)"
+  },
+  "look": {
+   "en": "Sticky pink-cream honey-like drops come out of the flowers in the ear. Later the drops dry into hard dark lumps (sclerotia) instead of grain. It is worse with cool, damp weather at flowering.",
+   "mr": "कणसातील फुलांतून चिकट गुलाबी-मलई रंगाचे मधासारखे थेंब येतात. नंतर ते वाळून दाण्याऐवजी कडक काळे गोळे (स्क्लेरोशिया) बनतात. फुलोऱ्याच्या वेळी थंड, दमट हवेत जास्त.",
+   "hi": "बाली के फूलों से चिपचिपी गुलाबी-क्रीम शहद जैसी बूँदें निकलती हैं। बाद में वे सूखकर दानों की जगह कड़े काले गोले (स्क्लेरोशिया) बन जाते हैं। फूल के समय ठंडे, नम मौसम में ज्यादा।"
+  },
+  "steps": [
+   "timely",
+   "variety",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "bajra",
+  "img": {
+   "file": "images/lib/bajra_ergot.jpg",
+   "doc": "bajra",
+   "page": 39
+  }
+ },
+ "bajra_earheadbug": {
+  "id": "bajra_earheadbug",
+  "kind": "pest",
+  "name": {
+   "en": "Earhead bug and hairy caterpillar",
+   "mr": "कणसातील ढेकूण आणि केसाळ अळी",
+   "hi": "बाली का कीड़ा और बालों वाली इल्ली"
+  },
+  "look": {
+   "en": "Small bugs suck the milky grain in the ear, so the grain is chaffy and shrivelled. Hairy caterpillars eat leaves and ears in groups.",
+   "mr": "लहान ढेकूण कणसातील दुधाळ दाणे शोषतात, त्यामुळे दाणे पोचट आणि आकसलेले राहतात. केसाळ अळ्या गटाने पाने आणि कणसे खातात.",
+   "hi": "छोटे कीड़े बाली के दूधिया दाने चूसते हैं, जिससे दाने पोचे और सिकुड़े रहते हैं। बालों वाली इल्लियाँ झुंड में पत्ते और बालियाँ खाती हैं।"
+  },
+  "steps": [
+   "conserve",
+   "handpick",
+   "stubble"
+  ],
+  "chems": [
+   {
+    "ai": "Neem seed kernel extract (NSKE)",
+    "dose": "5% spray",
+    "bio": true,
+    "doc": "bajra",
+    "page": 26
+   },
+   {
+    "ai": "Bacillus thuringiensis (Bt)",
+    "dose": "400 g per acre (for hairy caterpillar)",
+    "bio": true,
+    "doc": "bajra",
+    "page": 26
+   }
+  ],
+  "doc": "bajra"
+ },
+ "bajra_stemborer": {
+  "id": "bajra_stemborer",
+  "kind": "pest",
+  "name": {
+   "en": "Stem borer",
+   "mr": "खोडकिडा (स्टेम बोरर)",
+   "hi": "तना छेदक (स्टेम बोरर)"
+  },
+  "look": {
+   "en": "Small pin holes and window-like patches on young leaves. The caterpillar tunnels into the stem and the central shoot dries (dead heart). In older plants stems break.",
+   "mr": "कोवळ्या पानांवर लहान छिद्रे आणि पारदर्शक खिडकीसारखे पट्टे. अळी खोडात शिरते आणि मधला कोंब वाळतो (डेड हार्ट). मोठ्या झाडात खोड मोडते.",
+   "hi": "छोटे पत्तों पर बारीक छेद और खिड़की जैसे पारदर्शी धब्बे। इल्ली तने में घुसती है और बीच का गभ्भा सूखता है (डेड हार्ट)। बड़े पौधों में तना टूट जाता है।"
+  },
+  "steps": [
+   "destroy",
+   "stubble",
+   "variety",
+   "conserve"
+  ],
+  "chems": [],
+  "doc": "bajra"
+ },
+ "sor_shootfly": {
+  "id": "sor_shootfly",
+  "kind": "pest",
+  "name": {
+   "en": "Shoot fly",
+   "mr": "खोडमाशी (शूट फ्लाय)",
+   "hi": "प्ररोह मक्खी (शूट फ्लाई)"
+  },
+  "look": {
+   "en": "Young plants (up to about 30 days) get a dried central shoot, the dead heart, which pulls out easily and smells bad. The plant puts out many weak side tillers.",
+   "mr": "लहान रोपांचा (सुमारे ३० दिवसांपर्यंत) मधला कोंब वाळतो (डेड हार्ट), तो सहज उपटून येतो आणि वास येतो. झाड अनेक कमजोर फुटवे काढते.",
+   "hi": "छोटे पौधों (लगभग 30 दिन तक) का बीच का गभ्भा सूखता है (डेड हार्ट), आसानी से खिंच जाता है और बदबू आती है। पौधा कई कमजोर कल्ले निकालता है।"
+  },
+  "steps": [
+   "timely",
+   "destroy",
+   "traps"
+  ],
+  "chems": [
+   {
+    "ai": "Imidacloprid 48% FS (seed treatment)",
+    "dose": "12 ml per kg of seed",
+    "bio": false,
+    "doc": "sorghum",
+    "page": 28
+   },
+   {
+    "ai": "Imidacloprid 70% WS (seed treatment)",
+    "dose": "10 g per kg of seed",
+    "bio": false,
+    "doc": "sorghum",
+    "page": 28
+   },
+   {
+    "ai": "Thiamethoxam 30% FS (seed treatment)",
+    "dose": "10 ml per kg of seed",
+    "bio": false,
+    "doc": "sorghum",
+    "page": 28
+   }
+  ],
+  "doc": "sorghum",
+  "img": {
+   "file": "images/lib/sor_shootfly.jpg",
+   "doc": "sorghum",
+   "page": 37
+  }
+ },
+ "sor_borer": {
+  "id": "sor_borer",
+  "kind": "pest",
+  "name": {
+   "en": "Stem borer",
+   "mr": "खोडकिडा (स्टेम बोरर)",
+   "hi": "तना छेदक (स्टेम बोरर)"
+  },
+  "look": {
+   "en": "Small holes and window-like patches on the leaves (leaf windowing). The caterpillar tunnels into the stem, the central shoot dries and later stems and ear heads can break.",
+   "mr": "पानांवर लहान छिद्रे आणि खिडकीसारखे पारदर्शक पट्टे. अळी खोडात शिरते, मधला कोंब वाळतो आणि पुढे खोडे व कणसे मोडू शकतात.",
+   "hi": "पत्तों पर छोटे छेद और खिड़की जैसे पारदर्शी धब्बे। इल्ली तने में घुसती है, बीच का गभ्भा सूखता है और आगे तने व बालियाँ टूट सकती हैं।"
+  },
+  "steps": [
+   "destroy",
+   "stubble",
+   "conserve",
+   "timely"
+  ],
+  "chems": [],
+  "doc": "sorghum"
+ },
+ "sor_midge": {
+  "id": "sor_midge",
+  "kind": "pest",
+  "name": {
+   "en": "Sorghum midge",
+   "mr": "ज्वारीवरील गाद माशी (मिज)",
+   "hi": "ज्वार की गाल मक्खी (मिज)"
+  },
+  "look": {
+   "en": "A tiny orange fly lays eggs in the flowers. The grains do not fill and the ear looks chaffy and blasted. Small white empty skins stick to the ear tip.",
+   "mr": "लहान नारिंगी माशी फुलांत अंडी घालते. दाणे भरत नाहीत आणि कणीस पोचट व करपल्यासारखे दिसते. कणसाच्या टोकाला लहान पांढरी रिकामी कात दिसते.",
+   "hi": "छोटी नारंगी मक्खी फूलों में अंडे देती है। दाने नहीं भरते और बाली पोची व झुलसी दिखती है। बाली की नोक पर छोटी सफेद खाली खाल चिपकी दिखती है।"
+  },
+  "steps": [
+   "timely",
+   "sanitation",
+   "conserve"
+  ],
+  "chems": [
+   {
+    "ai": "Neem seed kernel extract (NSKE)",
+    "dose": "5% spray",
+    "bio": true,
+    "doc": "sorghum",
+    "page": 30
+   }
+  ],
+  "doc": "sorghum"
+ },
+ "sor_earhead": {
+  "id": "sor_earhead",
+  "kind": "pest",
+  "name": {
+   "en": "Earhead caterpillar and earhead bug",
+   "mr": "कणसातील अळी आणि ढेकूण",
+   "hi": "बाली की इल्ली और बाली का कीड़ा"
+  },
+  "look": {
+   "en": "Caterpillars eat the developing grains inside the ear and leave droppings. Small bugs suck the milky grains, which become chaffy and light.",
+   "mr": "अळ्या कणसातील तयार होणारे दाणे खातात आणि विष्ठा सोडतात. लहान ढेकूण दुधाळ दाणे शोषतात, ते पोचट आणि हलके होतात.",
+   "hi": "इल्लियाँ बाली के बनते दाने खाती हैं और मल छोड़ती हैं। छोटे कीड़े दूधिया दाने चूसते हैं, जो पोचे और हल्के हो जाते हैं।"
+  },
+  "steps": [
+   "handpick",
+   "conserve",
+   "sanitation"
+  ],
+  "chems": [
+   {
+    "ai": "NPV (nuclear polyhedrosis virus)",
+    "dose": "Two applications 10 days apart, with crude sugar 2.5 kg and cotton seed kernel powder 250 g",
+    "bio": true,
+    "doc": "sorghum",
+    "page": 30
+   },
+   {
+    "ai": "Neem seed kernel extract (NSKE)",
+    "dose": "5% spray (for earhead bug)",
+    "bio": true,
+    "doc": "sorghum",
+    "page": 30
+   }
+  ],
+  "doc": "sorghum"
+ },
+ "sor_downy": {
+  "id": "sor_downy",
+  "kind": "disease",
+  "name": {
+   "en": "Downy mildew",
+   "mr": "केवडा (डाउनी मिल्ड्यू)",
+   "hi": "मृदुरोमिल आसिता (डाउनी मिल्ड्यू)"
+  },
+  "look": {
+   "en": "Young plants get pale green or yellow leaves with white fluffy growth on the underside. Plants stay small. Later leaves shred into strips.",
+   "mr": "लहान रोपांची पाने फिकट हिरवी किंवा पिवळी होतात आणि खालच्या बाजूला पांढरी बुरशी येते. झाडे लहान राहतात. पुढे पाने चिरून पट्ट्या होतात.",
+   "hi": "छोटे पौधों के पत्ते हल्के हरे या पीले होते हैं और नीचे सफेद फफूंद आती है। पौधे छोटे रहते हैं। बाद में पत्ते फटकर पट्टियाँ बन जाते हैं।"
+  },
+  "steps": [
+   "seed",
+   "variety",
+   "destroy",
+   "rotate"
+  ],
+  "chems": [
+   {
+    "ai": "Metalaxyl 35% WS (seed treatment)",
+    "dose": "6-7 g per kg of seed",
+    "bio": false,
+    "doc": "sorghum",
+    "page": 28
+   },
+   {
+    "ai": "Metalaxyl-M 31.8% ES (seed treatment)",
+    "dose": "2 ml per kg of seed",
+    "bio": false,
+    "doc": "sorghum",
+    "page": 29
+   }
+  ],
+  "doc": "sorghum"
+ },
+ "sor_charcoal": {
+  "id": "sor_charcoal",
+  "kind": "disease",
+  "name": {
+   "en": "Charcoal rot",
+   "mr": "कोळशी (चारकोल) कूज",
+   "hi": "चारकोल सड़न"
+  },
+  "look": {
+   "en": "Plants dry early when dry weather follows moisture stress. The stalk is soft inside, the pith is shredded and full of tiny black dots, and the stalk falls over easily.",
+   "mr": "ओलाव्याचा ताण आणि नंतर कोरडे हवामान असल्यास झाडे लवकर वाळतात. खोड आतून मऊ, गाभा चिंध्या होतो आणि त्यात बारीक काळे ठिपके असतात, खोड सहज पडते.",
+   "hi": "नमी की कमी और फिर सूखे मौसम में पौधे जल्दी सूखते हैं। तना अंदर से नरम, गूदा चिंदी-चिंदी और छोटे काले दानों से भरा होता है, तना आसानी से गिरता है।"
+  },
+  "steps": [
+   "rotate",
+   "irrigate",
+   "destroy",
+   "spacing"
+  ],
+  "chems": [],
+  "doc": "sorghum",
+  "img": {
+   "file": "images/lib/sor_charcoal.jpg",
+   "doc": "sorghum",
+   "page": 46
+  }
+ },
+ "sor_grainmold": {
+  "id": "sor_grainmold",
+  "kind": "disease",
+  "name": {
+   "en": "Grain mould",
+   "mr": "दाण्यावरील बुरशी (ग्रेन मोल्ड)",
+   "hi": "दानों पर फफूंद (ग्रेन मोल्ड)"
+  },
+  "look": {
+   "en": "White, pink or black mould grows on the grains when it rains at flowering and grain filling. Grains turn dull and light and are poor for food and seed.",
+   "mr": "फुलोरा आणि दाणे भरताना पाऊस पडल्यास दाण्यांवर पांढरी, गुलाबी किंवा काळी बुरशी वाढते. दाणे निस्तेज आणि हलके होतात, अन्न व बियाण्यासाठी खराब.",
+   "hi": "फूल और दाने भरते समय बारिश होने पर दानों पर सफेद, गुलाबी या काली फफूंद उगती है। दाने फीके और हल्के हो जाते हैं, खाने व बीज के लिए खराब।"
+  },
+  "steps": [
+   "timely",
+   "variety",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "sorghum",
+  "img": {
+   "file": "images/lib/sor_grainmold.jpg",
+   "doc": "sorghum",
+   "page": 46
+  }
+ },
+ "fen_aphid": {
+  "id": "fen_aphid",
+  "kind": "pest",
+  "name": {
+   "en": "Aphid",
+   "mr": "मावा (एफिड)",
+   "hi": "माहू (एफिड)"
+  },
+  "look": {
+   "en": "Small dark soft insects crowd on tender shoots, buds and pods. Plants get weak, and a sticky honeydew with black mould spoils the leaves, so they cannot be sold.",
+   "mr": "कोवळ्या शेंड्यांवर, कळ्यांवर आणि शेंगांवर लहान गडद मऊ किडे दाटीने बसतात. झाडे कमजोर होतात आणि चिकट स्राव व काळ्या बुरशीमुळे पाने विक्रीलायक राहत नाहीत.",
+   "hi": "कोमल शाखाओं, कलियों और फलियों पर छोटे गहरे नरम कीट झुंड में बैठते हैं। पौधे कमजोर होते हैं और चिपचिपे रस व काली फफूंद से पत्ते बिकने लायक नहीं रहते।"
+  },
+  "steps": [
+   "traps",
+   "destroy",
+   "conserve"
+  ],
+  "chems": [
+   {
+    "ai": "Neem seed kernel extract (NSKE)",
+    "dose": "5% spray",
+    "bio": true,
+    "doc": "fenugreek",
+    "page": 20
+   }
+  ],
+  "doc": "fenugreek"
+ },
+ "fen_leafminer": {
+  "id": "fen_leafminer",
+  "kind": "pest",
+  "name": {
+   "en": "Leaf miner",
+   "mr": "पाने पोखरणारी अळी (लीफ मायनर)",
+   "hi": "पत्ती सुरंगक (लीफ माइनर)"
+  },
+  "look": {
+   "en": "White winding lines (mines) on the leaves made by tiny maggots inside the leaf. Heavy attack dries the leaves.",
+   "mr": "पानांवर पानाच्या आत राहणाऱ्या लहान अळ्यांनी केलेल्या पांढऱ्या नागमोडी रेषा. जास्त प्रादुर्भावात पाने वाळतात.",
+   "hi": "पत्तों के अंदर रहने वाली छोटी इल्लियों की बनाई सफेद टेढ़ी लकीरें। ज्यादा प्रकोप में पत्ते सूख जाते हैं।"
+  },
+  "steps": [
+   "traps",
+   "destroy",
+   "rotate"
+  ],
+  "chems": [
+   {
+    "ai": "Neem seed kernel extract (NSKE)",
+    "dose": "5% spray",
+    "bio": true,
+    "doc": "fenugreek",
+    "page": 20
+   }
+  ],
+  "doc": "fenugreek"
+ },
+ "fen_mildew": {
+  "id": "fen_mildew",
+  "kind": "disease",
+  "name": {
+   "en": "Powdery and downy mildew",
+   "mr": "भुरी आणि केवडा",
+   "hi": "चूर्णी और मृदुरोमिल फफूंद"
+  },
+  "look": {
+   "en": "White powder spots on the leaves that spread over time, and yellow patches with grey fuzz underneath for downy mildew. Leaves dry and fall. Both like humid nights.",
+   "mr": "पानांवर पांढऱ्या भुकटीचे डाग जे वाढत जातात, आणि केवड्यात वर पिवळे डाग व खाली राखाडी बुरशी. पाने वाळून गळतात. दोन्ही दमट रात्री आवडतात.",
+   "hi": "पत्तों पर सफेद चूर्ण के धब्बे जो बढ़ते जाते हैं, और डाउनी में ऊपर पीले धब्बे व नीचे स्लेटी रुई। पत्ते सूखकर गिरते हैं। दोनों को नम रातें पसंद हैं।"
+  },
+  "steps": [
+   "spacing",
+   "destroy",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "fenugreek",
+  "img": {
+   "file": "images/lib/fen_mildew.jpg",
+   "doc": "fenugreek",
+   "page": 33
+  }
+ },
+ "fen_rootrot": {
+  "id": "fen_rootrot",
+  "kind": "disease",
+  "name": {
+   "en": "Root rot, collar rot and wilt",
+   "mr": "मुळकूज, खोडकूज आणि मर",
+   "hi": "जड़ सड़न, कॉलर सड़न और उकठा"
+  },
+  "look": {
+   "en": "Seedlings and plants turn yellow, wilt and die in patches. The root and stem base are dark and rotten, and the leaves look scorched at the edges.",
+   "mr": "रोपे आणि झाडे पिवळी पडून पट्ट्यांत सुकतात आणि मरतात. मुळे आणि बुंधा काळा व कुजलेला असतो, पानांच्या कडा करपल्यासारख्या दिसतात.",
+   "hi": "पौधे पीले पड़कर टुकड़ों में मुरझाते और मरते हैं। जड़ और तने का आधार काला व सड़ा होता है, पत्तों के किनारे झुलसे दिखते हैं।"
+  },
+  "steps": [
+   "rotate",
+   "drain",
+   "neemcake",
+   "seed"
+  ],
+  "chems": [
+   {
+    "ai": "Trichoderma viride",
+    "dose": "2 kg mixed in 100 kg of FYM, applied per acre",
+    "bio": true,
+    "doc": "fenugreek",
+    "page": 21
+   }
+  ],
+  "doc": "fenugreek",
+  "img": {
+   "file": "images/lib/fen_rootrot.jpg",
+   "doc": "fenugreek",
+   "page": 33
+  }
+ },
+ "fen_mosaic": {
+  "id": "fen_mosaic",
+  "kind": "disease",
+  "name": {
+   "en": "Yellow mosaic (virus)",
+   "mr": "पिवळा मोझॅक (विषाणू)",
+   "hi": "पीला मोज़ेक (वायरस)"
+  },
+  "look": {
+   "en": "Yellow patches and vein clearing on the leaves, leaves curl and stay small. Pods are small and curled with thin shrunken seed. Aphids carry the virus.",
+   "mr": "पानांवर पिवळे डाग आणि शिरा पिवळ्या, पाने गुंडाळतात आणि लहान राहतात. शेंगा लहान, वाकड्या आणि पातळ आकसलेल्या बियांच्या. मावा हा विषाणू पसरवतो.",
+   "hi": "पत्तों पर पीले धब्बे और नसें साफ दिखती हैं, पत्ते मुड़ते और छोटे रहते हैं। फलियाँ छोटी, मुड़ी और पतले सिकुड़े बीज वाली। माहू वायरस फैलाता है।"
+  },
+  "steps": [
+   "destroy",
+   "traps",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "fenugreek"
+ },
+ "fig_borer": {
+  "id": "fig_borer",
+  "kind": "pest",
+  "name": {
+   "en": "Stem borer",
+   "mr": "खोड पोखरणारी अळी (स्टेम बोरर)",
+   "hi": "तना छेदक (स्टेम बोरर)"
+  },
+  "look": {
+   "en": "A large grub tunnels inside the trunk and branches. Gum and sawdust-like frass come out of the holes, branches dry and the tree weakens.",
+   "mr": "मोठी अळी खोडात आणि फांद्यांत बोगदे करते. छिद्रांतून डिंक आणि भुसा बाहेर येतो, फांद्या वाळतात आणि झाड कमजोर होते.",
+   "hi": "बड़ी इल्ली तने और डालियों में सुरंग बनाती है। छेदों से गोंद और बुरादा निकलता है, डालियाँ सूखती हैं और पेड़ कमजोर होता है।"
+  },
+  "steps": [
+   "hole",
+   "prune",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "fig"
+ },
+ "fig_fruitfly": {
+  "id": "fig_fruitfly",
+  "kind": "pest",
+  "name": {
+   "en": "Fruit fly",
+   "mr": "फळमाशी",
+   "hi": "फल मक्खी"
+  },
+  "look": {
+   "en": "Young fruits get soft, dark and distorted, and rot from inside where the maggots feed. Damaged fruits drop. Wasps and other insects are attracted to the rotting fruit.",
+   "mr": "कोवळी फळे मऊ, काळी आणि वेडीवाकडी होतात आणि आतून अळ्या खात असल्याने कुजतात. खराब फळे गळतात. कुजलेल्या फळांकडे गांधीलमाशा आणि इतर किडे येतात.",
+   "hi": "कच्चे फल नरम, काले और टेढ़े हो जाते हैं और अंदर इल्लियों के खाने से सड़ते हैं। खराब फल गिरते हैं। सड़े फलों की ओर ततैया और दूसरे कीट आते हैं।"
+  },
+  "steps": [
+   "fallen",
+   "deepplough",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "fig",
+  "img": {
+   "file": "images/lib/fig_fruitfly.jpg",
+   "doc": "fig",
+   "page": 33
+  }
+ },
+ "fig_midge": {
+  "id": "fig_midge",
+  "kind": "pest",
+  "name": {
+   "en": "Fig midge",
+   "mr": "अंजीर गाद माशी (मिज)",
+   "hi": "अंजीर की गाल मक्खी (मिज)"
+  },
+  "look": {
+   "en": "Tiny flies lay eggs in the young fruits. The maggots feed inside, so the fruits swell badly, turn yellow and drop early.",
+   "mr": "लहान माशा कोवळ्या फळांत अंडी घालतात. अळ्या आत खातात, त्यामुळे फळे वेडीवाकडी फुगतात, पिवळी पडतात आणि लवकर गळतात.",
+   "hi": "छोटी मक्खियाँ कच्चे फलों में अंडे देती हैं। इल्लियाँ अंदर खाती हैं, इससे फल बेढंगे फूलते हैं, पीले पड़ते हैं और जल्दी गिरते हैं।"
+  },
+  "steps": [
+   "fallen",
+   "sanitation",
+   "conserve"
+  ],
+  "chems": [
+   {
+    "ai": "Neem seed kernel extract (NSKE)",
+    "dose": "5% spray",
+    "bio": true,
+    "doc": "fig",
+    "page": 24
+   }
+  ],
+  "doc": "fig"
+ },
+ "fig_mealybug": {
+  "id": "fig_mealybug",
+  "kind": "pest",
+  "name": {
+   "en": "Mealybug",
+   "mr": "पिठ्या ढेकूण (मिलीबग)",
+   "hi": "मिलीबग (चूर्णी कीट)"
+  },
+  "look": {
+   "en": "White powdery bugs cluster on the bark, shoots and fruiting parts. Young fruits fall, shoots dry and honeydew grows black sooty mould. Ants help carry them up.",
+   "mr": "साल, कोंब आणि फळांच्या भागांवर पांढरे भुकटीसारखे ढेकूण दाटीने बसतात. कोवळी फळे गळतात, कोंब वाळतात आणि चिकट स्रावावर काळी बुरशी येते. मुंग्या त्यांना वर नेतात.",
+   "hi": "छाल, कोंपलों और फल वाले भागों पर सफेद चूर्ण जैसे कीड़े झुंड में बैठते हैं। कच्चे फल गिरते हैं, कोंपलें सूखती हैं और चिपचिपे रस पर काली फफूंद जमती है। चींटियाँ इन्हें ऊपर ले जाती हैं।"
+  },
+  "steps": [
+   "ants",
+   "prune",
+   "deepplough",
+   "conserve"
+  ],
+  "chems": [],
+  "doc": "fig",
+  "img": {
+   "file": "images/lib/fig_mealybug.jpg",
+   "doc": "fig",
+   "page": 34
+  }
+ },
+ "fig_rust": {
+  "id": "fig_rust",
+  "kind": "disease",
+  "name": {
+   "en": "Fig rust",
+   "mr": "अंजीर तांबेरा (रस्ट)",
+   "hi": "अंजीर का रतुआ (रस्ट)"
+  },
+  "look": {
+   "en": "Small yellowish spots on the upper side of leaves and rusty orange powder underneath. Badly affected leaves turn yellow and fall early.",
+   "mr": "पानांच्या वरच्या बाजूला लहान पिवळसर डाग आणि खाली गंजासारखी नारिंगी भुकटी. जास्त बाधित पाने पिवळी पडून लवकर गळतात.",
+   "hi": "पत्तों के ऊपर छोटे पीले धब्बे और नीचे जंग जैसा नारंगी चूर्ण। ज्यादा प्रभावित पत्ते पीले पड़कर जल्दी गिरते हैं।"
+  },
+  "steps": [
+   "irrigate",
+   "sanitation",
+   "spacing"
+  ],
+  "chems": [],
+  "doc": "fig",
+  "img": {
+   "file": "images/lib/fig_rust.jpg",
+   "doc": "fig",
+   "page": 43
+  }
+ },
+ "fig_anthracnose": {
+  "id": "fig_anthracnose",
+  "kind": "disease",
+  "name": {
+   "en": "Anthracnose",
+   "mr": "अँथ्रॅक्नोज (करपा)",
+   "hi": "एन्थ्रेक्नोज"
+  },
+  "look": {
+   "en": "Small yellow or brown spots on leaves that join into large patches. Ripe fruits get sunken circular spots, and heavy attack drops the leaves.",
+   "mr": "पानांवर लहान पिवळे किंवा तपकिरी ठिपके जे मिळून मोठे चट्टे होतात. पिकलेल्या फळांवर खोलगट गोल डाग पडतात आणि जास्त प्रादुर्भावात पाने गळतात.",
+   "hi": "पत्तों पर छोटे पीले या भूरे धब्बे जो मिलकर बड़े चकत्ते बन जाते हैं। पके फलों पर धँसे गोल धब्बे पड़ते हैं और ज्यादा प्रकोप में पत्ते गिरते हैं।"
+  },
+  "steps": [
+   "destroy",
+   "sanitation",
+   "fallen"
+  ],
+  "chems": [],
+  "doc": "fig",
+  "img": {
+   "file": "images/lib/fig_anthracnose.jpg",
+   "doc": "fig",
+   "page": 44
+  }
+ },
+ "fig_mosaic": {
+  "id": "fig_mosaic",
+  "kind": "disease",
+  "name": {
+   "en": "Fig mosaic (virus)",
+   "mr": "अंजीर मोझॅक (विषाणू)",
+   "hi": "अंजीर का मोज़ेक (वायरस)"
+  },
+  "look": {
+   "en": "Pale yellow-green spots and mottling on the leaves, sometimes with a rust-coloured ring. Fruit may drop early. It is spread by a mite and by planting infected cuttings.",
+   "mr": "पानांवर फिकट पिवळसर-हिरवे ठिपके आणि चट्टे, कधी गंजासारखे वलय. फळ लवकर गळू शकते. कोळी (माइट) आणि रोगट कलमांमुळे पसरतो.",
+   "hi": "पत्तों पर हल्के पीले-हरे धब्बे और चितकबरापन, कभी जंग जैसा घेरा। फल जल्दी गिर सकता है। माइट और रोगी कलम लगाने से फैलता है।"
+  },
+  "steps": [
+   "destroy",
+   "seed",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "fig",
+  "img": {
+   "file": "images/lib/fig_mosaic.jpg",
+   "doc": "fig",
+   "page": 46
+  }
+ },
+ "fig_leafspot": {
+  "id": "fig_leafspot",
+  "kind": "disease",
+  "name": {
+   "en": "Leaf spot",
+   "mr": "पानांवरील ठिपके (लीफ स्पॉट)",
+   "hi": "पत्ती धब्बा (लीफ स्पॉट)"
+  },
+  "look": {
+   "en": "Small brown spots with reddish-brown rim that grow into irregular patches. The centre gets papery and the leaves fall early, mostly in the rainy season.",
+   "mr": "लालसर-तपकिरी कडा असलेले लहान तपकिरी ठिपके जे वाढून अनियमित चट्टे होतात. मध्यभाग कागदासारखा होतो आणि पाने लवकर गळतात, बहुधा पावसाळ्यात.",
+   "hi": "लालिमा लिए भूरे किनारे वाले छोटे धब्बे जो बढ़कर टेढ़े चकत्ते बनते हैं। बीच का हिस्सा कागज़ जैसा होता है और पत्ते जल्दी गिरते हैं, ज्यादातर बरसात में।"
+  },
+  "steps": [
+   "destroy",
+   "irrigate",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "fig",
+  "img": {
+   "file": "images/lib/fig_leafspot.jpg",
+   "doc": "fig",
+   "page": 44
+  }
+ },
+ "amla_barkcat": {
+  "id": "amla_barkcat",
+  "kind": "pest",
+  "name": {
+   "en": "Bark eating caterpillar",
+   "mr": "खोड पोखरणारी अळी (बार्क ईटिंग कॅटरपिलर)",
+   "hi": "छाल खाने वाली इल्ली"
+  },
+  "look": {
+   "en": "Silky webs of chewed bark and droppings on the trunk and branch joints, and a hole in the stem where the caterpillar hides. Young shoots dry and the tree loses vigour and yield.",
+   "mr": "खोडावर आणि फांद्यांच्या सांध्यावर खाल्लेल्या सालीचे आणि विष्ठेचे रेशमी जाळे आणि खोडात छिद्र जिथे अळी लपते. कोवळे कोंब वाळतात आणि झाडाची जोम व उत्पन्न घटते.",
+   "hi": "तने और डालियों के जोड़ पर चबाई छाल और मल के रेशमी जाले, और तने में छेद जहाँ इल्ली छिपती है। कोमल शाखाएँ सूखती हैं और पेड़ की ताकत व उपज घटती है।"
+  },
+  "steps": [
+   "hole",
+   "sanitation",
+   "prune"
+  ],
+  "chems": [],
+  "doc": "amla",
+  "img": {
+   "file": "images/lib/amla_barkcat.jpg",
+   "doc": "amla",
+   "page": 30
+  }
+ },
+ "amla_gall": {
+  "id": "amla_gall",
+  "kind": "pest",
+  "name": {
+   "en": "Apical twig gall maker",
+   "mr": "शेंड्यावरील गाठी करणारी अळी (गॉल मेकर)",
+   "hi": "शीर्ष टहनी गाँठ बनाने वाली इल्ली"
+  },
+  "look": {
+   "en": "Shoot tips swell into round galls, so the growth stops and few side shoots come out. It is most seen in nursery plants and young trees after the monsoon.",
+   "mr": "शेंड्यांवर गोल गाठी फुगतात, त्यामुळे वाढ थांबते आणि बाजूचे फुटवे कमी येतात. पावसानंतर रोपवाटिकेतील रोपे आणि लहान झाडांत जास्त दिसते.",
+   "hi": "शाखाओं के सिरों पर गोल गाँठें फूलती हैं, जिससे बढ़वार रुकती है और बगल की शाखाएँ कम निकलती हैं। बरसात के बाद नर्सरी और छोटे पेड़ों में ज्यादा दिखता है।"
+  },
+  "steps": [
+   "prune",
+   "spacing",
+   "sanitation",
+   "nursery"
+  ],
+  "chems": [],
+  "doc": "amla",
+  "img": {
+   "file": "images/lib/amla_gall.jpg",
+   "doc": "amla",
+   "page": 31
+  }
+ },
+ "amla_mealybug": {
+  "id": "amla_mealybug",
+  "kind": "pest",
+  "name": {
+   "en": "Mealybug",
+   "mr": "पिठ्या ढेकूण (मिलीबग)",
+   "hi": "मिलीबग (चूर्णी कीट)"
+  },
+  "look": {
+   "en": "White waxy cottony insects cover the tender growing tips, shoots and fruits. They suck sap, flowers and fruits drop and the leaves turn yellow with honeydew.",
+   "mr": "कोवळ्या शेंड्यांवर, फांद्यांवर आणि फळांवर पांढरे मेणचट कापसासारखे किडे. ते रस शोषतात, फुले व फळे गळतात आणि चिकट स्रावासह पाने पिवळी पडतात.",
+   "hi": "कोमल सिरों, शाखाओं और फलों पर सफेद मोमी रुई जैसे कीट। ये रस चूसते हैं, फूल और फल गिरते हैं और चिपचिपे रस के साथ पत्ते पीले पड़ते हैं।"
+  },
+  "steps": [
+   "prune",
+   "ants",
+   "conserve",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "amla",
+  "img": {
+   "file": "images/lib/amla_mealybug.jpg",
+   "doc": "amla",
+   "page": 33
+  }
+ },
+ "amla_aphid": {
+  "id": "amla_aphid",
+  "kind": "pest",
+  "name": {
+   "en": "Aphids",
+   "mr": "मावा (एफिड)",
+   "hi": "माहू (एफिड)"
+  },
+  "look": {
+   "en": "Small greenish-brown insects on the underside of tender leaves and shoots. They suck sap, leaves curl and yellow, and the honeydew attracts ants and black mould.",
+   "mr": "कोवळ्या पानांच्या आणि कोंबांच्या खालच्या बाजूला लहान हिरवट-तपकिरी किडे. ते रस शोषतात, पाने गुंडाळतात व पिवळी पडतात आणि चिकट स्रावाकडे मुंग्या आणि काळी बुरशी येते.",
+   "hi": "कोमल पत्तों और कोंपलों के नीचे छोटे हरे-भूरे कीट। ये रस चूसते हैं, पत्ते मुड़ते और पीले पड़ते हैं और चिपचिपे रस पर चींटियाँ व काली फफूंद आती है।"
+  },
+  "steps": [
+   "prune",
+   "traps",
+   "conserve",
+   "ants"
+  ],
+  "chems": [],
+  "doc": "amla",
+  "img": {
+   "file": "images/lib/amla_aphid.jpg",
+   "doc": "amla",
+   "page": 32
+  }
+ },
+ "amla_rust": {
+  "id": "amla_rust",
+  "kind": "disease",
+  "name": {
+   "en": "Rust (ring rust and leaf rust)",
+   "mr": "तांबेरा (रिंग रस्ट आणि पानांवरील तांबेरा)",
+   "hi": "रतुआ (रिंग रस्ट और पत्ती रतुआ)"
+  },
+  "look": {
+   "en": "Black pustules on fruits that join into a ring, and pinkish-brown pustules on the leaves. Fruits get rough and spoilt, and heavy attack drops the leaves. It is worst after the monsoon.",
+   "mr": "फळांवर काळे फोड जे जुळून कडे तयार करतात आणि पानांवर गुलाबी-तपकिरी फोड. फळे खडबडीत व खराब होतात आणि जास्त प्रादुर्भावात पाने गळतात. पावसानंतर जास्त.",
+   "hi": "फलों पर काले फफोले जो जुड़कर छल्ला बनाते हैं और पत्तों पर गुलाबी-भूरे फफोले। फल खुरदरे व खराब होते हैं और ज्यादा प्रकोप में पत्ते गिरते हैं। बरसात के बाद ज्यादा।"
+  },
+  "steps": [
+   "variety",
+   "prune",
+   "spacing",
+   "destroy"
+  ],
+  "chems": [],
+  "doc": "amla",
+  "img": {
+   "file": "images/lib/amla_rust.jpg",
+   "doc": "amla",
+   "page": 38
+  }
+ },
+ "amla_necrosis": {
+  "id": "amla_necrosis",
+  "kind": "disease",
+  "name": {
+   "en": "Internal necrosis (boron shortage)",
+   "mr": "फळातील आतील कूज (बोरॉनची कमतरता)",
+   "hi": "फल की भीतरी सड़न (बोरॉन की कमी)"
+  },
+  "look": {
+   "en": "The flesh inside the fruit turns brown-black at the stone-hardening stage, while the outside looks normal. It is caused by a boron shortage, not by an insect or germ.",
+   "mr": "फळाच्या कडक होण्याच्या अवस्थेत आतील गर तपकिरी-काळा होतो, बाहेरून फळ सामान्य दिसते. हे बोरॉनच्या कमतरतेमुळे होते, कीड किंवा रोगजंतूमुळे नाही.",
+   "hi": "गुठली कड़ी होने की अवस्था में फल का भीतरी गूदा भूरा-काला हो जाता है, बाहर से फल सामान्य दिखता है। यह बोरॉन की कमी से होता है, कीट या रोग से नहीं।"
+  },
+  "steps": [
+   "timely",
+   "irrigate"
+  ],
+  "chems": [],
+  "doc": "amla",
+  "img": {
+   "file": "images/lib/amla_necrosis.jpg",
+   "doc": "amla",
+   "page": 28
+  }
+ },
+ "cur_butterfly": {
+  "id": "cur_butterfly",
+  "kind": "pest",
+  "name": {
+   "en": "Lemon butterfly caterpillar",
+   "mr": "लिंबावरील फुलपाखराची अळी",
+   "hi": "नींबू तितली की इल्ली"
+  },
+  "look": {
+   "en": "Green caterpillars eat the tender leaves down to the midrib. Young bushes and fresh growth can be stripped, and the leaves cannot be sold.",
+   "mr": "हिरव्या अळ्या कोवळी पाने शिरेपर्यंत खातात. लहान झुडपे आणि नवी फूट पूर्ण खाल्ली जाऊ शकते आणि पाने विकता येत नाहीत.",
+   "hi": "हरी इल्लियाँ कोमल पत्ते बीच की नस तक खा जाती हैं। छोटी झाड़ियाँ और नई बढ़वार पूरी खाई जा सकती है और पत्ते बिक नहीं पाते।"
+  },
+  "steps": [
+   "handpick",
+   "traps",
+   "conserve"
+  ],
+  "chems": [
+   {
+    "ai": "Neem seed kernel extract (NSKE) or azadirachtin",
+    "dose": "NSKE 5% or azadirachtin 0.03%",
+    "bio": true,
+    "doc": "curryleaf",
+    "page": 23
+   }
+  ],
+  "doc": "curryleaf"
+ },
+ "cur_tortoise": {
+  "id": "cur_tortoise",
+  "kind": "pest",
+  "name": {
+   "en": "Tortoise beetle",
+   "mr": "कासव भुंगा (टॉर्टॉइज बीटल)",
+   "hi": "कछुआ भृंग (टॉर्टॉइज बीटल)"
+  },
+  "look": {
+   "en": "Small reddish-brown flat beetles and spiny grubs bore round holes in the leaves. Heavy attack strips the leaves from the plant.",
+   "mr": "लहान लालसर-तपकिरी चपटे भुंगे आणि काटेरी अळ्या पानांना गोल छिद्रे पाडतात. जास्त प्रादुर्भावात झाडाची पाने उघडी पडतात.",
+   "hi": "छोटे लालिमा लिए भूरे चपटे भृंग और काँटेदार इल्लियाँ पत्तों में गोल छेद करती हैं। ज्यादा प्रकोप में पौधा पत्तों से खाली हो जाता है।"
+  },
+  "steps": [
+   "handpick",
+   "conserve",
+   "sanitation"
+  ],
+  "chems": [
+   {
+    "ai": "Neem seed kernel extract (NSKE) or neem oil",
+    "dose": "NSKE 5% or neem oil 1-2%",
+    "bio": true,
+    "doc": "curryleaf",
+    "page": 23
+   }
+  ],
+  "doc": "curryleaf"
+ },
+ "cur_psylla": {
+  "id": "cur_psylla",
+  "kind": "pest",
+  "name": {
+   "en": "Citrus psylla",
+   "mr": "लिंबूवर्गीय सायला",
+   "hi": "नींबू वर्गीय सिल्ला"
+  },
+  "look": {
+   "en": "Tiny brownish winged insects and flat orange nymphs on young leaves. Leaves curl, and the sticky honeydew attracts sooty black mould.",
+   "mr": "कोवळ्या पानांवर लहान तपकिरी पंखांचे किडे आणि चपटी नारिंगी पिल्ले. पाने गुंडाळतात आणि चिकट स्रावावर काळी बुरशी येते.",
+   "hi": "कोमल पत्तों पर छोटे भूरे पंख वाले कीट और चपटे नारंगी निम्फ। पत्ते मुड़ते हैं और चिपचिपे रस पर काली फफूंद आती है।"
+  },
+  "steps": [
+   "prune",
+   "traps",
+   "conserve"
+  ],
+  "chems": [],
+  "doc": "curryleaf"
+ },
+ "cur_scale": {
+  "id": "cur_scale",
+  "kind": "pest",
+  "name": {
+   "en": "Scale insects",
+   "mr": "खवले कीड (स्केल)",
+   "hi": "शल्क कीट (स्केल)"
+  },
+  "look": {
+   "en": "Tiny flat bumps on the leaves and stems that look like small scales. They suck sap and the leaves turn yellow and may wilt. A small attack does little harm but can grow.",
+   "mr": "पानांवर आणि खोडावर लहान सपाट खवल्यासारखे उंचवटे. ते रस शोषतात आणि पाने पिवळी पडून सुकू शकतात. थोडा प्रादुर्भाव फारसा हानिकारक नाही पण वाढू शकतो.",
+   "hi": "पत्तों और तनों पर छोटे चपटे शल्क जैसे उभार। ये रस चूसते हैं और पत्ते पीले पड़कर मुरझा सकते हैं। थोड़ा प्रकोप कम नुकसान करता है पर बढ़ सकता है।"
+  },
+  "steps": [
+   "prune",
+   "ants",
+   "conserve",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "curryleaf"
+ },
+ "cur_mealybug": {
+  "id": "cur_mealybug",
+  "kind": "pest",
+  "name": {
+   "en": "Mealybug",
+   "mr": "पिठ्या ढेकूण (मिलीबग)",
+   "hi": "मिलीबग (चूर्णी कीट)"
+  },
+  "look": {
+   "en": "Soft pinkish-white waxy insects in cottony clusters on the leaves and stems. They suck sap, leaves yellow and curl, and honeydew grows black mould.",
+   "mr": "पाने आणि खोडांवर कापसासारख्या पुंजक्यात मऊ गुलाबी-पांढरे मेणचट किडे. ते रस शोषतात, पाने पिवळी पडून गुंडाळतात आणि चिकट स्रावावर काळी बुरशी येते.",
+   "hi": "पत्तों और तनों पर रुई जैसे गुच्छों में नरम गुलाबी-सफेद मोमी कीट। ये रस चूसते हैं, पत्ते पीले पड़कर मुड़ते हैं और चिपचिपे रस पर काली फफूंद आती है।"
+  },
+  "steps": [
+   "prune",
+   "ants",
+   "conserve"
+  ],
+  "chems": [],
+  "doc": "curryleaf"
+ },
+ "cur_leafminer": {
+  "id": "cur_leafminer",
+  "kind": "pest",
+  "name": {
+   "en": "Citrus leaf miner",
+   "mr": "लिंबूवर्गीय पाने पोखरणारी अळी (लीफ मायनर)",
+   "hi": "नींबू का पत्ती सुरंगक (लीफ माइनर)"
+  },
+  "look": {
+   "en": "Silvery winding tunnels on the young leaves. Leaves curl, twist and dry, and growth is poor in young plants.",
+   "mr": "कोवळ्या पानांवर चंदेरी नागमोडी बोगदे. पाने गुंडाळतात, वाकडी होतात आणि वाळतात, लहान झाडांची वाढ खुंटते.",
+   "hi": "कोमल पत्तों पर चमकीली टेढ़ी-मेढ़ी सुरंगें। पत्ते मुड़ते, ऐंठते और सूखते हैं और छोटे पौधों की बढ़वार रुकती है।"
+  },
+  "steps": [
+   "prune",
+   "traps",
+   "conserve"
+  ],
+  "chems": [
+   {
+    "ai": "Neem seed kernel extract (NSKE)",
+    "dose": "5% spray",
+    "bio": true,
+    "doc": "curryleaf",
+    "page": 23
+   }
+  ],
+  "doc": "curryleaf"
+ },
+ "cur_leafspot": {
+  "id": "cur_leafspot",
+  "kind": "disease",
+  "name": {
+   "en": "Leaf spot",
+   "mr": "पानांवरील ठिपके (लीफ स्पॉट)",
+   "hi": "पत्ती धब्बा (लीफ स्पॉट)"
+  },
+  "look": {
+   "en": "Round yellowish-brown spots on the leaves, with a dead centre that breaks and leaves a small hole. Heavy attack makes leaves fall, so there are fewer leaves to sell.",
+   "mr": "पानांवर गोल पिवळसर-तपकिरी ठिपके, मध्यभाग मरतो व तुटून छोटे छिद्र पडते. जास्त प्रादुर्भावात पाने गळतात आणि विक्रीसाठी पाने कमी मिळतात.",
+   "hi": "पत्तों पर गोल पीले-भूरे धब्बे, बीच का हिस्सा मरकर टूटता है और छोटा छेद बनता है। ज्यादा प्रकोप में पत्ते गिरते हैं और बेचने के पत्ते कम मिलते हैं।"
+  },
+  "steps": [
+   "seed",
+   "destroy",
+   "sanitation",
+   "spacing"
+  ],
+  "chems": [],
+  "doc": "curryleaf",
+  "img": {
+   "file": "images/lib/cur_leafspot.jpg",
+   "doc": "curryleaf",
+   "page": 43
+  }
+ },
+ "jack_borer": {
+  "id": "jack_borer",
+  "kind": "pest",
+  "name": {
+   "en": "Shoot and fruit borer",
+   "mr": "कोंब आणि फळ पोखरणारी अळी",
+   "hi": "प्ररोह एवं फल छेदक"
+  },
+  "look": {
+   "en": "Caterpillars bore into tender shoots and fruits. Shoots dry, and fruits show holes with droppings, rot inside and may drop. Damage can reach 30-40 per cent.",
+   "mr": "अळ्या कोवळे कोंब आणि फळे पोखरतात. कोंब वाळतात, फळांवर विष्ठेसह छिद्रे दिसतात, आतून कुजतात आणि गळू शकतात. नुकसान ३०-४० टक्क्यांपर्यंत जाऊ शकते.",
+   "hi": "इल्लियाँ कोमल शाखाओं और फलों में छेद करती हैं। शाखाएँ सूखती हैं, फलों पर मल सहित छेद दिखते हैं, अंदर से सड़ते हैं और गिर सकते हैं। नुकसान 30-40 प्रतिशत तक हो सकता है।"
+  },
+  "steps": [
+   "prune",
+   "bag",
+   "traps",
+   "fallen"
+  ],
+  "chems": [],
+  "doc": "jackfruit",
+  "img": {
+   "file": "images/lib/jack_borer.jpg",
+   "doc": "jackfruit",
+   "page": 30
+  }
+ },
+ "jack_spittle": {
+  "id": "jack_spittle",
+  "kind": "pest",
+  "name": {
+   "en": "Spittle bug",
+   "mr": "फेसाळ किडा (स्पिटल बग)",
+   "hi": "थूक कीट (स्पिटल बग)"
+  },
+  "look": {
+   "en": "White frothy spittle on twigs and flower stalks, with a small nymph hiding inside. They suck sap and the young twigs and flowers dry.",
+   "mr": "फांद्यांवर आणि फुलांच्या दांड्यांवर पांढरा फेसासारखा थुंकीचा भाग, आत लहान पिल्लू लपलेले. ते रस शोषतात आणि कोवळ्या फांद्या व फुले वाळतात.",
+   "hi": "टहनियों और फूल की डंडियों पर सफेद झागदार थूक जैसा पदार्थ, अंदर छोटा निम्फ छिपा होता है। ये रस चूसते हैं और कोमल टहनियाँ व फूल सूखते हैं।"
+  },
+  "steps": [
+   "sanitation",
+   "prune",
+   "conserve"
+  ],
+  "chems": [],
+  "doc": "jackfruit",
+  "img": {
+   "file": "images/lib/jack_spittle.jpg",
+   "doc": "jackfruit",
+   "page": 31
+  }
+ },
+ "jack_mealybug": {
+  "id": "jack_mealybug",
+  "kind": "pest",
+  "name": {
+   "en": "Mealybug",
+   "mr": "पिठ्या ढेकूण (मिलीबग)",
+   "hi": "मिलीबग (चूर्णी कीट)"
+  },
+  "look": {
+   "en": "White powdery bugs between the bark and on young shoots, flower stalks and fruits. Flowers drop, fruit set is poor and sticky honeydew grows black mould.",
+   "mr": "सालीमध्ये आणि कोवळ्या कोंबांवर, फुलांच्या दांड्यांवर आणि फळांवर पांढरे भुकटीसारखे ढेकूण. फुले गळतात, फळधारणा कमी होते आणि चिकट स्रावावर काळी बुरशी येते.",
+   "hi": "छाल के बीच और कोमल कोंपलों, फूल की डंडियों व फलों पर सफेद चूर्ण जैसे कीड़े। फूल गिरते हैं, फल कम लगते हैं और चिपचिपे रस पर काली फफूंद आती है।"
+  },
+  "steps": [
+   "deepplough",
+   "ants",
+   "conserve",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "jackfruit",
+  "img": {
+   "file": "images/lib/jack_mealybug.jpg",
+   "doc": "jackfruit",
+   "page": 32
+  }
+ },
+ "jack_budweevil": {
+  "id": "jack_budweevil",
+  "kind": "pest",
+  "name": {
+   "en": "Bud weevil",
+   "mr": "कळी भुंगा (बड वीव्हिल)",
+   "hi": "कली घुन (बड वीविल)"
+  },
+  "look": {
+   "en": "Small grey-brown weevils with a long snout feed on flower buds and young fruits. Buds and young fruits dry up and drop.",
+   "mr": "लांब सोंड असलेले लहान राखाडी-तपकिरी भुंगे फुलांच्या कळ्या आणि कोवळ्या फळांवर जगतात. कळ्या आणि कोवळी फळे वाळून गळतात.",
+   "hi": "लंबी सूंड वाले छोटे स्लेटी-भूरे घुन फूल की कलियों और कच्चे फलों पर पलते हैं। कलियाँ और कच्चे फल सूखकर गिरते हैं।"
+  },
+  "steps": [
+   "destroy",
+   "sanitation",
+   "fallen"
+  ],
+  "chems": [],
+  "doc": "jackfruit",
+  "img": {
+   "file": "images/lib/jack_budweevil.jpg",
+   "doc": "jackfruit",
+   "page": 34
+  }
+ },
+ "jack_barkcat": {
+  "id": "jack_barkcat",
+  "kind": "pest",
+  "name": {
+   "en": "Bark eating caterpillar",
+   "mr": "खोड पोखरणारी अळी (बार्क ईटिंग कॅटरपिलर)",
+   "hi": "छाल खाने वाली इल्ली"
+  },
+  "look": {
+   "en": "Webs of chewed bark and droppings hang on the trunk and branch junctions. The caterpillar bores into the stem and sap flow is disturbed, so the tree gives poor fruit.",
+   "mr": "खोडावर आणि फांद्यांच्या सांध्यावर खाल्लेल्या सालीचे आणि विष्ठेचे जाळे लटकते. अळी खोडात शिरते आणि रसप्रवाह बिघडतो, त्यामुळे फळे कमी येतात.",
+   "hi": "तने और डालियों के जोड़ों पर चबाई छाल और मल के जाले लटकते हैं। इल्ली तने में घुसती है और रस का बहाव बिगड़ता है, जिससे फल कम आते हैं।"
+  },
+  "steps": [
+   "hole",
+   "prune",
+   "sanitation"
+  ],
+  "chems": [],
+  "doc": "jackfruit"
+ },
+ "jack_dieback": {
+  "id": "jack_dieback",
+  "kind": "disease",
+  "name": {
+   "en": "Dieback",
+   "mr": "फांद्या वरून वाळणे (डायबॅक)",
+   "hi": "शाखा सूखना (डाइबैक)"
+  },
+  "look": {
+   "en": "Twigs darken and dry from the tip downwards, leaves curl and fall, and gum may ooze. Dark spots and rot can also show on the fruits.",
+   "mr": "फांद्या शेंड्याकडून काळ्या पडून खाली वाळतात, पाने गुंडाळून गळतात आणि डिंक पाझरू शकतो. फळांवरही काळे डाग आणि कूज दिसू शकते.",
+   "hi": "टहनियाँ सिरे से काली पड़कर नीचे सूखती हैं, पत्ते मुड़कर गिरते हैं और गोंद रिस सकता है। फलों पर भी काले धब्बे और सड़न दिख सकती है।"
+  },
+  "steps": [
+   "prune",
+   "sanitation",
+   "seed"
+  ],
+  "chems": [],
+  "doc": "jackfruit",
+  "img": {
+   "file": "images/lib/jack_dieback.jpg",
+   "doc": "jackfruit",
+   "page": 42
+  }
+ },
+ "jack_softrot": {
+  "id": "jack_softrot",
+  "kind": "disease",
+  "name": {
+   "en": "Soft rot (fruit rot)",
+   "mr": "फळकूज (सॉफ्ट रॉट)",
+   "hi": "फल सड़न (सॉफ्ट रॉट)"
+  },
+  "look": {
+   "en": "Young fruits and flower clusters get a soft dark rot covered with grey-black fungus. Affected fruits fall off, mostly in warm, humid, rainy weather.",
+   "mr": "कोवळी फळे आणि फुलोरा मऊ काळ्या कुजीने बाधित होतात, त्यावर राखाडी-काळी बुरशी येते. बाधित फळे गळतात, बहुधा उबदार, दमट, पावसाळी हवेत.",
+   "hi": "कच्चे फल और फूलों के गुच्छे नरम काली सड़न से प्रभावित होते हैं, जिन पर स्लेटी-काली फफूंद आती है। प्रभावित फल गिरते हैं, ज्यादातर गर्म, नम, बरसाती मौसम में।"
+  },
+  "steps": [
+   "fallen",
+   "sanitation",
+   "spacing"
+  ],
+  "chems": [],
+  "doc": "jackfruit"
  }
 };
   var CROPS = {
@@ -3388,6 +5205,148 @@
   "mango_anthracnose",
   "mango_malformation",
   "mango_fruitfly"
+ ],
+ "mustard": [
+  "mus_aphid",
+  "mus_paintedbug",
+  "mus_sawfly",
+  "mus_alternaria",
+  "mus_whiterust"
+ ],
+ "guava": [
+  "guava_fruitfly",
+  "guava_borer",
+  "guava_wilt",
+  "guava_mealybug",
+  "guava_anthracnose",
+  "guava_barkcat"
+ ],
+ "lemon": [
+  "cit_butterfly",
+  "cit_psylla",
+  "cit_leafminer",
+  "cit_mealybug",
+  "cit_canker",
+  "cit_gummosis",
+  "cit_scab"
+ ],
+ "orange": [
+  "cit_butterfly",
+  "cit_psylla",
+  "cit_leafminer",
+  "cit_mealybug",
+  "cit_canker",
+  "cit_gummosis",
+  "cit_scab"
+ ],
+ "mosambi": [
+  "cit_butterfly",
+  "cit_psylla",
+  "cit_leafminer",
+  "cit_mealybug",
+  "cit_canker",
+  "cit_gummosis",
+  "cit_scab"
+ ],
+ "bajra": [
+  "bajra_downy",
+  "bajra_shootfly",
+  "bajra_ergot",
+  "bajra_earheadbug",
+  "bajra_stemborer"
+ ],
+ "summerbajra": [
+  "bajra_downy",
+  "bajra_shootfly",
+  "bajra_ergot",
+  "bajra_earheadbug",
+  "bajra_stemborer"
+ ],
+ "jowar": [
+  "sor_shootfly",
+  "sor_borer",
+  "sor_midge",
+  "sor_earhead",
+  "sor_downy",
+  "sor_charcoal",
+  "sor_grainmold"
+ ],
+ "rabijowar": [
+  "sor_shootfly",
+  "sor_borer",
+  "sor_midge",
+  "sor_earhead",
+  "sor_downy",
+  "sor_charcoal",
+  "sor_grainmold"
+ ],
+ "sorghumfodder": [
+  "sor_shootfly",
+  "sor_borer",
+  "sor_midge",
+  "sor_earhead",
+  "sor_downy",
+  "sor_charcoal",
+  "sor_grainmold"
+ ],
+ "sweetsorghum": [
+  "sor_shootfly",
+  "sor_borer",
+  "sor_midge",
+  "sor_earhead",
+  "sor_downy",
+  "sor_charcoal",
+  "sor_grainmold"
+ ],
+ "methi": [
+  "fen_aphid",
+  "fen_leafminer",
+  "fen_mildew",
+  "fen_rootrot",
+  "fen_mosaic"
+ ],
+ "fenugreekseed": [
+  "fen_aphid",
+  "fen_leafminer",
+  "fen_mildew",
+  "fen_rootrot",
+  "fen_mosaic"
+ ],
+ "fig": [
+  "fig_borer",
+  "fig_fruitfly",
+  "fig_midge",
+  "fig_mealybug",
+  "fig_rust",
+  "fig_anthracnose",
+  "fig_mosaic",
+  "fig_leafspot"
+ ],
+ "amla": [
+  "amla_barkcat",
+  "amla_gall",
+  "amla_mealybug",
+  "amla_aphid",
+  "amla_rust",
+  "amla_necrosis"
+ ],
+ "curryleaf": [
+  "cur_butterfly",
+  "cur_tortoise",
+  "cur_psylla",
+  "cur_scale",
+  "cur_mealybug",
+  "cur_leafminer",
+  "cur_leafspot"
+ ],
+ "jackfruit": [
+  "jack_borer",
+  "jack_spittle",
+  "jack_mealybug",
+  "jack_budweevil",
+  "jack_barkcat",
+  "jack_dieback",
+  "jack_softrot"
  ]
 };
   var UI = {
