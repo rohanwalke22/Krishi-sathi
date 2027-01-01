@@ -260,3 +260,14 @@ Added from the NIPHM AESA guides: Watermelon, Cucurbitaceous vegetables (cucumbe
 - Photos are missing for problems whose guide pages only have life-cycle drawings (many insects).
 - Marathi and Hindi text and "what it looks like" descriptions are written by Claude, not reviewed by an expert or native speaker. Guides date from 2014-2019.
 - Cache bumped to v21. `sulphur` added to the allowed list (generator and tests).
+
+## Eight more official guides (Day 18)
+
+Added from the NIPHM AESA guides: Cumin, Fennel, Black pepper, Arecanut, Drumstick (moringa), Litchi, Lentil (masur), Rajma (also used for French bean).
+
+- 340 problems now (83 new) over 72 plants, 181 photos (28 new).
+- The Small and Large Cardamom guides were not added because the app has no cardamom plant yet.
+- Spray lines appear only where the guide lists an allowed product (neem, NSKE, sulphur, copper oxychloride, difenoconazole, Trichoderma). Banned ones in these guides (mancozeb, zineb, dinocap and others) are not shown. Lentil, rajma, fennel, arecanut and black pepper have almost no spray lines because their guides list mostly cultural steps.
+- Many disease photos in these guides are only small pictures inside life-cycle diagrams, so several problems have no photo.
+- Marathi and Hindi text and "what it looks like" descriptions are written by Claude, not reviewed by an expert or native speaker.
+- Cache bumped to v22.

@@ -59,7 +59,7 @@ Object.keys(L.PROBLEMS).forEach(function (id) {
   check(p.steps.length >= 1, id + " has first steps");
   p.steps.forEach(function (k) { check(!!L.STEPS[k], id + " step " + k + " exists"); });
 });
-check(nProb === 257, "257 problems (" + nProb + ")");
+check(nProb === 340, "340 problems (" + nProb + ")");
 Object.keys(L.STEPS).forEach(function (k) {
   LANGS.forEach(function (l) { check(L.STEPS[k][l] && L.STEPS[k][l].length > 10, "step " + k + " " + l); });
   ["mr", "hi"].forEach(function (l) { check(DEVA.test(L.STEPS[k][l]), "step " + k + " " + l + " is Devanagari"); });
@@ -105,7 +105,7 @@ Object.keys(L.PROBLEMS).forEach(function (pid) {
   var sw = FS.readFileSync(PATH.join(__dirname, "..", "sw.js"), "utf8");
   check(sw.indexOf('"' + im.file + '"') >= 0, "photo is cached by sw.js " + pid);
 });
-check(nImg >= 150, "at least 100 problems have a photo (" + nImg + ")");
+check(nImg >= 180, "at least 100 problems have a photo (" + nImg + ")");
 check(L.ui("mr", "photo_credit", { doc: "X", page: 3 }).indexOf("X") >= 0, "photo credit text");
 
 ["gov_link", "gov_open", "gov_note"].forEach(function (k) { LANGS.forEach(function (l) { check(L.UI[k] && L.UI[k][l].length > 10, "ui " + k + " " + l); }); });
@@ -125,6 +125,12 @@ check(L.get("cuc_aphid").chems[0].page === 28, "cucurbit aphid imidacloprid page
 check(L.get("pea_rust").chems[0].ai.toLowerCase().indexOf("sulphur") !== -1, "pea rust shows the sulphur line");
 check(L.get("sun_headborer").chems.length === 2, "sunflower head borer has 2 lines");
 ["wm_fruitfly", "wm_aphid", "gar_thrips", "gar_fusarium", "gin_softrot", "turm_rhizomerot", "coco_weevil", "cuc_fruitfly"].forEach(function (id) { check(L.get(id).chems.length === 0, id + " has no spray lines"); });
+
+// ---- Day 18 checks
+["cumin", "fennel", "blackpepper", "arecanut", "drumstick", "litchi", "masur", "rajma", "frenchbean"].forEach(function (c) { check(L.has(c) && L.list(c).length >= 7, c + " has a guide with at least 7 problems"); });
+check(L.get("cum_powdery").chems.length === 2, "cumin powdery mildew has sulphur and difenoconazole lines");
+check(L.get("lit_termite").chems[0].bio === true, "litchi termite line is the neem oil one");
+["lent_aphid", "lent_rust", "raj_rust", "raj_anthracnose", "fnl_aphid", "areca_fruitrot", "bp_footrot", "drum_hairy", "cum_wilt"].forEach(function (id) { check(L.get(id).chems.length === 0, id + " has no spray lines"); });
 
 console.log("\n" + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);
