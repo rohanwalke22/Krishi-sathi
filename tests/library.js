@@ -25,7 +25,7 @@ var shown = JSON.stringify(L.PROBLEMS).toLowerCase();
 MUST_BLOCK.forEach(function (n) { check(shown.indexOf(n) === -1, "no problem entry mentions " + n); });
 
 // 2. every product is on the short list of products we checked, has a source page and a doc
-var ALLOWED = ["chlorantraniliprole", "indoxacarb", "emamectin", "spinosad", "lambda-cyhalothrin", "thiamethoxam", "imidacloprid", "hexaconazole", "propiconazole", "tebuconazole", "difenoconazole", "azoxystrobin", "carboxin", "trichoderma", "azadirachtin", "neem", "bacillus", "hanpv", "slnpv", "npv", "metalaxyl", "beauveria", "verticillium", "carbendazim", "tricyclazole", "cartap", "propineb", "copper oxychloride"];
+var ALLOWED = ["chlorantraniliprole", "indoxacarb", "emamectin", "spinosad", "lambda-cyhalothrin", "thiamethoxam", "imidacloprid", "hexaconazole", "propiconazole", "tebuconazole", "difenoconazole", "azoxystrobin", "carboxin", "trichoderma", "azadirachtin", "neem", "bacillus", "hanpv", "slnpv", "npv", "metalaxyl", "beauveria", "verticillium", "carbendazim", "tricyclazole", "cartap", "propineb", "copper oxychloride", "sulphur"];
 var nChem = 0;
 Object.keys(L.PROBLEMS).forEach(function (id) {
   var p = L.PROBLEMS[id];
@@ -59,7 +59,7 @@ Object.keys(L.PROBLEMS).forEach(function (id) {
   check(p.steps.length >= 1, id + " has first steps");
   p.steps.forEach(function (k) { check(!!L.STEPS[k], id + " step " + k + " exists"); });
 });
-check(nProb === 152, "152 problems (" + nProb + ")");
+check(nProb === 257, "257 problems (" + nProb + ")");
 Object.keys(L.STEPS).forEach(function (k) {
   LANGS.forEach(function (l) { check(L.STEPS[k][l] && L.STEPS[k][l].length > 10, "step " + k + " " + l); });
   ["mr", "hi"].forEach(function (l) { check(DEVA.test(L.STEPS[k][l]), "step " + k + " " + l + " is Devanagari"); });
@@ -105,7 +105,7 @@ Object.keys(L.PROBLEMS).forEach(function (pid) {
   var sw = FS.readFileSync(PATH.join(__dirname, "..", "sw.js"), "utf8");
   check(sw.indexOf('"' + im.file + '"') >= 0, "photo is cached by sw.js " + pid);
 });
-check(nImg >= 100, "at least 100 problems have a photo (" + nImg + ")");
+check(nImg >= 150, "at least 100 problems have a photo (" + nImg + ")");
 check(L.ui("mr", "photo_credit", { doc: "X", page: 3 }).indexOf("X") >= 0, "photo credit text");
 
 ["gov_link", "gov_open", "gov_note"].forEach(function (k) { LANGS.forEach(function (l) { check(L.UI[k] && L.UI[k][l].length > 10, "ui " + k + " " + l); }); });
@@ -118,6 +118,13 @@ check(L.list("jowar").length === L.list("rabijowar").length, "sorghum plants sha
 check(L.get("cit_psylla").chems.some(function (c) { return /imidacloprid/i.test(c.ai) && c.page === 25; }), "citrus psylla line points to its guide page");
 check(L.get("fen_aphid").chems.length === 1 && L.get("fen_aphid").chems[0].bio === true, "fenugreek aphid shows only the neem line");
 ["guava_fruitfly", "fig_borer", "amla_rust", "jack_borer", "mus_sawfly"].forEach(function (id) { check(L.get(id).chems.length === 0, id + " has no spray lines (guide lists only banned products or none)"); });
+
+// ---- Day 17 checks
+["watermelon", "cucumber", "bottlegourd", "muskmelon", "peas", "coconut", "papaya", "coriander", "garlic", "ginger", "sapota", "sunflower", "turmeric"].forEach(function (c) { check(L.has(c) && L.list(c).length >= 6, c + " has a guide with at least 6 problems"); });
+check(L.get("cuc_aphid").chems[0].page === 28, "cucurbit aphid imidacloprid page 28");
+check(L.get("pea_rust").chems[0].ai.toLowerCase().indexOf("sulphur") !== -1, "pea rust shows the sulphur line");
+check(L.get("sun_headborer").chems.length === 2, "sunflower head borer has 2 lines");
+["wm_fruitfly", "wm_aphid", "gar_thrips", "gar_fusarium", "gin_softrot", "turm_rhizomerot", "coco_weevil", "cuc_fruitfly"].forEach(function (id) { check(L.get(id).chems.length === 0, id + " has no spray lines"); });
 
 console.log("\n" + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

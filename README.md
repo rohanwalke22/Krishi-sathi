@@ -249,3 +249,14 @@ Added the NIPHM guides for Mustard, Guava, Citrus (lemon, orange, mosambi), Pear
 - Allowed lines are only quoted from the guide text (checked against the PDF by the generator): e.g. imidacloprid / thiamethoxam for citrus psylla, seed treatments for bajra and jowar, NPV and neem for jowar.
 - Marathi/Hindi and "what it looks like" texts are written by Claude and not yet expert-reviewed. Guides are 2014-2019, so product registrations may have changed.
 - Cache name is now krishi-sathi-v20. After every upload of the zip, set `aiUrl` again in `js/config.js`, and upload `images/lib` too.
+
+## Eleven more official guides (Day 17)
+
+Added from the NIPHM AESA guides: Watermelon, Cucurbitaceous vegetables (cucumber, bottle/bitter/ridge/snake/ash/sponge/ivy/pointed gourd, pumpkin, tinda, muskmelon), Pea, Coconut, Papaya, Coriander, Garlic, Ginger, Sapota, Sunflower, Turmeric.
+
+- 257 problems now (105 new) over 64 plants, 153 photos (49 new, cut from the guides).
+- Spray lines are shown only where the guide lists an allowed product (neem, NSKE, imidacloprid, carbendazim, sulphur, copper oxychloride, NPV/Bt, metalaxyl seed treatment). Banned or restricted products in these guides (zineb, mancozeb, trichlorfon, malathion, carbofuran, dinocap, benomyl, triadimefon, dichlorvos, cypermethrin, monocrotophos) are not shown.
+- Watermelon, Garlic, Ginger, Turmeric, Sapota and Coconut have few or no spray lines because their guides list mostly neem, traps and cultural steps.
+- Photos are missing for problems whose guide pages only have life-cycle drawings (many insects).
+- Marathi and Hindi text and "what it looks like" descriptions are written by Claude, not reviewed by an expert or native speaker. Guides date from 2014-2019.
+- Cache bumped to v21. `sulphur` added to the allowed list (generator and tests).

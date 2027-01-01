@@ -324,10 +324,10 @@ async function run() {
   a.set("mm", "30");
   a.submit("rain");
   var year = new Date().getFullYear();
-  a.set("date", year + "-01-02");
+  a.set("date", iso(new Date()));
   a.set("mm", "5");
   a.submit("rain");
-  a.set("date", year + "-01-03");
+  a.set("date", iso(new Date()));
   a.set("mm", "7");
   a.submit("rain");
   check(a.store().users["9876543210"].rain.length === 5, "5 rain entries saved");
