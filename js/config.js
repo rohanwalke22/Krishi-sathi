@@ -6,5 +6,5 @@
 (function () {
   "use strict";
   var KS = (window.KS = window.KS || {});
-  KS.config = { aiUrl: "" };
+  KS.config = { aiUrl: "https://orange-truth-7efckrishi-sathi-ai.rohanwalke323.workers.dev" };
 })();
