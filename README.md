@@ -293,3 +293,7 @@ Added from the NIPHM AESA guides: Castor, Sesame, Safflower, Horse gram, Moth be
 - The Castor, Safflower and several other oilseed guides only have life-cycle drawings, so those problems have no photo.
 - Marathi and Hindi text and "what it looks like" descriptions are written by Claude, not reviewed by an expert or native speaker. Guides date from 2014-2019.
 - Cache bumped to v24.
+
+
+## Day 21
+Library grows to 626 problems and 296 photos from 8 more NIPHM AESA guides: Tapioca (cassava), Passion fruit, Mint, Coffee, Persimmon, Cherry, Apricot, Apple. Spray lines are shown only where the guide gives a permitted product (neem, copper oxychloride, lime sulphur, and for apple scab difenoconazole, hexaconazole, sulphur, carbendazim). Clove and Betelvine guides were skipped because the app has no such plants. Marathi and Hindi texts are written by Claude and not expert reviewed. Cache v25.
