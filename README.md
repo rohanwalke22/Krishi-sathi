@@ -271,3 +271,25 @@ Added from the NIPHM AESA guides: Cumin, Fennel, Black pepper, Arecanut, Drumsti
 - Many disease photos in these guides are only small pictures inside life-cycle diagrams, so several problems have no photo.
 - Marathi and Hindi text and "what it looks like" descriptions are written by Claude, not reviewed by an expert or native speaker.
 - Cache bumped to v22.
+
+## Eight more official guides (Day 19)
+
+Added from the NIPHM AESA guides: Custard apple, Broccoli, Strawberry, Pear, Walnut, Kiwi, Loquat, and the newer Chickpea guide (its new problems apply to both gram and Kabuli gram).
+
+- 417 problems now (77 new) over 79 plants, 205 photos (24 new).
+- Tea was not added because the app has no tea plant. Brinjal-R was not added because brinjal already has a guide.
+- Only Broccoli caterpillars show spray lines (NSKE and SlNPV, quoted from the guide). The other guides list banned products, neem or natural enemies only, so they show cultural steps.
+- Many photos in these guides are natural enemies or life-cycle drawings, so several problems have no photo.
+- Marathi and Hindi text and "what it looks like" descriptions are written by Claude, not reviewed by an expert or native speaker.
+- Cache bumped to v23.
+
+## Nine more official guides (Day 20)
+
+Added from the NIPHM AESA guides: Castor, Sesame, Safflower, Horse gram, Moth bean, Lablab bean (val / pavta), Pineapple, Peach, Spinach.
+
+- 524 problems now (107 new) over 89 plants, 236 photos (31 new).
+- The Tobacco guide was not added because the app has no tobacco plant.
+- Spray lines appear only where the guide lists an allowed product (neem, NSKE, Bt, NPV, Beauveria, lime sulphur, sulphur, carbendazim). Many lines the guides give (dimethoate, malathion, dichlorvos, trichlorfon, quinalphos, carbaryl, benomyl and others) are banned or restricted and are never shown.
+- The Castor, Safflower and several other oilseed guides only have life-cycle drawings, so those problems have no photo.
+- Marathi and Hindi text and "what it looks like" descriptions are written by Claude, not reviewed by an expert or native speaker. Guides date from 2014-2019.
+- Cache bumped to v24.

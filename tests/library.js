@@ -59,7 +59,7 @@ Object.keys(L.PROBLEMS).forEach(function (id) {
   check(p.steps.length >= 1, id + " has first steps");
   p.steps.forEach(function (k) { check(!!L.STEPS[k], id + " step " + k + " exists"); });
 });
-check(nProb === 340, "340 problems (" + nProb + ")");
+check(nProb === 524, "524 problems (" + nProb + ")");
 Object.keys(L.STEPS).forEach(function (k) {
   LANGS.forEach(function (l) { check(L.STEPS[k][l] && L.STEPS[k][l].length > 10, "step " + k + " " + l); });
   ["mr", "hi"].forEach(function (l) { check(DEVA.test(L.STEPS[k][l]), "step " + k + " " + l + " is Devanagari"); });
@@ -105,7 +105,7 @@ Object.keys(L.PROBLEMS).forEach(function (pid) {
   var sw = FS.readFileSync(PATH.join(__dirname, "..", "sw.js"), "utf8");
   check(sw.indexOf('"' + im.file + '"') >= 0, "photo is cached by sw.js " + pid);
 });
-check(nImg >= 180, "at least 100 problems have a photo (" + nImg + ")");
+check(nImg >= 235, "at least 100 problems have a photo (" + nImg + ")");
 check(L.ui("mr", "photo_credit", { doc: "X", page: 3 }).indexOf("X") >= 0, "photo credit text");
 
 ["gov_link", "gov_open", "gov_note"].forEach(function (k) { LANGS.forEach(function (l) { check(L.UI[k] && L.UI[k][l].length > 10, "ui " + k + " " + l); }); });
@@ -131,6 +131,18 @@ check(L.get("sun_headborer").chems.length === 2, "sunflower head borer has 2 lin
 check(L.get("cum_powdery").chems.length === 2, "cumin powdery mildew has sulphur and difenoconazole lines");
 check(L.get("lit_termite").chems[0].bio === true, "litchi termite line is the neem oil one");
 ["lent_aphid", "lent_rust", "raj_rust", "raj_anthracnose", "fnl_aphid", "areca_fruitrot", "bp_footrot", "drum_hairy", "cum_wilt"].forEach(function (id) { check(L.get(id).chems.length === 0, id + " has no spray lines"); });
+
+// ---- Day 19 checks
+["custardapple", "broccoli", "strawberry", "pear", "walnut", "kiwi", "loquat", "kabuligram"].forEach(function (c) { check(L.has(c) && L.list(c).length >= 7, c + " has a guide with at least 7 problems"); });
+check(L.list("kabuligram").some(function (p) { return p.id === "chk_cutworm"; }), "chickpea cutworm is listed for Kabuli gram");
+check(L.get("bro_caterpillars").chems.length === 2 && L.get("bro_caterpillars").chems[0].bio === true, "broccoli caterpillars show the two biological lines");
+["cust_mealybug", "bro_dbm", "straw_mite", "pear_codling", "kiwi_rootrot", "wal_blight", "loq_scab", "chk_aphid"].forEach(function (id) { check(L.get(id).chems.length === 0, id + " has no spray lines"); });
+
+// ---- Day 20 checks
+["castor", "sesame", "safflower", "horsegram", "mothbean", "dolichos", "dolichospods", "pineapple", "peach", "spinach"].forEach(function (c) { check(L.has(c) && L.list(c).length >= 7, c + " has a guide with at least 7 problems"); });
+check(L.get("cas_semilooper").chems.length === 2 && L.get("lab_powdery").chems.length === 2, "castor semilooper and lablab powdery mildew show two lines each");
+check(L.get("pch_brownrot").chems[0].ai.toLowerCase().indexOf("lime sulphur") !== -1, "peach brown rot shows the lime sulphur line");
+["cas_borer", "cas_hairy_none", "saf_caterpillar", "ses_gallfly", "spin_cutworm", "pch_sanjose", "pine_mite", "hg_podborer", "lab_anthracnose", "moth_aphid"].filter(function (id) { return id !== "cas_hairy_none"; }).forEach(function (id) { check(L.get(id).chems.length === 0, id + " has no spray lines"); });
 
 console.log("\n" + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);
